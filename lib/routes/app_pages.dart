@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 
+import '../Screens/home/view/key_indicators_all_screen.dart';
+import '../Screens/home/view/latest_news_all_screen.dart';
 import '../Screens/login/bindings.dart';
 import '../Screens/login/logiscreen.dart';
 import '../Screens/main/bindings.dart';
@@ -35,6 +37,16 @@ class AppPages {
       name: AppRoutes.home,
       page: () => const MainScreen(),
       binding: MainBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.keyIndicatorsAll,
+      page: () => const KeyIndicatorsAllScreen(),
+    ),
+
+    GetPage(
+      name: AppRoutes.latestNewsAll,
+      page: () => const LatestNewsAllScreen(),
     ),
   ];
 }

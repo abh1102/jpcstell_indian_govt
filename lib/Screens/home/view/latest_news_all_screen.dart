@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../controller/home_controller.dart';
+import '../model/latest_news.dart';
+
+class LatestNewsAllScreen extends GetView<HomeController> {
+  const LatestNewsAllScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F9FC),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF064E8C),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: false,
+        title: const Text(
+          'Latest News',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 4),
+
+              Text(
+                'All Latest News',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade600,
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              ...List.generate(
+                controller.latestNews.length,
+                (index) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _newsCard(controller.latestNews[index]),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNewsImage(LatestNews news) {
+    final image = news.image;
+    final isNetwork = image.startsWith('http');
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: SizedBox(
+        width: 110,
+        height: 100,
+        child: isNetwork
+            ? Image.network(
+                image,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => _newsImageFallback(),
+              )
+            : Image.asset(
+                image,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => _newsImageFallback(),
+              ),
+      ),
+    );
+  }
+
+  Widget _newsImageFallback() {
+    return Container(
+      color: const Color(0xFFE7EAF0),
+      child: const Icon(
+        Icons.image_not_supported_outlined,
+        color: Color(0xFF9AA3B2),
+      ),
+    );
+  }
+
+  Widget _newsCard(LatestNews news) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE7EAF0)),          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+      ),
+      child: Row(
+        children: [
+          // IMAGE
+          _buildNewsImage(news),
+
+          const SizedBox(width: 12),
+
+          // TEXT
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  news.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.3,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF20242A),
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                Text(
+                  news.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    height: 1.35,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                Text(
+                  news.date,
+                  style: TextStyle(
+                    fontSize: 9,
+                    color: Colors.grey.shade500,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

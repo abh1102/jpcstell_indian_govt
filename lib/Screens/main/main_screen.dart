@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../home/home_screen.dart';
+import '../home/view/home_screen.dart';
 import '../price/price_screen.dart';
 import '../report/report_screen.dart';
 import '../support/support_screen.dart';
