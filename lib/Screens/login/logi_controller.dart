@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../routes/app_routes.dart';
+
 class LoginController extends GetxController {
   // Controllers
   final emailController = TextEditingController();
@@ -43,9 +45,8 @@ class LoginController extends GetxController {
         snackPosition: SnackPosition.BOTTOM,
       );
 
-      // TODO:
-      // Navigate to home
-      // Get.offAllNamed(AppRoutes.home);
+      // Navigate to home page (shell with bottom bar)
+      Get.offAllNamed(AppRoutes.home);
 
     } catch (e) {
       Get.snackbar(
@@ -80,7 +81,7 @@ class LoginController extends GetxController {
   }
 
   void register() {
-    // TODO: Navigate to registration
+    Get.toNamed(AppRoutes.signup);
   }
 
   @override
