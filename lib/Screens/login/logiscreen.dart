@@ -45,10 +45,6 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 10),
 
-                // =========================
-                // TITLE
-                // =========================
-
                 const Text(
                   'Welcome Back!',
                   style: TextStyle(
