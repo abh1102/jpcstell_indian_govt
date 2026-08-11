@@ -27,16 +27,16 @@ class IndustryScreen extends GetView<IndustryController> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.calendar_month_outlined,
-              color: Colors.white,
-              size: 20,
-            ),
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     onPressed: () {},
+        //     icon: const Icon(
+        //       Icons.calendar_month_outlined,
+        //       color: Colors.white,
+        //       size: 20,
+        //     ),
+        //   ),
+        // ],
       ),
 
       // ============================================================

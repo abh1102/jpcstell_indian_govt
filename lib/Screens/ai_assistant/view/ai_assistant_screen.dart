@@ -28,16 +28,7 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.fullscreen_rounded,
-              color: Colors.white,
-              size: 20,
-            ),
-          ),
-        ],
+
       ),
 
       // ============================================================
