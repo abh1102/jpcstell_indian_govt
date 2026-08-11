@@ -50,7 +50,7 @@ class SignupScreen extends GetView<SignupController> {
                 const Text(
                   'Create Account',
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 25,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF071A41),
                   ),
@@ -61,7 +61,7 @@ class SignupScreen extends GetView<SignupController> {
                 const Text(
                   'Register to continue',
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 18,
                     color: Color(0xFF17233D),
                   ),
                 ),
@@ -263,7 +263,7 @@ class SignupScreen extends GetView<SignupController> {
                               'Send OTP',
 
                               style: TextStyle(
-                                fontSize: 17,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -296,7 +296,7 @@ class SignupScreen extends GetView<SignupController> {
                       'Already have an account? ',
 
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         color: Color(0xFF17233C),
                       ),
                     ),
@@ -308,7 +308,7 @@ class SignupScreen extends GetView<SignupController> {
                         'Login',
 
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Color(0xFF0645C2),
                         ),

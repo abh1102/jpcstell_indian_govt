@@ -42,7 +42,7 @@ class EmptyPlaceholder extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontSize: 22,
+                fontSize: 23,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF071A41),
               ),
@@ -54,7 +54,7 @@ class EmptyPlaceholder extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: 16,
                 color: Color(0xFF59667C),
               ),
             ),

@@ -20,12 +20,12 @@ abstract final class AppTheme {
       ),
       textTheme: const TextTheme(
         headlineSmall: TextStyle(
-          fontSize: 24,
+          fontSize: 25,
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
         bodyMedium: TextStyle(
-          fontSize: 14,
+          fontSize: 15,
           color: AppColors.white,
         ),
       ),

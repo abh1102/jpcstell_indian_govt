@@ -138,7 +138,7 @@ class _CarouselCard extends StatelessWidget {
               item.title,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 19,
+                fontSize: 20,
                 height: 1.15,
                 fontWeight: FontWeight.w700,
               ),

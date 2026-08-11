@@ -22,7 +22,7 @@ class GovernmentFooter extends StatelessWidget {
           'भारत सरकार  |  GOVERNMENT OF INDIA',
           style: TextStyle(
             color: Colors.white,
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             letterSpacing: .2,
           ),

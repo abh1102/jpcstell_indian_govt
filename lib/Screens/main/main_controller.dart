@@ -1,14 +1,18 @@
 import 'package:get/get.dart';
-
 class MainController extends GetxController {
-  // Tab order in the bottom bar:
-  // 0 Price, 1 Home, 2 Report, 3 Support
-  static const int homeTabIndex = 1;
+  // Tab order:
+  // 0 Industry
+  // 1 Price
+  // 2 Home
+  // 3 Report
+  // 4 Support
 
-  // Reactive state
+  static const int homeTabIndex = 2;
+
   final currentIndex = homeTabIndex.obs;
 
   void changeTab(int index) {
     currentIndex.value = index;
   }
 }
+

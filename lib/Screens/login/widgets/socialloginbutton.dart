@@ -50,7 +50,7 @@ class SocialLoginButton extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: 15,
               color: Color(0xFF17233C),
               fontWeight: FontWeight.w500,
             ),

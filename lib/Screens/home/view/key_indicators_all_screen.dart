@@ -19,7 +19,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
         title: const Text(
           'Key Indicators',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -36,7 +36,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
               Text(
                 'All Key Indicators',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: Colors.grey.shade600,
                 ),
@@ -88,7 +88,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: Colors.grey.shade600,
               fontWeight: FontWeight.w500,
             ),
@@ -103,7 +103,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                   text: indicator.value,
                   style: const TextStyle(
                     color: Color(0xFF20242A),
-                    fontSize: 22,
+                    fontSize: 23,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -111,7 +111,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                   text: ' ${indicator.unit}',
                   style: TextStyle(
                     color: Colors.grey.shade600,
-                    fontSize: 10,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -135,7 +135,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
               Text(
                 indicator.change,
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: indicator.isPositive
                       ? const Color(0xFF16A05D)

@@ -61,7 +61,7 @@ class HomeScreen extends GetView<HomeController> {
                   'Hello, User',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -72,7 +72,7 @@ class HomeScreen extends GetView<HomeController> {
                   'Welcome to JPC Steel',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 11,
+                    fontSize: 13,
                   ),
                 ),
               ],
@@ -80,22 +80,26 @@ class HomeScreen extends GetView<HomeController> {
           ),
 
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.notification);
+            },
             icon: const Icon(
-              Icons.notifications_none_rounded,
+              Icons.notifications_none,
               color: Colors.white,
-              size: 21,
+              size: 23,
             ),
           ),
 
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.profile);
+            },
             icon: const Icon(
               Icons.menu,
               color: Colors.white,
               size: 23,
             ),
-          ),
+          )
         ],
       ),
     );
@@ -115,7 +119,7 @@ class HomeScreen extends GetView<HomeController> {
               const Text(
                 'Key Indicators',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   fontWeight: FontWeight.w800,
                   color: Color(0xFF20242A),
                 ),
@@ -129,7 +133,7 @@ class HomeScreen extends GetView<HomeController> {
                   'View All',
                   style: TextStyle(
                     color: Color(0xFF075AA5),
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -178,7 +182,7 @@ class HomeScreen extends GetView<HomeController> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               color: Colors.grey.shade600,
               fontWeight: FontWeight.w500,
             ),
@@ -193,7 +197,7 @@ class HomeScreen extends GetView<HomeController> {
                   text: indicator.value,
                   style: const TextStyle(
                     color: Color(0xFF20242A),
-                    fontSize: 18,
+                    fontSize: 19,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -201,7 +205,7 @@ class HomeScreen extends GetView<HomeController> {
                   text: ' ${indicator.unit}',
                   style: TextStyle(
                     color: Colors.grey.shade600,
-                    fontSize: 9,
+                    fontSize: 11,
                   ),
                 ),
               ],
@@ -227,7 +231,7 @@ class HomeScreen extends GetView<HomeController> {
               Text(
                 indicator.change,
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: indicator.isPositive
                       ? const Color(0xFF16A05D)
@@ -255,7 +259,7 @@ class HomeScreen extends GetView<HomeController> {
               const Text(
                 'Latest News',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 17,
                   fontWeight: FontWeight.w800,
                   color: Color(0xFF20242A),
                 ),
@@ -269,7 +273,7 @@ class HomeScreen extends GetView<HomeController> {
                   'View All',
                   style: TextStyle(
                     color: Color(0xFF075AA5),
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -336,7 +340,7 @@ class HomeScreen extends GetView<HomeController> {
 
   Widget _newsCard(LatestNews news) {
     return Container(
-      height: 100,
+      height: 110,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -363,7 +367,7 @@ class HomeScreen extends GetView<HomeController> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     height: 1.25,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF20242A),
@@ -377,7 +381,7 @@ class HomeScreen extends GetView<HomeController> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 11,
                     height: 1.3,
                     color: Colors.grey.shade600,
                   ),
@@ -388,7 +392,7 @@ class HomeScreen extends GetView<HomeController> {
                 Text(
                   news.date,
                   style: TextStyle(
-                    fontSize: 8,
+                    fontSize: 10,
                     color: Colors.grey.shade500,
                   ),
                 ),

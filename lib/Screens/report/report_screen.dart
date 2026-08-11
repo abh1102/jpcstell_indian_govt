@@ -78,7 +78,7 @@ class ReportScreen extends GetView<ReportController> {
                 'Reports & Publications',
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 19,
+                  fontSize: 20,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -165,7 +165,7 @@ class ReportScreen extends GetView<ReportController> {
                     child: Text(
                       category,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: isSelected
                             ? FontWeight.w700
                             : FontWeight.w500,
@@ -197,7 +197,7 @@ class ReportScreen extends GetView<ReportController> {
           'No reports available',
           style: TextStyle(
             color: Colors.grey,
-            fontSize: 14,
+            fontSize: 15,
           ),
         ),
       );

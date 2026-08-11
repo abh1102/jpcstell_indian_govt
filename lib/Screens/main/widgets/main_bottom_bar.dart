@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class MainBottomBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -23,19 +22,14 @@ class MainBottomBar extends StatelessWidget {
           clipBehavior: Clip.none,
           alignment: Alignment.bottomCenter,
           children: [
-            // -------------------------------------------------------
+            // =====================================================
             // MAIN WHITE BAR
-            // -------------------------------------------------------
+            // =====================================================
             Container(
               height: 64,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(24),
-                  topRight: Radius.circular(24),
-                  bottomLeft: Radius.circular(24),
-                  bottomRight: Radius.circular(24),
-                ),
+                borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.08),
@@ -46,55 +40,70 @@ class MainBottomBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  // Price
+                  // =================================================
+                  // LEFT SIDE
+                  // =================================================
+
+                  // Industry - INDEX 0
                   Expanded(
                     child: _NavItem(
-                      icon: Icons.sell_outlined,
-                      label: 'Price',
+                      icon: Icons.factory_outlined,
+                      label: 'Industry',
                       selected: currentIndex == 0,
                       onTap: () => onTap(0),
                     ),
                   ),
 
-                  // Report
+                  // Price - INDEX 1
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.sell_outlined,
+                      label: 'Price',
+                      selected: currentIndex == 1,
+                      onTap: () => onTap(1),
+                    ),
+                  ),
+
+                  // =================================================
+                  // SPACE FOR HOME
+                  // =================================================
+                  const SizedBox(width: 78),
+
+                  // =================================================
+                  // RIGHT SIDE
+                  // =================================================
+
+                  // Report - INDEX 3
                   Expanded(
                     child: _NavItem(
                       icon: Icons.bar_chart_rounded,
                       label: 'Report',
-                      selected: currentIndex == 2,
-                      onTap: () => onTap(2),
-                    ),
-                  ),
-
-                  // Space for floating Home
-                  const SizedBox(width: 78),
-
-                  // Support
-                  Expanded(
-                    child: _NavItem(
-                      icon: Icons.support_agent_outlined,
-                      label: 'Support',
                       selected: currentIndex == 3,
                       onTap: () => onTap(3),
                     ),
                   ),
 
-                  // Extra space to keep center perfectly centered
-                  const Expanded(
-                    child: SizedBox(),
+                  // Support - INDEX 4
+                  Expanded(
+                    child: _NavItem(
+                      icon: Icons.support_agent_outlined,
+                      label: 'Support',
+                      selected: currentIndex == 4,
+                      onTap: () => onTap(4),
+                    ),
                   ),
                 ],
               ),
             ),
 
-            // -------------------------------------------------------
-            // FLOATING HOME BUTTON
-            // -------------------------------------------------------
+            // =====================================================
+            // FLOATING HOME - INDEX 2
+            // =====================================================
             Positioned(
               top: -2,
               child: _CenterHomeButton(
-                selected: currentIndex == 1,
-                onTap: () => onTap(1),
+                selected: currentIndex == 2,
+                onTap: () => onTap(2),
               ),
             ),
           ],
@@ -103,6 +112,7 @@ class MainBottomBar extends StatelessWidget {
     );
   }
 }
+
 class _NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -128,49 +138,46 @@ class _NavItem extends StatelessWidget {
         scale: selected ? 1.08 : 1.0,
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutBack,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutBack,
-                width: selected ? 44 : 38,
-                height: selected ? 44 : 38,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: selected
-                      ? activeColor.withOpacity(0.12)
-                      : Colors.transparent,
-                ),
-                child: Icon(
-                  icon,
-                  size: selected ? 26 : 24,
-                  color: selected ? activeColor : inactiveColor,
-                ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutBack,
+              width: selected ? 44 : 38,
+              height: selected ? 44 : 38,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected
+                    ? activeColor.withOpacity(0.12)
+                    : Colors.transparent,
               ),
-
-              const SizedBox(height: 2),
-
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: TextStyle(
-                  fontSize: selected ? 10 : 9,
-                  fontWeight:
-                  selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? activeColor : inactiveColor,
-                ),
-                child: Text(label),
+              child: Icon(
+                icon,
+                size: selected ? 26 : 24,
+                color: selected ? activeColor : inactiveColor,
               ),
-            ],
-          ),
+            ),
+
+            const SizedBox(height: 2),
+
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 200),
+              style: TextStyle(
+                fontSize: selected ? 12 : 11,
+                fontWeight:
+                selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? activeColor : inactiveColor,
+              ),
+              child: Text(label),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+
 class _CenterHomeButton extends StatefulWidget {
   final bool selected;
   final VoidCallback onTap;

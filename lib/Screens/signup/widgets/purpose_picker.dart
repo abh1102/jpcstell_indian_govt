@@ -46,7 +46,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
             const Text(
               'Select Purpose',
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 21,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF071A41),
               ),
@@ -57,7 +57,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
             const Text(
               'Why do you want to use JPC Steel?',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 15,
                 color: Color(0xFF59667C),
               ),
             ),
@@ -93,7 +93,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                 child: const Text(
                   'Done',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 17,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -135,7 +135,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                 child: Text(
                   title,
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     color: const Color(0xFF17233C),
                     fontWeight: isSelected
                         ? FontWeight.w600

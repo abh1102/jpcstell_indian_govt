@@ -73,7 +73,7 @@ class AppTextField extends StatelessWidget {
       maxLength: maxLength,
 
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 16,
         color: Color(0xFF17233C),
       ),
 
@@ -83,7 +83,7 @@ class AppTextField extends StatelessWidget {
 
         hintStyle: const TextStyle(
           color: Color(0xFF70798A),
-          fontSize: 14,
+          fontSize: 15,
         ),
 
         labelStyle: const TextStyle(

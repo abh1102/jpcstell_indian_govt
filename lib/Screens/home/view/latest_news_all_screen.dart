@@ -19,7 +19,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
         title: const Text(
           'Latest News',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 19,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -36,7 +36,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
               Text(
                 'All Latest News',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: Colors.grey.shade600,
                 ),
@@ -124,7 +124,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 13,
+                    fontSize: 14,
                     height: 1.3,
                     fontWeight: FontWeight.w700,
                     color: Color(0xFF20242A),
@@ -138,7 +138,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     height: 1.35,
                     color: Colors.grey.shade600,
                   ),
@@ -149,7 +149,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                 Text(
                   news.date,
                   style: TextStyle(
-                    fontSize: 9,
+                    fontSize: 11,
                     color: Colors.grey.shade500,
                     fontWeight: FontWeight.w500,
                   ),

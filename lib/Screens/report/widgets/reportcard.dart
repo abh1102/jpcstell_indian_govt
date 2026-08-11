@@ -59,7 +59,7 @@ class ReportCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: Color(0xFF15191F),
-                    fontSize: 14,
+                    fontSize: 15,
                     height: 1.35,
                     fontWeight: FontWeight.w700,
                   ),
@@ -71,7 +71,7 @@ class ReportCard extends StatelessWidget {
                   '${report.fileType}  •  ${report.fileSize}',
                   style: TextStyle(
                     color: Colors.grey.shade600,
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
