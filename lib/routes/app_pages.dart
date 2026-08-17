@@ -20,6 +20,8 @@ import '../Screens/splash/splashBindings/splashBindings.dart';
 import '../Screens/tickets/bindings/new_ticket_binding.dart';
 import '../Screens/tickets/view/new_ticket_screen.dart';
 import '../Screens/splash/splash_screen.dart';
+import '../Screens/verify_otp/bindings.dart';
+import '../Screens/verify_otp/verify_otp_screen.dart';
 import 'app_routes.dart';
 
 
@@ -41,6 +43,12 @@ class AppPages {
       name: AppRoutes.signup,
       page: () => const SignupScreen(),
       binding: SignupBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.verifyOtp,
+      page: () => const VerifyOtpScreen(),
+      binding: VerifyOtpBinding(),
     ),
 
     GetPage(

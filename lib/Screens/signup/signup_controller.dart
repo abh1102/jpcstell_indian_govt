@@ -1,5 +1,12 @@
+import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../app/services/otp_service.dart';
+import '../../app/services/register_service.dart';
+import '../../app/storage/otp_storage.dart';
+import '../../routes/app_routes.dart';
 
 class SignupController extends GetxController {
   // Controllers
@@ -8,6 +15,20 @@ class SignupController extends GetxController {
   final contactController = TextEditingController();
   final purposeController = TextEditingController();
   final passwordController = TextEditingController();
+
+  // Additional fields shown for registration
+  final companyNameController = TextEditingController();
+  final gstNumberController = TextEditingController();
+  final panNumberController = TextEditingController();
+  final stateController = TextEditingController();
+  final addressController = TextEditingController();
+
+  final isOtpVerified = false.obs;
+
+  // Selected GST document for upload
+  final gstDocument = Rxn<PlatformFile>();
+  final gstDocumentNameController = TextEditingController();
+  final isPickingDocument = false.obs;
 
   // Form key
   final formKey = GlobalKey<FormState>();
@@ -39,32 +60,46 @@ class SignupController extends GetxController {
   }
 
   Future<void> sendOtp() async {
+    print('========== SEND OTP CLICKED ==========');
+
     _submittedOnce = true;
 
     if (!formKey.currentState!.validate()) {
+      print('❌ FORM VALIDATION FAILED');
       return;
     }
 
     try {
       isLoading.value = true;
 
-      // TODO:
-      // Call send OTP API here
+      final email = emailController.text.trim();
 
-      await Future.delayed(
-        const Duration(seconds: 2),
+      print('📧 Email: $email');
+
+      final response = await OtpService().sendOtp(email);
+
+      print('✅ OTP API SUCCESS');
+      print('OTP: ${response.otp}');
+
+      await OtpStorage.saveOtp(
+        email: email,
+        otp: response.otp,
       );
 
       Get.snackbar(
         'OTP Sent',
-        'OTP has been sent to your Email',
+        response.message.isEmpty
+            ? 'OTP has been sent to your Email'
+            : response.message,
         snackPosition: SnackPosition.TOP,
       );
 
-      // TODO:
-      // Navigate to OTP verification screen
+      Get.toNamed(AppRoutes.verifyOtp);
+    } catch (e, stackTrace) {
+      print('❌ SEND OTP ERROR');
+      print('Error: $e');
+      print('StackTrace: $stackTrace');
 
-    } catch (e) {
       Get.snackbar(
         'Failed',
         'Something went wrong. Please try again.',
@@ -73,6 +108,127 @@ class SignupController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> pickGstDocument() async {
+    try {
+      isPickingDocument.value = true;
+
+      final file = await FilePicker.pickFile(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+      );
+
+      if (file != null) {
+        gstDocument.value = file;
+        gstDocumentNameController.text = file.name;
+
+        print('✅ GST DOCUMENT SELECTED');
+        print('Name: ${gstDocument.value?.name}');
+        print('Path: ${gstDocument.value?.path}');
+
+        if (_submittedOnce) {
+          formKey.currentState?.validate();
+        }
+      }
+    } catch (e, stackTrace) {
+      print('❌ GST DOCUMENT PICK ERROR');
+      print('Error: $e');
+      print('StackTrace: $stackTrace');
+    } finally {
+      isPickingDocument.value = false;
+    }
+  }
+
+  Future<void> register() async {
+    print('========== REGISTER CLICKED ==========');
+
+    _submittedOnce = true;
+
+    if (!isOtpVerified.value) {
+      print('❌ OTP NOT VERIFIED');
+      return;
+    }
+
+    if (!formKey.currentState!.validate()) {
+      print('❌ REGISTER FORM VALIDATION FAILED');
+      return;
+    }
+
+    try {
+      isLoading.value = true;
+
+      final response = await RegisterService().register(
+        fullName: fullNameController.text.trim(),
+        email: emailController.text.trim(),
+        contactNo: contactController.text.trim(),
+        password: passwordController.text,
+        gstNumber: gstNumberController.text.trim(),
+        address: addressController.text.trim(),
+        panNumber: panNumberController.text.trim(),
+        state: stateController.text.trim(),
+        companyName: companyNameController.text.trim(),
+        gstDocument: gstDocument.value,
+      );
+
+      print('✅ REGISTER API SUCCESS');
+      print('Message: ${response.message}');
+      print('Success: ${response.success}');
+
+      Get.snackbar(
+        response.success ? 'Registered' : 'Failed',
+        response.message,
+        snackPosition: SnackPosition.TOP,
+      );
+
+      if (response.success) {
+        await OtpStorage.clear();
+
+        Get.offAllNamed(AppRoutes.home);
+      }
+    } on DioException catch (e) {
+      print('❌ REGISTER DIO ERROR');
+      print('Error: $e');
+
+      var message = 'Something went wrong. Please try again.';
+
+      final data = e.response?.data;
+
+      if (data is Map<String, dynamic>) {
+        final serverMessage =
+            data['message'] ?? data['detail'] ?? data['error'];
+
+        if (serverMessage is String && serverMessage.isNotEmpty) {
+          message = serverMessage;
+        }
+      } else if (e.response?.statusCode != null) {
+        message =
+            'Registration failed (HTTP ${e.response!.statusCode}). '
+            'Please try again.';
+      }
+
+      Get.snackbar(
+        'Failed',
+        message,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } catch (e, stackTrace) {
+      print('❌ REGISTER ERROR');
+      print('Error: $e');
+      print('StackTrace: $stackTrace');
+
+      Get.snackbar(
+        'Failed',
+        'Something went wrong. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void markOtpVerified() {
+    isOtpVerified.value = true;
   }
 
   void goToLogin() {
@@ -86,6 +242,12 @@ class SignupController extends GetxController {
     contactController.dispose();
     purposeController.dispose();
     passwordController.dispose();
+    companyNameController.dispose();
+    gstNumberController.dispose();
+    panNumberController.dispose();
+    stateController.dispose();
+    addressController.dispose();
+    gstDocumentNameController.dispose();
 
     super.onClose();
   }

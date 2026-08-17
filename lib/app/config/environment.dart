@@ -1,0 +1,4 @@
+enum ApiEnvironment {
+  staging,
+  production,
+}

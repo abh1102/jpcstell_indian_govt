@@ -151,6 +151,106 @@ class SignupScreen extends GetView<SignupController> {
                 const SizedBox(height: 12),
 
                 // =========================
+                // COMPANY NAME
+                // =========================
+
+                AppTextField(
+                  controller: controller.companyNameController,
+                  hintText: 'Company Name (optional)',
+                  prefixIcon: Icons.business_outlined,
+                  textInputAction: TextInputAction.next,
+                ),
+
+                const SizedBox(height: 12),
+
+                // =========================
+                // GST NUMBER
+                // =========================
+
+                AppTextField(
+                  controller: controller.gstNumberController,
+                  hintText: 'GST Number (optional)',
+                  prefixIcon: Icons.receipt_long_outlined,
+                  textInputAction: TextInputAction.next,
+
+                  validator: (value) {
+                    final text = (value ?? '').trim();
+
+                    if (text.isEmpty) {
+                      return null;
+                    }
+
+                    final gstPattern =
+                        RegExp(r'^[0-9A-Z]{15}$');
+
+                    if (!gstPattern.hasMatch(text.toUpperCase())) {
+                      return 'Enter a valid 15-character GST number';
+                    }
+
+                    return null;
+                  },
+                ),
+
+                const SizedBox(height: 12),
+
+                // =========================
+                // PAN NUMBER
+                // =========================
+
+                AppTextField(
+                  controller: controller.panNumberController,
+                  hintText: 'PAN Number (optional)',
+                  prefixIcon: Icons.badge_outlined,
+                  textInputAction: TextInputAction.next,
+
+                  validator: (value) {
+                    final text = (value ?? '').trim();
+
+                    if (text.isEmpty) {
+                      return null;
+                    }
+
+                    final panPattern =
+                        RegExp(r'^[A-Z]{5}[0-9]{4}[A-Z]$');
+
+                    if (!panPattern.hasMatch(text.toUpperCase())) {
+                      return 'Enter a valid 10-character PAN number';
+                    }
+
+                    return null;
+                  },
+                ),
+
+                const SizedBox(height: 12),
+
+                // =========================
+                // STATE
+                // =========================
+
+                AppTextField(
+                  controller: controller.stateController,
+                  hintText: 'State (optional)',
+                  prefixIcon: Icons.location_city_outlined,
+                  textInputAction: TextInputAction.next,
+                ),
+
+                const SizedBox(height: 12),
+
+                // =========================
+                // ADDRESS
+                // =========================
+
+                AppTextField(
+                  controller: controller.addressController,
+                  hintText: 'Address (optional)',
+                  prefixIcon: Icons.location_on_outlined,
+                  textInputAction: TextInputAction.next,
+                  maxLines: 2,
+                ),
+
+                const SizedBox(height: 12),
+
+                // =========================
                 // PURPOSE
                 // =========================
 
@@ -218,10 +318,45 @@ class SignupScreen extends GetView<SignupController> {
                   ),
                 ),
 
+                const SizedBox(height: 12),
+
+                // =========================
+                // GST DOCUMENT
+                // =========================
+
+                Obx(
+                  () => AppTextField(
+                    controller: controller.gstDocumentNameController,
+                    hintText: 'GST Document (optional)',
+                    prefixIcon: Icons.upload_file_outlined,
+                    readOnly: true,
+                    textInputAction: TextInputAction.next,
+
+                    suffixIcon: controller.isPickingDocument.value
+                        ? const Padding(
+                            padding: EdgeInsets.all(14),
+                            child: SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF0645C2),
+                              ),
+                            ),
+                          )
+                        : const Icon(
+                            Icons.attach_file,
+                            color: Color(0xFF5B6475),
+                          ),
+
+                    onTap: controller.pickGstDocument,
+                  ),
+                ),
+
                 const SizedBox(height: 28),
 
                 // =========================
-                // SEND OTP BUTTON
+                // SEND OTP / REGISTER BUTTON
                 // =========================
 
                 Obx(
@@ -232,7 +367,9 @@ class SignupScreen extends GetView<SignupController> {
                     child: ElevatedButton(
                       onPressed: controller.isLoading.value
                           ? null
-                          : controller.sendOtp,
+                          : (controller.isOtpVerified.value
+                                ? controller.register
+                                : controller.sendOtp),
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF0645C2),
@@ -259,10 +396,12 @@ class SignupScreen extends GetView<SignupController> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text(
-                              'Send OTP',
+                          : Text(
+                              controller.isOtpVerified.value
+                                  ? 'Register'
+                                  : 'Send OTP',
 
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                               ),

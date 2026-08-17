@@ -82,6 +82,27 @@ class LoginScreen extends GetView<LoginController> {
                       return 'Please enter mobile number or email';
                     }
 
+                    final input = value.trim();
+
+                    // If it contains '@', validate as an email address.
+                    if (input.contains('@')) {
+                      final emailPattern =
+                          RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
+
+                      if (!emailPattern.hasMatch(input)) {
+                        return 'Please enter a valid email address';
+                      }
+
+                      return null;
+                    }
+
+                    // Otherwise, validate as a 10-digit mobile number.
+                    final contactPattern = RegExp(r'^\d{10}$');
+
+                    if (!contactPattern.hasMatch(input)) {
+                      return 'Please enter a valid 10-digit mobile number';
+                    }
+
                     return null;
                   },
                 ),
