@@ -7,8 +7,8 @@ class SubscriptionController extends GetxController {
   // URL
   // ----------------------------------------------------------
 
-  // final String url = ApiConfig.subscriptionUrl;
-final String url="https://www.chatgpt.com";
+  final String url = ApiConfig.subscriptionUrl;
+// final String url="https://www.chatgpt.com";
   // ----------------------------------------------------------
   // LOADING STATE
   // ----------------------------------------------------------

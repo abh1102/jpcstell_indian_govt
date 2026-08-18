@@ -1,9 +1,14 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../app/services/login_service.dart';
 import '../../routes/app_routes.dart';
 
 class LoginController extends GetxController {
+  // Services
+  final LoginService _loginService = LoginService();
+
   // Controllers
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -32,22 +37,47 @@ class LoginController extends GetxController {
     try {
       isLoading.value = true;
 
-      // TODO:
-      // Call login API here
+      final email = emailController.text.trim();
+      final password = passwordController.text.trim();
 
-      await Future.delayed(
-        const Duration(seconds: 2),
+      final response = await _loginService.login(
+        email: email,
+        password: password,
       );
+
+      if (response.success) {
+        Get.snackbar(
+          'Success',
+          response.message,
+          snackPosition: SnackPosition.TOP,
+        );
+
+        // Navigate to home page (shell with bottom bar)
+        Get.offAllNamed(AppRoutes.home);
+      } else {
+        Get.snackbar(
+          'Login Failed',
+          response.message,
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
+    } on DioException catch (e) {
+      String errorMessage = 'Something went wrong. Please try again.';
+
+      if (e.response?.data is Map<String, dynamic>) {
+        final data = e.response?.data as Map<String, dynamic>;
+        errorMessage = data['message'] as String? ??
+            data['detail'] as String? ??
+            errorMessage;
+      } else if (e.message != null) {
+        errorMessage = e.message!;
+      }
 
       Get.snackbar(
-        'Success',
-        'Login successful',
-        snackPosition: SnackPosition.TOP,
+        'Login Failed',
+        errorMessage,
+        snackPosition: SnackPosition.BOTTOM,
       );
-
-      // Navigate to home page (shell with bottom bar)
-      Get.offAllNamed(AppRoutes.home);
-
     } catch (e) {
       Get.snackbar(
         'Login Failed',
