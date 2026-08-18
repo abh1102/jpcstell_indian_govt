@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 class MainController extends GetxController {
   // Tab order:
   // 0 Industry
-  // 1 Price
+  // 1 Subscription
   // 2 Home
   // 3 Report
   // 4 Support

@@ -54,11 +54,11 @@ class MainBottomBar extends StatelessWidget {
                     ),
                   ),
 
-                  // Price - INDEX 1
+                  // Subscription - INDEX 1
                   Expanded(
                     child: _NavItem(
-                      icon: Icons.sell_outlined,
-                      label: 'Price',
+                      icon: Icons.subscriptions_outlined,
+                      label: 'Subscription',
                       selected: currentIndex == 1,
                       onTap: () => onTap(1),
                     ),
@@ -169,7 +169,10 @@ class _NavItem extends StatelessWidget {
                 selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? activeColor : inactiveColor,
               ),
-              child: Text(label),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label),
+              ),
             ),
           ],
         ),

@@ -114,12 +114,16 @@ class SignupController extends GetxController {
     try {
       isPickingDocument.value = true;
 
-      final file = await FilePicker.pickFile(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+        // Loads the file into memory on web, where no local path exists.
+        withData: true,
       );
 
-      if (file != null) {
+      if (result != null && result.files.isNotEmpty) {
+        final file = result.files.single;
+
         gstDocument.value = file;
         gstDocumentNameController.text = file.name;
 

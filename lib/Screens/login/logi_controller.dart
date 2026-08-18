@@ -42,7 +42,7 @@ class LoginController extends GetxController {
       Get.snackbar(
         'Success',
         'Login successful',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
       );
 
       // Navigate to home page (shell with bottom bar)

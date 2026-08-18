@@ -14,5 +14,8 @@ class ApiConfig {
     return useProduction ? productionUrl : stagingUrl;
   }
 
-
+  /// Subscription (plans) page shown in the in-app webview.
+  static String get subscriptionUrl {
+    return '${baseUrl}subscription/';
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../model/register_response.dart';
 import '../config/api_config.dart';
@@ -117,17 +118,27 @@ class RegisterService {
 
     final localPath = file.path;
 
-    if (localPath != null) {
+    // On native platforms the file is available via its local path.
+    // On web, [path] is not a real filesystem path, so skip it.
+    if (localPath != null && !kIsWeb) {
       return MultipartFile.fromFile(
         localPath,
         filename: filename,
       );
     }
 
-    final bytes = await file.readAsBytes();
+    // On web the file contents are loaded into memory (withData: true).
+    final bytes = file.bytes;
+
+    if (bytes != null) {
+      return MultipartFile.fromBytes(
+        bytes,
+        filename: filename,
+      );
+    }
 
     return MultipartFile.fromBytes(
-      bytes,
+      await file.xFile.readAsBytes(),
       filename: filename,
     );
   }
