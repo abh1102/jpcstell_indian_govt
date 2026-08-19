@@ -24,6 +24,12 @@ class LoginService {
           'email': email,
           'password': password,
         },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+        ),
       );
 
       print('Login Response Status: ${response.statusCode}');

@@ -79,7 +79,8 @@ class LoginController extends GetxController {
       Get.snackbar(
         'Login Failed',
         errorMessage,
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP
+        ,
       );
     } catch (e) {
       Get.snackbar(
