@@ -11,4 +11,5 @@ abstract final class AppRoutes {
   static const String price = '/price';
   static const String newTicket = '/support/new-ticket';
   static const String aiAssistant = '/support/ai-assistant';
+  static const String forgotPassword = '/forgot-password';
 }

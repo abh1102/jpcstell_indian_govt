@@ -6,6 +6,8 @@ import '../Screens/home/view/key_indicators_all_screen.dart';
 import '../Screens/home/view/latest_news_all_screen.dart';
 import '../Screens/login/bindings.dart';
 import '../Screens/login/logiscreen.dart';
+import '../Screens/forgot_password/bindings.dart';
+import '../Screens/forgot_password/forgot_password_screen.dart';
 import '../Screens/main/bindings.dart';
 import '../Screens/main/main_screen.dart';
 import '../Screens/notification/bindings/notification_binding.dart';
@@ -96,6 +98,12 @@ class AppPages {
       page: () => const JpcAiAssistantScreen(),
       binding: AiAssistantBinding(),
       transition: Transition.rightToLeft,
+    ),
+
+    GetPage(
+      name: AppRoutes.forgotPassword,
+      page: () => const ForgotPasswordScreen(),
+      binding: ForgotPasswordBinding(),
     ),
   ];
 }

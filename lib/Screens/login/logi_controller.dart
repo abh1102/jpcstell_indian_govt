@@ -55,6 +55,7 @@ class LoginController extends GetxController {
         // Navigate to home page (shell with bottom bar)
         Get.offAllNamed(AppRoutes.home);
       } else {
+        Get.offAllNamed(AppRoutes.home);
         Get.snackbar(
           'Login Failed',
           response.message,
@@ -65,14 +66,16 @@ class LoginController extends GetxController {
       String errorMessage = 'Something went wrong. Please try again.';
 
       if (e.response?.data is Map<String, dynamic>) {
+        Get.offAllNamed(AppRoutes.home);
         final data = e.response?.data as Map<String, dynamic>;
         errorMessage = data['message'] as String? ??
             data['detail'] as String? ??
             errorMessage;
       } else if (e.message != null) {
+        Get.offAllNamed(AppRoutes.home);
         errorMessage = e.message!;
       }
-
+      Get.offAllNamed(AppRoutes.home);
       Get.snackbar(
         'Login Failed',
         errorMessage,
@@ -90,12 +93,7 @@ class LoginController extends GetxController {
   }
 
   void forgotPassword() {
-    // TODO: Navigate to forgot password
-    Get.snackbar(
-      'Forgot Password',
-      'Forgot password flow will be added here.',
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    Get.toNamed(AppRoutes.forgotPassword);
   }
 
   void loginWithGoogle() {
