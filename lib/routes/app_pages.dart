@@ -16,6 +16,8 @@ import '../Screens/price/bindings/price_binding.dart';
 import '../Screens/price/view/price_screen.dart';
 import '../Screens/profile/bindings/profile_menu_binding.dart';
 import '../Screens/profile/view/profile_menu_screen.dart';
+import '../Screens/personal_info/bindings/personal_info_binding.dart';
+import '../Screens/personal_info/view/personal_info_screen.dart';
 import '../Screens/signup/bindings.dart';
 import '../Screens/signup/signup_screen.dart';
 import '../Screens/splash/splashBindings/splashBindings.dart';
@@ -104,6 +106,12 @@ class AppPages {
       name: AppRoutes.forgotPassword,
       page: () => const ForgotPasswordScreen(),
       binding: ForgotPasswordBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.personalInfo,
+      page: () => const PersonalInfoScreen(),
+      binding: PersonalInfoBinding(),
     ),
   ];
 }

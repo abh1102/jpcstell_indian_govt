@@ -102,6 +102,7 @@ class ProfileMenuController extends GetxController {
     // Navigate based on menu item
     switch (index) {
       case 0: // Personal Information
+        navigateToPi();
         // TODO: Navigate to personal info screen
         break;
       case 1: // My Organisation
@@ -169,5 +170,8 @@ class ProfileMenuController extends GetxController {
   void logout() async {
     await _storageService.clearAll();
     Get.offAllNamed(AppRoutes.login);
+  }
+  void navigateToPi() async{
+    Get.offAllNamed(AppRoutes.personalInfo);
   }
 }

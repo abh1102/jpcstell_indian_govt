@@ -145,17 +145,14 @@ class SignupController extends GetxController {
   }
 
   Future<void> register() async {
-    print('========== REGISTER CLICKED ==========');
 
     _submittedOnce = true;
 
     if (!isOtpVerified.value) {
-      print('❌ OTP NOT VERIFIED');
       return;
     }
 
     if (!formKey.currentState!.validate()) {
-      print('❌ REGISTER FORM VALIDATION FAILED');
       return;
     }
 
@@ -175,7 +172,6 @@ class SignupController extends GetxController {
         gstDocument: gstDocument.value,
       );
 
-      print('✅ REGISTER API SUCCESS');
       print('Message: ${response.message}');
       print('Success: ${response.success}');
 
@@ -188,7 +184,7 @@ class SignupController extends GetxController {
       if (response.success) {
         await OtpStorage.clear();
 
-        Get.offAllNamed(AppRoutes.home);
+        Get.offAllNamed(AppRoutes.login);
       }
     } on DioException catch (e) {
       print('❌ REGISTER DIO ERROR');

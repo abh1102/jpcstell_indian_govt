@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/storage_service.dart';
 import '../../../routes/app_routes.dart';
 
 class SplashController extends GetxController {
   Timer? _timer;
+
+  final StorageService _storage = StorageService();
 
   @override
   void onInit() {
@@ -17,22 +20,24 @@ class SplashController extends GetxController {
     _timer = Timer(
       const Duration(seconds: 3),
           () {
-        debugPrint('🔥🔥 TIMER FINISHED');
-        debugPrint('🔥🔥 GOING TO LOGIN');
-
-        Get.offAllNamed(
-          AppRoutes.login,
-        );
+        _navigateUser();
       },
     );
+  }
+
+  void _navigateUser() {
+
+    if (_storage.isLoggedIn) {
+      Get.offAllNamed(AppRoutes.home);
+    } else {
+
+      Get.offAllNamed(AppRoutes.login);
+    }
   }
 
   @override
   void onClose() {
     _timer?.cancel();
-
-    debugPrint('🔥🔥 SPLASH CONTROLLER CLOSED');
-
     super.onClose();
   }
 }
