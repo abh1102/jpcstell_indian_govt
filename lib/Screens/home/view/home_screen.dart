@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/storage_service.dart';
 import '../../../routes/app_routes.dart';
 import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
@@ -57,9 +58,9 @@ class HomeScreen extends GetView<HomeController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Hello, User',
-                  style: TextStyle(
+                Text(
+                  'Hello, ${StorageService().displayName}',
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,

@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../app/services/login_service.dart';
+import '../../app/services/storage_service.dart';
 import '../../routes/app_routes.dart';
 
 class LoginController extends GetxController {
   // Services
   final LoginService _loginService = LoginService();
+  final StorageService _storageService = StorageService();
 
   // Controllers
   final emailController = TextEditingController();
@@ -46,6 +48,22 @@ class LoginController extends GetxController {
       );
 
       if (response.success) {
+        // Save user details to SharedPreferences
+        if (response.user != null) {
+          await _storageService.saveUserDetails(response.user!);
+          print('✅ User details saved: ${response.user}');
+        } else {
+          // Fallback: save at minimum the email the user typed
+          await _storageService.saveFromRegister(
+            fullName: '',
+            email: email,
+            contactNo: '',
+          );
+        }
+        if (response.token != null) {
+          await _storageService.saveToken(response.token!);
+        }
+
         Get.snackbar(
           'Success',
           response.message,
@@ -55,7 +73,6 @@ class LoginController extends GetxController {
         // Navigate to home page (shell with bottom bar)
         Get.offAllNamed(AppRoutes.home);
       } else {
-        Get.offAllNamed(AppRoutes.home);
         Get.snackbar(
           'Login Failed',
           response.message,
@@ -66,23 +83,22 @@ class LoginController extends GetxController {
       String errorMessage = 'Something went wrong. Please try again.';
 
       if (e.response?.data is Map<String, dynamic>) {
-        Get.offAllNamed(AppRoutes.home);
         final data = e.response?.data as Map<String, dynamic>;
         errorMessage = data['message'] as String? ??
             data['detail'] as String? ??
             errorMessage;
       } else if (e.message != null) {
-        Get.offAllNamed(AppRoutes.home);
         errorMessage = e.message!;
       }
-      Get.offAllNamed(AppRoutes.home);
+
       Get.snackbar(
         'Login Failed',
         errorMessage,
-        snackPosition: SnackPosition.TOP
-        ,
+        snackPosition: SnackPosition.TOP,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print('Login error: $e');
+      print('Login stackTrace: $stackTrace');
       Get.snackbar(
         'Login Failed',
         'Something went wrong. Please try again.',

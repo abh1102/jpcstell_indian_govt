@@ -18,15 +18,17 @@ class LoginService {
 
       await _ensureCsrfCookie();
 
+      final formData = FormData.fromMap({
+        'email': email,
+        'password': password,
+      });
+
       final response = await _dio.post(
         '${ApiConfig.baseUrl}${ApiEndpoints.login}',
-        data: {
-          'email': email,
-          'password': password,
-        },
+        data: formData,
         options: Options(
           headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded',
             'Accept': 'application/json',
           },
         ),

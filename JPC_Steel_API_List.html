@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPC Steel API Integration List</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1858D9;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #1858D9;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header h2 {
+            color: #666;
+            font-weight: normal;
+            font-size: 1.2em;
+        }
+        .header-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .header-info p {
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+        .header-info strong {
+            color: #1858D9;
+        }
+        h2 {
+            color: #1858D9;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin: 40px 0 20px;
+            font-size: 1.5em;
+        }
+        h3 {
+            color: #333;
+            margin: 30px 0 15px;
+            font-size: 1.2em;
+        }
+        .api-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            page-break-inside: avoid;
+        }
+        .api-card.integrated {
+            border-left: 4px solid #28a745;
+        }
+        .api-card.not-integrated {
+            border-left: 4px solid #dc3545;
+        }
+        .api-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .api-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+        .api-number {
+            background: #1858D9;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .status-integrated {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-not-integrated {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .priority-high {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .priority-medium {
+            background: #cce5ff;
+            color: #004085;
+        }
+        .priority-low {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        table th {
+            background: #f8f9fa;
+            color: #1858D9;
+            font-weight: 600;
+        }
+        table tr:hover {
+            background: #f8f9fa;
+        }
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+        .section-intro {
+            background: #e7f1ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1858D9;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-card h4 {
+            color: #1858D9;
+            margin-bottom: 10px;
+        }
+        .summary-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1858D9;
+        }
+        .summary-card .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .phase-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .phase-box h4 {
+            color: #1858D9;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .phase-box ul {
+            margin-left: 20px;
+        }
+        .phase-box li {
+            margin: 8px 0;
+        }
+        .phase-box .done {
+            color: #28a745;
+        }
+        .phase-box .todo {
+            color: #dc3545;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        @media print {
+            body {
+                padding: 20px;
+            }
+            .api-card {
+                break-inside: avoid;
+            }
+            h2 {
+                break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>JPC Steel Mobile App</h1>
+        <h2>Complete API Integration List</h2>
+        <div class="header-info">
+            <p><strong>Project:</strong> JPC Steel Flutter Mobile Application</p>
+            <p><strong>Base URL (Staging):</strong> https://staging.jpcsteel.com/</p>
+            <p><strong>API Type:</strong> REST (Django Backend with CSRF Protection)</p>
+            <p><strong>Date Generated:</strong> August 20, 2026</p>
+        </div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h4>Total APIs</h4>
+            <div class="number">36</div>
+            <div class="label">Endpoints Identified</div>
+        </div>
+        <div class="summary-card">
+            <h4>Integrated</h4>
+            <div class="number" style="color: #28a745;">3</div>
+            <div class="label">Already Working</div>
+        </div>
+        <div class="summary-card">
+            <h4>To Integrate</h4>
+            <div class="number" style="color: #dc3545;">33</div>
+            <div class="label">Pending Implementation</div>
+        </div>
+        <div class="summary-card">
+            <h4>High Priority</h4>
+            <div class="number" style="color: #ffc107;">16</div>
+            <div class="label">Critical APIs</div>
+        </div>
+    </div>
+
+    <!-- PART 1: INTEGRATED -->
+    <h2>Part 1: Currently Integrated APIs</h2>
+
+    <div class="api-card integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">1</span>
+                <span class="api-title">Send OTP</span>
+            </div>
+            <div>
+                <span class="status-badge status-integrated">✅ Integrated</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>send_opt/</code></td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Service File</th><td><code>lib/app/services/otp_service.dart</code></td></tr>
+            <tr><th>Parameters</th><td><code>email</code> (query parameter)</td></tr>
+            <tr><th>Response</th><td><code>SendOtpResponse</code> - otp, message</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">2</span>
+                <span class="api-title">Register</span>
+            </div>
+            <div>
+                <span class="status-badge status-integrated">✅ Integrated</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>register/</code></td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Service File</th><td><code>lib/app/services/register_service.dart</code></td></tr>
+            <tr><th>Content Type</th><td><code>multipart/form-data</code></td></tr>
+            <tr><th>Parameters</th><td>full_name, email, contact_no, password, gst_number, address, pan_number, state, company_name, gst_document</td></tr>
+            <tr><th>Response</th><td><code>RegisterResponse</code> - success, message</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">3</span>
+                <span class="api-title">Login</span>
+            </div>
+            <div>
+                <span class="status-badge status-integrated">✅ Integrated</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>membership-login/</code></td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Service File</th><td><code>lib/app/services/login_service.dart</code></td></tr>
+            <tr><th>Content Type</th><td><code>application/x-www-form-urlencoded</code></td></tr>
+            <tr><th>Parameters</th><td>email, password</td></tr>
+            <tr><th>Response</th><td><code>LoginResponse</code> - success, message</td></tr>
+        </table>
+    </div>
+
+    <!-- PART 2: TO BE INTEGRATED -->
+    <h2>Part 2: APIs To Be Integrated</h2>
+
+    <!-- AUTH APIs -->
+    <h3>2.1 Authentication & Account APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">4</span>
+                <span class="api-title">Forgot Password - Reset Password</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>reset-password/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Controller</th><td><code>forgot_password_controller.dart</code></td></tr>
+            <tr><th>Parameters</th><td>email, new_password, otp</td></tr>
+            <tr><th>Expected Response</th><td>success (bool), message (String)</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">5</span>
+                <span class="api-title">Logout</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>logout/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Controller</th><td><code>profile_menu_controller.dart</code></td></tr>
+            <tr><th>Expected Response</th><td>success (bool), message (String)</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">6</span>
+                <span class="api-title">Google Login</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>social-login/google/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Controller</th><td><code>logi_controller.dart</code></td></tr>
+            <tr><th>Parameters</th><td>access_token (Google OAuth token)</td></tr>
+            <tr><th>Expected Response</th><td>success, token, user object</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">7</span>
+                <span class="api-title">OTP Login</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>login-otp/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Parameters</th><td>email, otp</td></tr>
+            <tr><th>Expected Response</th><td>success, token, user object</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">8</span>
+                <span class="api-title">Get User Profile</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>profile/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Controller</th><td><code>profile_menu_controller.dart</code></td></tr>
+            <tr><th>Expected Response</th><td>user_id, full_name, email, contact_no, company_name, gst_number, pan_number, state, address, profile_image</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">9</span>
+                <span class="api-title">Update Profile</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>profile/update/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>PUT / PATCH</code></td></tr>
+            <tr><th>Parameters</th><td>full_name, contact_no, company_name, gst_number, pan_number, state, address, profile_image</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">10</span>
+                <span class="api-title">Change Password</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>change-password/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Parameters</th><td>current_password, new_password, confirm_password</td></tr>
+        </table>
+    </div>
+
+    <!-- HOME APIs -->
+    <h3>2.2 Home Screen APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">11</span>
+                <span class="api-title">Get Carousel/Banner Data</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>home/carousel/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>Array of {id, title, image_url, redirect_url}</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">12</span>
+                <span class="api-title">Get Key Indicators</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>home/key-indicators/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>Array of {title, value, unit, change, is_positive}</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">13</span>
+                <span class="api-title">Get Latest News</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>home/latest-news/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>page, limit</td></tr>
+            <tr><th>Expected Response</th><td>Array of {id, title, description, date, image, url}, total_count, page</td></tr>
+        </table>
+    </div>
+
+    <!-- INDUSTRY APIs -->
+    <h3>2.3 Industry Data APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">14</span>
+                <span class="api-title">Get Industry Sectors</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>industry/sectors/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>summary object + array of sectors with name, value, change, is_up, icon, color</td></tr>
+        </table>
+    </div>
+
+    <!-- PRICE APIs -->
+    <h3>2.4 Price Data APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">15</span>
+                <span class="api-title">Get Product List</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>prices/products/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>Array of {id, name}</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">16</span>
+                <span class="api-title">Get Price by Product and City</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>prices/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>product, city, period (1W/1M/3M/6M/1Y)</td></tr>
+            <tr><th>Expected Response</th><td>product, city, current_price, change, chart_data array</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">17</span>
+                <span class="api-title">Get City-wise Prices</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>prices/city-wise/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>product</td></tr>
+            <tr><th>Expected Response</th><td>Array of {city, price, change}</td></tr>
+        </table>
+    </div>
+
+    <!-- REPORT APIs -->
+    <h3>2.5 Reports APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">18</span>
+                <span class="api-title">Get Reports List</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>reports/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>category, page, limit</td></tr>
+            <tr><th>Expected Response</th><td>Array of reports with id, title, file_type, file_size, category, download_url</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">19</span>
+                <span class="api-title">Download Report</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>reports/{report_id}/download/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Response</th><td>Binary file stream (PDF/Excel)</td></tr>
+        </table>
+    </div>
+
+    <!-- TICKET APIs -->
+    <h3>2.6 Support/Tickets APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">20</span>
+                <span class="api-title">Get Support Tickets</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>tickets/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>status, page</td></tr>
+            <tr><th>Expected Response</th><td>Array of tickets + summary (open_count, in_progress_count, resolved_count)</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">21</span>
+                <span class="api-title">Create New Ticket</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>tickets/create/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Parameters</th><td>category, priority, subject, description</td></tr>
+            <tr><th>Expected Response</th><td>success, message, ticket object</td></tr>
+        </table>
+    </div>
+
+    <!-- NOTIFICATION APIs -->
+    <h3>2.7 Notifications APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">22</span>
+                <span class="api-title">Get Notifications</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-high">🔴 HIGH</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>notifications/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Query Params</th><td>page, limit</td></tr>
+            <tr><th>Expected Response</th><td>Array of notifications + unread_count</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">23</span>
+                <span class="api-title">Mark All Notifications as Read</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>notifications/read-all/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>PUT / POST</code></td></tr>
+            <tr><th>Expected Response</th><td>success, message, updated_count</td></tr>
+        </table>
+    </div>
+
+    <!-- AI APIs -->
+    <h3>2.8 AI Assistant APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">24</span>
+                <span class="api-title">Send Chat Message (AI)</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>ai/chat/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>POST</code></td></tr>
+            <tr><th>Parameters</th><td>message, context (optional)</td></tr>
+            <tr><th>Expected Response</th><td>response, suggestions array, data</td></tr>
+        </table>
+    </div>
+
+    <!-- SUBSCRIPTION APIs -->
+    <h3>2.9 Subscription APIs</h3>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">25</span>
+                <span class="api-title">Get Subscription Plans</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>subscription/plans/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>Array of plans with id, name, price, features, is_popular</td></tr>
+        </table>
+    </div>
+
+    <div class="api-card not-integrated">
+        <div class="api-header">
+            <div>
+                <span class="api-number">26</span>
+                <span class="api-title">Get User Subscription Status</span>
+            </div>
+            <div>
+                <span class="status-badge status-not-integrated">❌ Not Integrated</span>
+                <span class="priority-badge priority-medium">🟡 MEDIUM</span>
+            </div>
+        </div>
+        <table>
+            <tr><th>Endpoint</th><td><code>subscription/status/</code> (TBD)</td></tr>
+            <tr><th>Method</th><td><code>GET</code></td></tr>
+            <tr><th>Expected Response</th><td>has_subscription, plan_name, start_date, end_date, is_active, features_enabled</td></tr>
+        </table>
+    </div>
+
+    <!-- PART 3: SUMMARY -->
+    <h2>Part 3: Summary & Implementation Plan</h2>
+
+    <h3>Priority Breakdown</h3>
+    <table>
+        <tr>
+            <th>Priority</th>
+            <th>Count</th>
+            <th>APIs</th>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-high">🔴 HIGH</span></td>
+            <td><strong>16</strong></td>
+            <td>Reset Password, Get Profile, Key Indicators, Latest News, Industry Sectors, Product Prices, City Prices, Price Chart, Reports List, Download Report, Support Tickets, Create Ticket, Get Notifications, and more</td>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-medium">🟡 MEDIUM</span></td>
+            <td><strong>18</strong></td>
+            <td>Logout, Google Login, OTP Login, Update Profile, Change Password, Carousel, Product List, Ticket Details, Mark Read, AI Chat, Subscription APIs, and more</td>
+        </tr>
+        <tr>
+            <td><span class="priority-badge priority-low">🟢 LOW</span></td>
+            <td><strong>2</strong></td>
+            <td>AI Quick Actions, Notification Settings</td>
+        </tr>
+    </table>
+
+    <h3>Recommended Implementation Phases</h3>
+
+    <div class="phase-box">
+        <h4>Phase 1: Core Features (Week 1-2)</h4>
+        <ul>
+            <li class="done">✅ Login API (Already done)</li>
+            <li class="done">✅ Register API (Already done)</li>
+            <li class="done">✅ OTP API (Already done)</li>
+            <li class="todo">🔲 Reset Password API</li>
+            <li class="todo">🔲 Logout API</li>
+            <li class="todo">🔲 Get User Profile API</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 2: Home & Industry (Week 2-3)</h4>
+        <ul>
+            <li class="todo">🔲 Get Key Indicators API</li>
+            <li class="todo">🔲 Get Latest News API</li>
+            <li class="todo">🔲 Get Carousel API</li>
+            <li class="todo">🔲 Get Industry Sectors API</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 3: Prices (Week 3-4)</h4>
+        <ul>
+            <li class="todo">🔲 Get Product List API</li>
+            <li class="todo">🔲 Get Price by Product/City API</li>
+            <li class="todo">🔲 Get City-wise Prices API</li>
+            <li class="todo">🔲 Get Price Chart API</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 4: Reports (Week 4-5)</h4>
+        <ul>
+            <li class="todo">🔲 Get Reports List API</li>
+            <li class="todo">🔲 Download Report API</li>
+            <li class="todo">🔲 Save Report API</li>
+            <li class="todo">🔲 Get Saved Reports API</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 5: Support & Notifications (Week 5-6)</h4>
+        <ul>
+            <li class="todo">🔲 Get Support Tickets API</li>
+            <li class="todo">🔲 Create Ticket API</li>
+            <li class="todo">🔲 Get Notifications API</li>
+            <li class="todo">🔲 Mark as Read API</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 6: Profile & Subscription (Week 6-7)</h4>
+        <ul>
+            <li class="todo">🔲 Update Profile API</li>
+            <li class="todo">🔲 Change Password API</li>
+            <li class="todo">🔲 Organisation APIs</li>
+            <li class="todo">🔲 Subscription APIs</li>
+        </ul>
+    </div>
+
+    <div class="phase-box">
+        <h4>Phase 7: AI & Extras (Week 7-8)</h4>
+        <ul>
+            <li class="todo">🔲 AI Chat API</li>
+            <li class="todo">🔲 Social Login APIs</li>
+            <li class="todo">🔲 Notification Settings API</li>
+        </ul>
+    </div>
+
+    <!-- TECHNICAL NOTES -->
+    <h2>Part 4: Technical Notes</h2>
+
+    <h3>4.1 Authentication Headers</h3>
+    <div class="code-block">
+        Headers:<br>
+        &nbsp;&nbsp;Content-Type: application/json<br>
+        &nbsp;&nbsp;Accept: application/json<br>
+        &nbsp;&nbsp;X-CSRFToken: &lt;csrf_token_from_cookie&gt;<br>
+        &nbsp;&nbsp;Referer: https://staging.jpcsteel.com/
+    </div>
+
+    <h3>4.2 Standard Error Response Format</h3>
+    <div class="code-block">
+        {<br>
+        &nbsp;&nbsp;"success": false,<br>
+        &nbsp;&nbsp;"message": "Error description",<br>
+        &nbsp;&nbsp;"errors": {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"field_name": ["Error message"]<br>
+        &nbsp;&nbsp;}<br>
+        }
+    </div>
+
+    <h3>4.3 Pagination Format</h3>
+    <div class="code-block">
+        {<br>
+        &nbsp;&nbsp;"data": [...],<br>
+        &nbsp;&nbsp;"meta": {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"current_page": 1,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"total_pages": 10,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"total_count": 100,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"per_page": 10<br>
+        &nbsp;&nbsp;}<br>
+        }
+    </div>
+
+    <h3>4.4 New Service Files to Create</h3>
+    <div class="code-block">
+        lib/app/services/<br>
+        ├── login_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✅ EXISTS<br>
+        ├── otp_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✅ EXISTS<br>
+        ├── register_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✅ EXISTS<br>
+        ├── home_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── industry_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── price_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── report_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── ticket_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── notification_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── profile_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── subscription_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        ├── ai_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE<br>
+        └── auth_service.dart &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;🔲 CREATE
+    </div>
+
+    <div class="footer">
+        <p><strong>JPC Steel API Integration List</strong></p>
+        <p>Generated: August 20, 2026 | Version 1.0</p>
+        <p>To save as PDF: Press Ctrl+P (or Cmd+P on Mac) → Select "Save as PDF" as destination</p>
+    </div>
+</body>
+</html>

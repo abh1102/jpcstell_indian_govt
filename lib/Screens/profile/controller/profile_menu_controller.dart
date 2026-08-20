@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/storage_service.dart';
+import '../../../routes/app_routes.dart';
 import '../model/profile_menu_item_model.dart';
 
 class ProfileMenuController extends GetxController {
+  // ----------------------------------------------------------
+  // SERVICES
+  // ----------------------------------------------------------
+
+  final StorageService _storageService = StorageService();
+
   // ----------------------------------------------------------
   // USER PROFILE
   // ----------------------------------------------------------
@@ -60,6 +68,28 @@ class ProfileMenuController extends GetxController {
   ];
 
   // ----------------------------------------------------------
+  // INIT
+  // ----------------------------------------------------------
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadUserProfile();
+  }
+
+  void _loadUserProfile() {
+    userName.value = _storageService.fullName.isNotEmpty
+        ? _storageService.fullName
+        : _storageService.displayName;
+    userEmail.value = _storageService.email.isNotEmpty
+        ? _storageService.email
+        : 'user@sample.gov.in';
+    userPhone.value = _storageService.contactNo.isNotEmpty
+        ? _storageService.contactNo
+        : '+91 98765 43210';
+  }
+
+  // ----------------------------------------------------------
   // MENU TAP
   // ----------------------------------------------------------
 
@@ -69,9 +99,30 @@ class ProfileMenuController extends GetxController {
       return;
     }
 
-    // TODO:
-    // Later navigate to the corresponding screen here, e.g.
-    // Get.toNamed(AppRoutes.personalInformation);
+    // Navigate based on menu item
+    switch (index) {
+      case 0: // Personal Information
+        // TODO: Navigate to personal info screen
+        break;
+      case 1: // My Organisation
+        // TODO: Navigate to organisation screen
+        break;
+      case 2: // My Subscriptions
+        // TODO: Navigate to subscription screen
+        break;
+      case 3: // Saved Reports
+        // TODO: Navigate to saved reports
+        break;
+      case 4: // Support Tickets
+        // TODO: Navigate to support tickets
+        break;
+      case 5: // Notification Settings
+        // TODO: Navigate to notification settings
+        break;
+      case 6: // Change Password
+        // TODO: Navigate to change password
+        break;
+    }
   }
 
   // ----------------------------------------------------------
@@ -115,7 +166,8 @@ class ProfileMenuController extends GetxController {
     );
   }
 
-  void logout() {
-    // TODO: Add logout logic here (clear session, go to login, etc.)
+  void logout() async {
+    await _storageService.clearAll();
+    Get.offAllNamed(AppRoutes.login);
   }
 }
