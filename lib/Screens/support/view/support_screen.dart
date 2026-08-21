@@ -69,119 +69,98 @@ class SupportScreen extends GetView<SupportController> {
       // BODY
       // ============================================================
       body: SafeArea(
-        child: Obx(
-          () => ListView(
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 90),
-            children: [
-
-              // ======================================================
-              // STATUS CARDS
-              // ======================================================
-              Row(
-                children: [
-                  Expanded(
-                    child: StatusCard(
-                      title: 'Open',
-                      count: controller.openCount,
-                      color: const Color(0xFF1858D9),
-                      background: Colors.white,
-                    ),
-                  ),
-
-                  const SizedBox(width: 6),
-
-                  Expanded(
-                    child: StatusCard(
-                      title: 'In Progress',
-                      count: controller.inProgressCount,
-                      color: const Color(0xFFF28B20),
-                      background: Colors.white,
-                    ),
-                  ),
-
-                  const SizedBox(width: 6),
-
-                  Expanded(
-                    child: StatusCard(
-                      title: 'Resolved',
-                      count: controller.resolvedCount,
-                      color: const Color(0xFF18A957),
-                      background: Colors.white,
-                    ),
-                  ),
-                ],
+        child: Obx(() {
+          if (controller.isLoading.value) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFF064E8C),
               ),
+            );
+          }
 
-              const SizedBox(height: 14),
+          return RefreshIndicator(
+            onRefresh: () => controller.loadTickets(),
+            color: const Color(0xFF064E8C),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(8, 10, 8, 90),
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
 
-              // ======================================================
-              // MY TICKETS HEADER
-              // ======================================================
-              Row(
-                children: [
-                  const Text(
-                    'My Tickets',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF252B33),
-                    ),
-                  ),
+                // Row(
+                //   children: [
+                //     Expanded(
+                //       child: StatusCard(
+                //         title: 'Open',
+                //         count: controller.openCount.value,
+                //         color: const Color(0xFF1858D9),
+                //         background: Colors.white,
+                //       ),
+                //     ),
+                //
+                //     const SizedBox(width: 6),
+                //
+                //     Expanded(
+                //       child: StatusCard(
+                //         title: 'In Progress',
+                //         count: controller.inProgressCount.value,
+                //         color: const Color(0xFFF28B20),
+                //         background: Colors.white,
+                //       ),
+                //     ),
+                //
+                //     const SizedBox(width: 6),
+                //
+                //     Expanded(
+                //       child: StatusCard(
+                //         title: 'Resolved',
+                //         count: controller.resolvedCount.value,
+                //         color: const Color(0xFF18A957),
+                //         background: Colors.white,
+                //       ),
+                //     ),
+                //   ],
+                // ),
 
-                  const Spacer(),
+                // const SizedBox(height: 14),
 
-                  GestureDetector(
-                    onTap: () {},
-                    child: const Text(
-                      'View All',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF1556D8),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                // Row(
+                //   children: [
+                //     const Text(
+                //       'My Tickets',
+                //       style: TextStyle(
+                //         fontSize: 13,
+                //         fontWeight: FontWeight.w700,
+                //         color: Color(0xFF252B33),
+                //       ),
+                //     ),
+                //
+                //     const Spacer(),
+                //   ],
+                // ),
 
-              const SizedBox(height: 6),
+                const SizedBox(height: 6),
 
-              // ======================================================
-              // TICKETS
-              // ======================================================
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 8,
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    for (var index = 0; index < controller.tickets.length; index++) ...[
-                      if (index > 0)
-                        const Divider(
-                          height: 1,
-                          thickness: 0.5,
-                          color: Color(0xFFE8ECF1),
-                        ),
-
-                      TicketItem(
+                // ======================================================
+                // TICKETS OR EMPTY STATE
+                // ======================================================
+                if (controller.tickets.isEmpty)
+                  _buildEmptyState()
+                else
+                  ...List.generate(
+                    controller.tickets.length,
+                    (index) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TicketItem(
                         ticket: controller.tickets[index],
                         onTap: () =>
                             controller.onTicketTap(controller.tickets[index]),
                       ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        }),
       ),
 
       // ============================================================
@@ -189,6 +168,43 @@ class SupportScreen extends GetView<SupportController> {
       // ============================================================
       floatingActionButton: ChatbotFloatingButton(
         onTap: controller.openAiAssistant,
+      ),
+    );
+  }
+
+  // ==============================================================
+  // EMPTY STATE
+  // ==============================================================
+
+  Widget _buildEmptyState() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      child: const Column(
+        children: [
+          Icon(
+            Icons.support_agent_outlined,
+            size: 56,
+            color: Color(0xFFB0B8C4),
+          ),
+          SizedBox(height: 12),
+          Text(
+            'No tickets yet',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF5A6474),
+            ),
+          ),
+          SizedBox(height: 6),
+          Text(
+            'Tap "New Ticket" to create your first support ticket',
+            style: TextStyle(
+              fontSize: 12,
+              color: Color(0xFF9099A5),
+            ),
+          ),
+        ],
       ),
     );
   }

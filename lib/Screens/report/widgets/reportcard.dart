@@ -1,14 +1,21 @@
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
 import '../../../model/report_model.dart';
-import 'package:flutter/material.dart';
+
 class ReportCard extends StatelessWidget {
   final ReportModel report;
   final VoidCallback onDownload;
+  final bool isDownloading;
+  final double downloadProgress;
+  final bool isDownloaded;
 
   const ReportCard({
+    super.key,
     required this.report,
     required this.onDownload,
+    this.isDownloading = false,
+    this.downloadProgress = 0.0,
+    this.isDownloaded = false,
   });
 
   @override
@@ -26,82 +33,133 @@ class ReportCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.035),
+            color: Colors.black.withValues(alpha: 0.035),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
         ],
       ),
-      child: Row(
+      child: Column(
         children: [
-          // ----------------------------------------------------
-          // FILE ICON
-          // ----------------------------------------------------
+          Row(
+            children: [
+              // ------------------------------------------------
+              // FILE ICON
+              // ------------------------------------------------
 
-          _FileIcon(
-            fileType: report.fileType,
-          ),
+              _FileIcon(
+                fileType: report.fileType,
+              ),
 
-          const SizedBox(width: 14),
+              const SizedBox(width: 14),
 
-          // ----------------------------------------------------
-          // REPORT INFO
-          // ----------------------------------------------------
+              // ------------------------------------------------
+              // REPORT INFO
+              // ------------------------------------------------
 
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  report.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF15191F),
-                    fontSize: 15,
-                    height: 1.35,
-                    fontWeight: FontWeight.w700,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      report.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFF15191F),
+                        fontSize: 15,
+                        height: 1.35,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Text(
+                      report.fileSize.isNotEmpty
+                          ? '${report.fileType}  •  ${report.fileSize}'
+                          : report.fileType,
+                      style: TextStyle(
+                        color: Colors.grey.shade600,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(width: 8),
+
+              // ------------------------------------------------
+              // DOWNLOAD / DOWNLOADED
+              // ------------------------------------------------
+
+              if (isDownloading)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: SizedBox(
+                      width: 25,
+                      height: 25,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        value: downloadProgress > 0 ? downloadProgress : null,
+                        color: const Color(0xFF073B82),
+                        backgroundColor: const Color(0xFFE6EAF0),
+                      ),
+                    ),
+                  ),
+                )
+              else if (isDownloaded)
+                const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(
+                    Icons.check_circle,
+                    size: 26,
+                    color: Color(0xFF16A866),
+                  ),
+                )
+              else
+                GestureDetector(
+                  onTap: onDownload,
+                  behavior: HitTestBehavior.opaque,
+                  child: const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Icon(
+                      Icons.download_outlined,
+                      size: 25,
+                      color: Color(0xFF182332),
+                    ),
                   ),
                 ),
-
-                const SizedBox(height: 8),
-
-                Text(
-                  '${report.fileType}  •  ${report.fileSize}',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
+            ],
           ),
 
-          const SizedBox(width: 8),
+          // ------------------------------------------------
+          // PROGRESS BAR (shown during download)
+          // ------------------------------------------------
 
-          // ----------------------------------------------------
-          // DOWNLOAD
-          // ----------------------------------------------------
-
-          GestureDetector(
-            onTap: onDownload,
-            behavior: HitTestBehavior.opaque,
-            child: const Padding(
-              padding: EdgeInsets.all(8),
-              child: Icon(
-                Icons.download_outlined,
-                size: 25,
-                color: Color(0xFF182332),
+          if (isDownloading) ...[
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: downloadProgress > 0 ? downloadProgress : null,
+                minHeight: 4,
+                backgroundColor: const Color(0xFFE6EAF0),
+                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF073B82)),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
   }
 }
+
 class _FileIcon extends StatelessWidget {
   final String fileType;
 
@@ -111,8 +169,7 @@ class _FileIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isExcel =
-        fileType.toLowerCase() == 'excel';
+    final bool isExcel = fileType.toLowerCase() == 'excel';
 
     final Color backgroundColor = isExcel
         ? const Color(0xFFE5F8EF)

@@ -7,4 +7,10 @@ class ApiEndpoints {
   // Home APIs
   static const String keyIndicators = 'apikey-indicators/';
   static const String latestNews = 'apilatest-news/';
+
+  // Reports API
+  static const String allReports = 'api/all-reports/';
+
+  // Support Tickets API
+  static const String createTicket = 'apisupport/tickets/';
 }

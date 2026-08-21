@@ -17,7 +17,7 @@ class AiAssistantController extends GetxController {
 
   final messages = <ChatMessage>[
     ChatMessage(
-      text: 'Hello! 👋\n\nI’m your JPC AI Assistant.\nHow can I help you today?',
+      text: 'Hello! 👋\n\nWelcome to the Joint Plant Committee (JPC) — Ministry of Steel. How may I assist you today?',
       isBot: true,
     ),
   ].obs;

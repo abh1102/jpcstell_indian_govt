@@ -156,7 +156,7 @@ class SignupScreen extends GetView<SignupController> {
 
                 AppTextField(
                   controller: controller.companyNameController,
-                  hintText: 'Company Name (optional)',
+                  hintText: 'Company Name',
                   prefixIcon: Icons.business_outlined,
                   textInputAction: TextInputAction.next,
                 ),
@@ -169,7 +169,7 @@ class SignupScreen extends GetView<SignupController> {
 
                 AppTextField(
                   controller: controller.gstNumberController,
-                  hintText: 'GST Number (optional)',
+                  hintText: 'GST Number',
                   prefixIcon: Icons.receipt_long_outlined,
                   textInputAction: TextInputAction.next,
 
@@ -199,7 +199,7 @@ class SignupScreen extends GetView<SignupController> {
 
                 AppTextField(
                   controller: controller.panNumberController,
-                  hintText: 'PAN Number (optional)',
+                  hintText: 'PAN Number',
                   prefixIcon: Icons.badge_outlined,
                   textInputAction: TextInputAction.next,
 
@@ -229,30 +229,21 @@ class SignupScreen extends GetView<SignupController> {
 
                 AppTextField(
                   controller: controller.stateController,
-                  hintText: 'State (optional)',
+                  hintText: 'State',
                   prefixIcon: Icons.location_city_outlined,
                   textInputAction: TextInputAction.next,
                 ),
 
                 const SizedBox(height: 12),
-
-                // =========================
-                // ADDRESS
-                // =========================
-
                 AppTextField(
                   controller: controller.addressController,
-                  hintText: 'Address (optional)',
+                  hintText: 'Address',
                   prefixIcon: Icons.location_on_outlined,
                   textInputAction: TextInputAction.next,
                   maxLines: 2,
                 ),
 
                 const SizedBox(height: 12),
-
-                // =========================
-                // PURPOSE
-                // =========================
 
                 AppTextField(
                   controller: controller.purposeController,
@@ -278,11 +269,6 @@ class SignupScreen extends GetView<SignupController> {
                 ),
 
                 const SizedBox(height: 12),
-
-                // =========================
-                // PASSWORD
-                // =========================
-
                 Obx(
                   () => AppTextField(
                     controller: controller.passwordController,
@@ -327,7 +313,7 @@ class SignupScreen extends GetView<SignupController> {
                 Obx(
                   () => AppTextField(
                     controller: controller.gstDocumentNameController,
-                    hintText: 'GST Document (optional)',
+                    hintText: 'GST Document',
                     prefixIcon: Icons.upload_file_outlined,
                     readOnly: true,
                     textInputAction: TextInputAction.next,
@@ -354,10 +340,6 @@ class SignupScreen extends GetView<SignupController> {
                 ),
 
                 const SizedBox(height: 28),
-
-                // =========================
-                // SEND OTP / REGISTER BUTTON
-                // =========================
 
                 Obx(
                   () => SizedBox(
@@ -412,9 +394,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 28),
 
-                // =========================
-                // DIVIDER
-                // =========================
 
                 const Divider(
                   color: Color(0xFFE7EAF0),

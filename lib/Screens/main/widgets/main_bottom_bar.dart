@@ -44,11 +44,11 @@ class MainBottomBar extends StatelessWidget {
                   // LEFT SIDE
                   // =================================================
 
-                  // Industry - INDEX 0
+                  // Profile - INDEX 0
                   Expanded(
                     child: _NavItem(
-                      icon: Icons.factory_outlined,
-                      label: 'Industry',
+                      icon: Icons.person_outline_rounded,
+                      label: 'Profile',
                       selected: currentIndex == 0,
                       onTap: () => onTap(0),
                     ),

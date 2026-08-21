@@ -2,7 +2,8 @@ import 'package:get/get.dart';
 
 import '../home/bindings/home_bindings.dart';
 import '../home/controller/home_controller.dart';
-import '../industry/bindings/industry_binding.dart';
+// import '../industry/bindings/industry_binding.dart';
+import '../profile/bindings/profile_menu_binding.dart';
 import '../report/report_binding.dart';
 import '../subscription/bindings/subscription_binding.dart';
 import '../support/bindings/support_binding.dart';
@@ -21,7 +22,8 @@ class MainBinding extends Bindings {
     );
     HomeBinding().dependencies();
 
-    IndustryBinding().dependencies();
+    // IndustryBinding().dependencies();
+    ProfileMenuBinding().dependencies();
 
     ReportBinding().dependencies();
 

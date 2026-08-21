@@ -11,14 +11,19 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F9FC),
 
-      // ============================================================
-      // APP BAR
-      // ============================================================
+
       appBar: AppBar(
         backgroundColor: const Color(0xFF064E8C),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
+
+        // Back button
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Get.back(),
+        ),
+
         title: const Text(
           'Personal Information',
           style: TextStyle(
@@ -27,10 +32,6 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
           ),
         ),
       ),
-
-      // ============================================================
-      // BODY
-      // ============================================================
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),

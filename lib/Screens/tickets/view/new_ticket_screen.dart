@@ -216,25 +216,39 @@ class NewTicketScreen extends GetView<NewTicketController> {
               // ====================================================
               // CREATE TICKET
               // ====================================================
-              SizedBox(
-                width: double.infinity,
-                height: 46,
-                child: ElevatedButton(
-                  onPressed: controller.createTicket,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0D5CFF),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(9),
+              Obx(
+                () => SizedBox(
+                  width: double.infinity,
+                  height: 46,
+                  child: ElevatedButton(
+                    onPressed: controller.isSubmitting.value
+                        ? null
+                        : controller.createTicket,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF0D5CFF),
+                      disabledBackgroundColor: const Color(0xFF0D5CFF).withValues(alpha: 0.6),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(9),
+                      ),
                     ),
-                  ),
-                  child: const Text(
-                    'Submit Ticket',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    child: controller.isSubmitting.value
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            'Submit Ticket',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                   ),
                 ),
               ),

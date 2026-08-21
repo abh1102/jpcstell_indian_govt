@@ -1,0 +1,83 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
+import '../config/api_config.dart';
+import '../config/network/api_client.dart';
+import '../config/network/api_endpoints.dart';
+import 'storage_service.dart';
+
+class TicketService {
+  final Dio _dio = ApiClient().dio;
+
+  /// Creates a new support ticket.
+  ///
+  /// Returns `true` on success, `false` on failure.
+  Future<bool> createTicket({
+    required String category,
+    required String subject,
+    required String priority,
+    required String description,
+  }) async {
+    try {
+      final url = '${ApiConfig.baseUrl}${ApiEndpoints.createTicket}';
+      final userId = StorageService().userId;
+
+      if (kDebugMode) {
+        print('Create Ticket URL: $url');
+        print('Create Ticket user_id: $userId');
+      }
+
+      final formData = FormData.fromMap({
+        'user_id': userId,
+        'category': category,
+        'subject': subject,
+        'priority': priority,
+        'description': description,
+      });
+
+      final response = await _dio.post(
+        url,
+        data: formData,
+        options: Options(
+          headers: {
+            'Accept': 'application/json',
+          },
+        ),
+      );
+
+      if (kDebugMode) {
+        print('Create Ticket Response Status: ${response.statusCode}');
+        print('Create Ticket Response Data: ${response.data}');
+      }
+
+      final data = response.data;
+
+      if (data is Map<String, dynamic>) {
+        final success = data['success'] as bool? ?? false;
+        return success;
+      }
+
+      return false;
+    } on DioException catch (e) {
+      if (kDebugMode) {
+        print('========== CREATE TICKET DIO ERROR ==========');
+        print('Error Type: ${e.type}');
+        print('Error Message: ${e.message}');
+        print('URL: ${e.requestOptions.uri}');
+        print('Method: ${e.requestOptions.method}');
+        print('Status Code: ${e.response?.statusCode}');
+        print('Response Data: ${e.response?.data}');
+        print('==============================================');
+      }
+      return false;
+    } catch (e, stackTrace) {
+      if (kDebugMode) {
+        print('========== CREATE TICKET UNKNOWN ERROR ==========');
+        print('Error: $e');
+        print('StackTrace: $stackTrace');
+        print('==================================================');
+      }
+      return false;
+    }
+  }
+}

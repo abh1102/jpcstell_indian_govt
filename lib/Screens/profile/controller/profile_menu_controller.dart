@@ -30,30 +30,30 @@ class ProfileMenuController extends GetxController {
       title: 'Personal Information',
     ),
 
-    ProfileMenuItemModel(
-      icon: Icons.business_outlined,
-      title: 'My Organisation',
-    ),
+    // ProfileMenuItemModel(
+    //   icon: Icons.business_outlined,
+    //   title: 'My Organisation',
+    // ),
 
-    ProfileMenuItemModel(
-      icon: Icons.card_membership_outlined,
-      title: 'My Subscriptions',
-    ),
+    // ProfileMenuItemModel(
+    //   icon: Icons.card_membership_outlined,
+    //   title: 'My Subscriptions',
+    // ),
 
     ProfileMenuItemModel(
       icon: Icons.description_outlined,
       title: 'Saved Reports',
     ),
-
-    ProfileMenuItemModel(
-      icon: Icons.support_agent_outlined,
-      title: 'Support Tickets',
-    ),
-
-    ProfileMenuItemModel(
-      icon: Icons.notifications_none_rounded,
-      title: 'Notification Settings',
-    ),
+    //
+    // ProfileMenuItemModel(
+    //   icon: Icons.support_agent_outlined,
+    //   title: 'Support Tickets',
+    // ),
+    //
+    // ProfileMenuItemModel(
+    //   icon: Icons.notifications_none_rounded,
+    //   title: 'Notification Settings',
+    // ),
 
     ProfileMenuItemModel(
       icon: Icons.lock_outline_rounded,
@@ -103,16 +103,14 @@ class ProfileMenuController extends GetxController {
     switch (index) {
       case 0: // Personal Information
         navigateToPi();
-        // TODO: Navigate to personal info screen
         break;
       case 1: // My Organisation
-        // TODO: Navigate to organisation screen
+        navigateToSavedReports();
         break;
       case 2: // My Subscriptions
-        // TODO: Navigate to subscription screen
         break;
       case 3: // Saved Reports
-        // TODO: Navigate to saved reports
+        navigateToSavedReports();
         break;
       case 4: // Support Tickets
         // TODO: Navigate to support tickets
@@ -163,6 +161,8 @@ class ProfileMenuController extends GetxController {
             ),
           ),
         ],
+        backgroundColor: Colors.blue,
+
       ),
     );
   }
@@ -172,6 +172,10 @@ class ProfileMenuController extends GetxController {
     Get.offAllNamed(AppRoutes.login);
   }
   void navigateToPi() async{
-    Get.offAllNamed(AppRoutes.personalInfo);
+    Get.toNamed(AppRoutes.personalInfo);
+  }
+
+  void navigateToSavedReports() {
+    Get.toNamed(AppRoutes.savedReports);
   }
 }

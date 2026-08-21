@@ -18,6 +18,8 @@ import '../Screens/profile/bindings/profile_menu_binding.dart';
 import '../Screens/profile/view/profile_menu_screen.dart';
 import '../Screens/personal_info/bindings/personal_info_binding.dart';
 import '../Screens/personal_info/view/personal_info_screen.dart';
+import '../Screens/saved_reports/bindings/saved_reports_binding.dart';
+import '../Screens/saved_reports/view/saved_reports_screen.dart';
 import '../Screens/signup/bindings.dart';
 import '../Screens/signup/signup_screen.dart';
 import '../Screens/splash/splashBindings/splashBindings.dart';
@@ -112,6 +114,12 @@ class AppPages {
       name: AppRoutes.personalInfo,
       page: () => const PersonalInfoScreen(),
       binding: PersonalInfoBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.savedReports,
+      page: () => const SavedReportsScreen(),
+      binding: SavedReportsBinding(),
     ),
   ];
 }

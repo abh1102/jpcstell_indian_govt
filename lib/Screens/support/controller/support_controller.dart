@@ -1,47 +1,94 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/storage_service.dart';
 import '../../../routes/app_routes.dart';
 import '../model/ticket_model.dart';
 
 class SupportController extends GetxController {
   // ----------------------------------------------------------
+  // SERVICE
+  // ----------------------------------------------------------
+
+  final StorageService _storageService = StorageService();
+
+  // ----------------------------------------------------------
+  // LOADING STATE
+  // ----------------------------------------------------------
+
+  final isLoading = false.obs;
+
+  // ----------------------------------------------------------
   // STATUS SUMMARY
   // ----------------------------------------------------------
 
-  final openCount = '12';
-  final inProgressCount = '5';
-  final resolvedCount = '45';
+  final openCount = '0'.obs;
+  final inProgressCount = '0'.obs;
+  final resolvedCount = '0'.obs;
 
   // ----------------------------------------------------------
   // TICKETS
   // ----------------------------------------------------------
 
-  final tickets = <TicketModel>[
-    TicketModel(
-      ticketId: '#JPC25061001',
-      title: 'Report download issue',
-      date: '10 Jun 2025',
-      status: 'Open',
-      statusColor: const Color(0xFF19A65A),
-    ),
+  final tickets = <TicketModel>[].obs;
 
-    TicketModel(
-      ticketId: '#JPC25060905',
-      title: 'Payment not reflected',
-      date: '09 Jun 2025',
-      status: 'In Progress',
-      statusColor: const Color(0xFFF28B20),
-    ),
+  // ----------------------------------------------------------
+  // INIT
+  // ----------------------------------------------------------
 
-    TicketModel(
-      ticketId: '#JPC25060802',
-      title: 'Subscription renewal query',
-      date: '08 Jun 2025',
-      status: 'Resolved',
-      statusColor: const Color(0xFF19A65A),
-    ),
-  ].obs;
+  @override
+  void onInit() {
+    super.onInit();
+    loadTickets();
+  }
+
+  // ----------------------------------------------------------
+  // LOAD TICKETS FROM LOCAL STORAGE
+  // ----------------------------------------------------------
+
+  Future<void> loadTickets() async {
+    try {
+      isLoading.value = true;
+
+      final raw = _storageService.loadTickets();
+      tickets.value = raw
+          .map((json) => TicketModel.fromJson(json))
+          .toList();
+
+      // Sort newest first (by ticketId which contains date)
+      tickets.sort((a, b) => b.ticketId.compareTo(a.ticketId));
+
+      _updateCounts();
+    } catch (e) {
+      tickets.value = [];
+      _updateCounts();
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void _updateCounts() {
+    int open = 0;
+    int inProgress = 0;
+    int resolved = 0;
+
+    for (final t in tickets) {
+      switch (t.status.toLowerCase()) {
+        case 'open':
+          open++;
+          break;
+        case 'in progress':
+          inProgress++;
+          break;
+        case 'resolved':
+          resolved++;
+          break;
+      }
+    }
+
+    openCount.value = open.toString();
+    inProgressCount.value = inProgress.toString();
+    resolvedCount.value = resolved.toString();
+  }
 
   // ----------------------------------------------------------
   // TICKET TAP

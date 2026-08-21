@@ -13,4 +13,5 @@ abstract final class AppRoutes {
   static const String aiAssistant = '/support/ai-assistant';
   static const String forgotPassword = '/forgot-password';
   static const String personalInfo = '/personal-info';
+  static const String savedReports = '/saved-reports';
 }
