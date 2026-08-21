@@ -25,41 +25,73 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 4),
+        child: RefreshIndicator(
+          onRefresh: () => controller.fetchKeyIndicators(),
+          color: const Color(0xFF064E8C),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 4),
 
-              Text(
-                'All Key Indicators',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade600,
+                Text(
+                  'All Key Indicators',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.grey.shade600,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              // Grid of indicator cards
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: controller.indicators.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 1.35,
-                ),
-                itemBuilder: (context, index) {
-                  return _indicatorCard(context, controller.indicators[index]);
-                },
-              ),
+              Obx(() {
+                if (controller.isLoadingIndicators.value) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(40),
+                      child: CircularProgressIndicator(
+                        color: Color(0xFF064E8C),
+                      ),
+                    ),
+                  );
+                }
+
+                if (controller.indicators.isEmpty) {
+                  return const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(40),
+                      child: Text(
+                        'No key indicators available',
+                        style: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
+                // Grid of indicator cards
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: controller.indicators.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.2,
+                  ),
+                  itemBuilder: (context, index) {
+                    return _indicatorCard(context, controller.indicators[index]);
+                  },
+                );
+              }),
             ],
+          ),
           ),
         ),
       ),
@@ -72,77 +104,79 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E9EF)),          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
+        border: Border.all(color: const Color(0xFFE5E9EF)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Icon
+          if (indicator.iconUrl.isNotEmpty)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.network(
+                indicator.iconUrl,
+                width: 36,
+                height: 36,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE7EAF0),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Icon(
+                    Icons.show_chart,
+                    color: Color(0xFF064E8C),
+                    size: 20,
+                  ),
+                ),
+              ),
+            ),
+
+          const SizedBox(height: 8),
+
+          // Title
           Text(
             indicator.title,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 12,
               color: Colors.grey.shade600,
               fontWeight: FontWeight.w500,
+              height: 1.2,
             ),
           ),
 
           const Spacer(),
 
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: indicator.value,
-                  style: const TextStyle(
-                    color: Color(0xFF20242A),
-                    fontSize: 23,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                TextSpan(
-                  text: ' ${indicator.unit}',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+          // Value
+          Text(
+            indicator.displayValue,
+            style: const TextStyle(
+              color: Color(0xFF20242A),
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
             ),
           ),
 
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
 
-          Row(
-            children: [
-              Icon(
-                indicator.isPositive
-                    ? Icons.arrow_upward_rounded
-                    : Icons.arrow_downward_rounded,
-                size: 14,
-                color: indicator.isPositive
-                    ? const Color(0xFF16A05D)
-                    : Colors.red,
-              ),
-              const SizedBox(width: 3),
-              Text(
-                indicator.change,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: indicator.isPositive
-                      ? const Color(0xFF16A05D)
-                      : Colors.red,
-                ),
-              ),
-            ],
+          // Subtitle
+          Text(
+            indicator.subTitle,
+            style: TextStyle(
+              fontSize: 11,
+              color: Colors.grey.shade500,
+            ),
           ),
         ],
       ),

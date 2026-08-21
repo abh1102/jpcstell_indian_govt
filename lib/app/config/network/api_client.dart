@@ -38,6 +38,41 @@ class ApiClient {
       LogInterceptor(
         requestBody: true,
         responseBody: true,
+        logPrint: (obj) {
+          // Only print in debug mode
+          if (const bool.fromEnvironment('dart.vm.product') == false) {
+            print('[API DEBUG] $obj');
+          }
+        },
+      ),
+    );
+
+    // Add response logging interceptor for debug mode
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onResponse: (response, handler) {
+          if (const bool.fromEnvironment('dart.vm.product') == false) {
+            print('\n========== API RESPONSE START ==========');
+            print('URL: ${response.requestOptions.uri}');
+            print('Method: ${response.requestOptions.method}');
+            print('Status Code: ${response.statusCode}');
+            print('Response Data: ${response.data}');
+            print('========== API RESPONSE END ==========\n');
+          }
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          if (const bool.fromEnvironment('dart.vm.product') == false) {
+            print('\n========== API ERROR START ==========');
+            print('URL: ${error.requestOptions.uri}');
+            print('Method: ${error.requestOptions.method}');
+            print('Status Code: ${error.response?.statusCode}');
+            print('Error: ${error.message}');
+            print('Response Data: ${error.response?.data}');
+            print('========== API ERROR END ==========\n');
+          }
+          handler.next(error);
+        },
       ),
     );
   }

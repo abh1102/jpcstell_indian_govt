@@ -17,27 +17,30 @@ class HomeScreen extends GetView<HomeController> {
       backgroundColor: const Color(0xFFF7F9FC),
 
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
+        child: RefreshIndicator(
+          onRefresh: () => controller.refreshData(),
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              const HomeCarousel(),
+                const HomeCarousel(),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-              _buildKeyIndicators(),
+                _buildKeyIndicators(),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-              _buildLatestNews(),
+                _buildLatestNews(),
 
-              const SizedBox(height: 20),
-            ],
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),
@@ -146,19 +149,41 @@ class HomeScreen extends GetView<HomeController> {
         const SizedBox(height: 10),
 
         SizedBox(
-          height: 115,
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            itemCount: controller.indicators.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (context, index) {
-              return _indicatorCard(
-                controller.indicators[index],
+          height: 130,
+          child: Obx(() {
+            if (controller.isLoadingIndicators.value) {
+              return const Center(
+                child: CircularProgressIndicator(
+                  color: Color(0xFF064E8C),
+                ),
               );
-            },
-          ),
+            }
+
+            if (controller.indicators.isEmpty) {
+              return const Center(
+                child: Text(
+                  'No key indicators available',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+              );
+            }
+
+            return ListView.separated(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              itemCount: controller.indicators.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                return _indicatorCard(
+                  controller.indicators[index],
+                );
+              },
+            );
+          }),
         ),
       ],
     );
@@ -166,7 +191,7 @@ class HomeScreen extends GetView<HomeController> {
 
   Widget _indicatorCard(KeyIndicator indicator) {
     return Container(
-      width: 120,
+      width: 140,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -178,68 +203,67 @@ class HomeScreen extends GetView<HomeController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Icon
+          if (indicator.iconUrl.isNotEmpty)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: Image.network(
+                indicator.iconUrl,
+                width: 28,
+                height: 28,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE7EAF0),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Icon(
+                    Icons.show_chart,
+                    color: Color(0xFF064E8C),
+                    size: 16,
+                  ),
+                ),
+              ),
+            ),
+
+          const SizedBox(height: 6),
+
+          // Title
           Text(
             indicator.title,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 11,
               color: Colors.grey.shade600,
               fontWeight: FontWeight.w500,
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: indicator.value,
-                  style: const TextStyle(
-                    color: Color(0xFF20242A),
-                    fontSize: 19,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                TextSpan(
-                  text: ' ${indicator.unit}',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
+              height: 1.2,
             ),
           ),
 
           const Spacer(),
 
-          Row(
-            children: [
-              Icon(
-                indicator.isPositive
-                    ? Icons.arrow_upward_rounded
-                    : Icons.arrow_downward_rounded,
-                size: 12,
-                color: indicator.isPositive
-                    ? const Color(0xFF16A05D)
-                    : Colors.red,
-              ),
+          // Value
+          Text(
+            indicator.displayValue,
+            style: const TextStyle(
+              color: Color(0xFF20242A),
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
 
-              const SizedBox(width: 2),
+          const SizedBox(height: 2),
 
-              Text(
-                indicator.change,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: indicator.isPositive
-                      ? const Color(0xFF16A05D)
-                      : Colors.red,
-                ),
-              ),
-            ],
+          // Subtitle
+          Text(
+            indicator.subTitle,
+            style: TextStyle(
+              fontSize: 10,
+              color: Colors.grey.shade500,
+            ),
           ),
         ],
       ),
@@ -285,18 +309,46 @@ class HomeScreen extends GetView<HomeController> {
 
         const SizedBox(height: 10),
 
-        ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          itemCount: controller.latestNews.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 10),
-          itemBuilder: (context, index) {
-            return _newsCard(
-              controller.latestNews[index],
+        Obx(() {
+          if (controller.isLoadingNews.value) {
+            return const SizedBox(
+              height: 120,
+              child: Center(
+                child: CircularProgressIndicator(
+                  color: Color(0xFF064E8C),
+                ),
+              ),
             );
-          },
-        ),
+          }
+
+          if (controller.latestNews.isEmpty) {
+            return const SizedBox(
+              height: 120,
+              child: Center(
+                child: Text(
+                  'No latest news available',
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: controller.latestNews.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            itemBuilder: (context, index) {
+              return _newsCard(
+                controller.latestNews[index],
+              );
+            },
+          );
+        }),
       ],
     );
   }

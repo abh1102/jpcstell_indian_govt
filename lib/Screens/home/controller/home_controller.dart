@@ -1,13 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/home_service.dart';
 import '../model/home_carousel_item.dart';
 import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
 
 class HomeController extends GetxController {
+  // ----------------------------------------------------------
+  // SERVICES
+  // ----------------------------------------------------------
+
+  final HomeService _homeService = HomeService();
+
   // ----------------------------------------------------------
   // CAROUSEL
   // ----------------------------------------------------------
@@ -17,6 +25,13 @@ class HomeController extends GetxController {
   final currentCarouselIndex = 0.obs;
 
   Timer? _carouselTimer;
+
+  // ----------------------------------------------------------
+  // LOADING STATES
+  // ----------------------------------------------------------
+
+  final isLoadingIndicators = true.obs;
+  final isLoadingNews = true.obs;
 
   // ----------------------------------------------------------
   // CAROUSEL DATA
@@ -40,51 +55,13 @@ class HomeController extends GetxController {
   // KEY INDICATORS
   // ----------------------------------------------------------
 
-  final indicators = <KeyIndicator>[
-    KeyIndicator(
-      title: 'Crude Steel',
-      value: '60.36',
-      unit: 'MT',
-      change: '+4.2%',
-      isPositive: true,
-    ),
-    KeyIndicator(
-      title: 'Finished Steel',
-      value: '71.96',
-      unit: 'MT',
-      change: '+5.1%',
-      isPositive: true,
-    ),
-    KeyIndicator(
-      title: 'Consumption',
-      value: '67.70',
-      unit: 'MT',
-      change: '+7.2%',
-      isPositive: true,
-    ),
-  ];
+  final indicators = <KeyIndicator>[].obs;
 
   // ----------------------------------------------------------
   // LATEST NEWS
   // ----------------------------------------------------------
 
-  final latestNews = <LatestNews>[
-    LatestNews(
-      title: 'India\'s Crude Steel Production',
-      description:
-      'India\'s crude steel production continues to grow strongly.',
-      date: '10 Jun 2025',
-      image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
-    ),
-
-    LatestNews(
-      title: 'Steel Industry Outlook',
-      description:
-      'Indian steel industry shows positive growth across sectors.',
-      date: '08 Jun 2025',
-      image: 'assets/images/home/news_2.jpg',
-    ),
-  ];
+  final latestNews = <LatestNews>[].obs;
 
   // ----------------------------------------------------------
   // INIT
@@ -99,6 +76,70 @@ class HomeController extends GetxController {
     );
 
     _startCarousel();
+
+    // Fetch data from APIs
+    fetchKeyIndicators();
+    fetchLatestNews();
+  }
+
+  // ----------------------------------------------------------
+  // API CALLS
+  // ----------------------------------------------------------
+
+  Future<void> fetchKeyIndicators() async {
+    try {
+      isLoadingIndicators.value = true;
+
+      if (kDebugMode) {
+        print('Fetching key indicators from API...');
+      }
+
+      final result = await _homeService.getKeyIndicators();
+
+      indicators.value = result;
+
+      if (kDebugMode) {
+        print('Key indicators loaded: ${result.length} items');
+        for (var indicator in result) {
+          print('  - ${indicator.title}: ${indicator.displayValue}');
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error fetching key indicators: $e');
+      }
+      indicators.value = [];
+    } finally {
+      isLoadingIndicators.value = false;
+    }
+  }
+
+  Future<void> fetchLatestNews() async {
+    try {
+      isLoadingNews.value = true;
+
+      if (kDebugMode) {
+        print('Fetching latest news from API...');
+      }
+
+      final result = await _homeService.getLatestNews();
+
+      latestNews.value = result;
+
+      if (kDebugMode) {
+        print('Latest news loaded: ${result.length} items');
+        for (var news in result) {
+          print('  - ${news.title}');
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error fetching latest news: $e');
+      }
+      latestNews.value = [];
+    } finally {
+      isLoadingNews.value = false;
+    }
   }
 
   // ----------------------------------------------------------
@@ -134,6 +175,17 @@ class HomeController extends GetxController {
 
   void onCarouselChanged(int index) {
     currentCarouselIndex.value = index;
+  }
+
+  // ----------------------------------------------------------
+  // REFRESH
+  // ----------------------------------------------------------
+
+  Future<void> refreshData() async {
+    await Future.wait([
+      fetchKeyIndicators(),
+      fetchLatestNews(),
+    ]);
   }
 
   // ----------------------------------------------------------
