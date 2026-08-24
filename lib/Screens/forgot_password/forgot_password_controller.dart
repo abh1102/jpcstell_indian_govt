@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../app/services/forgot_password_service.dart';
 import '../../app/services/otp_service.dart';
 import '../../app/storage/otp_storage.dart';
 import '../../routes/app_routes.dart';
@@ -30,6 +31,7 @@ class ForgotPasswordController extends GetxController {
 
   // Services
   final OtpService _otpService = OtpService();
+  final ForgotPasswordService _forgotPasswordService = ForgotPasswordService();
 
   // =========================
   // STEP 1: Send OTP to email
@@ -192,14 +194,12 @@ class ForgotPasswordController extends GetxController {
         return;
       }
 
-      // TODO: Replace with actual API call to reset password
-      // Example:
-      // final response = await _forgotPasswordService.resetPassword(
-      //   email: email.value,
-      //   newPassword: newPassword,
-      // );
+      // Call the actual forgot-password API
+      final response = await _forgotPasswordService.sendResetRequest();
 
-      print('✅ PASSWORD RESET SUCCESSFUL');
+      print('API Response: $response');
+
+      print('✅ PASSWORD RESET SUCCESSFUL: $response');
 
       Get.snackbar(
         'Success',
