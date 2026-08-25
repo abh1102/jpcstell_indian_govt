@@ -4,7 +4,7 @@ import '../model/quick_action.dart';
 
 class QuickActions extends StatelessWidget {
   final List<QuickAction> actions;
-  final ValueChanged<String> onTap;
+  final ValueChanged<QuickAction> onTap;
 
   const QuickActions({
     super.key,
@@ -36,7 +36,7 @@ class QuickActions extends StatelessWidget {
               bottom: 5,
             ),
             child: GestureDetector(
-              onTap: () => onTap(action.title),
+              onTap: () => onTap(action),
               child: Container(
                 height: 34,
                 padding: const EdgeInsets.symmetric(
@@ -58,10 +58,10 @@ class QuickActions extends StatelessWidget {
                         shape: BoxShape.circle,
                         color: Color(0xFFEAF1FF),
                       ),
-                      child: Icon(
-                        action.icon,
+                      child: const Icon(
+                        Icons.smart_toy_outlined,
                         size: 12,
-                        color: const Color(0xFF1858D9),
+                        color: Color(0xFF1858D9),
                       ),
                     ),
 
@@ -69,7 +69,7 @@ class QuickActions extends StatelessWidget {
 
                     Expanded(
                       child: Text(
-                        action.title,
+                        action.text,
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w500,

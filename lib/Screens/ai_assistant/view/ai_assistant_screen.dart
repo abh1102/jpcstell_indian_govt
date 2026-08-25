@@ -28,7 +28,6 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
             fontWeight: FontWeight.w700,
           ),
         ),
-
       ),
 
       // ============================================================
@@ -49,82 +48,13 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
                     MessageBubble(message: message),
 
                   // ================================================
-                  // QUICK ACTIONS (only before any conversation)
+                  // QUICK ACTIONS (show after bot messages)
                   // ================================================
-                  if (controller.messages.length == 1)
+                  if (controller.currentOptions.isNotEmpty)
                     QuickActions(
-                      actions: controller.quickActions,
-                      onTap: controller.selectQuickAction,
+                      actions: controller.currentOptions,
+                      onTap: controller.selectOption,
                     ),
-                ],
-              ),
-            ),
-          ),
-
-          // ========================================================
-          // MESSAGE INPUT
-          // ========================================================
-          SafeArea(
-            top: false,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 7, 8, 7),
-              color: Colors.white,
-              child: Row(
-                children: [
-
-                  Expanded(
-                    child: Container(
-                      constraints: const BoxConstraints(
-                        minHeight: 42,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF4F6F9),
-                        borderRadius: BorderRadius.circular(21),
-                        border: Border.all(
-                          color: const Color(0xFFE2E6EB),
-                        ),
-                      ),
-                      child: TextField(
-                        controller: controller.messageController,
-                        textInputAction: TextInputAction.send,
-                        onSubmitted: (_) => controller.sendMessage(),
-                        style: const TextStyle(
-                          fontSize: 12,
-                        ),
-                        decoration: const InputDecoration(
-                          hintText: 'Type your question...',
-                          hintStyle: TextStyle(
-                            fontSize: 11,
-                            color: Color(0xFF9AA3AE),
-                          ),
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 11,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(width: 7),
-
-                  GestureDetector(
-                    onTap: controller.sendMessage,
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color(0xFF0D5CFF),
-                      ),
-                      child: const Icon(
-                        Icons.send_rounded,
-                        size: 18,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
