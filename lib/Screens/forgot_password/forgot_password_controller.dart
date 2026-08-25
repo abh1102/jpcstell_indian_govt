@@ -210,7 +210,6 @@ class ForgotPasswordController extends GetxController {
         return;
       }
 
-      // Call the actual forgot-password API with user_id and password
       final response = await _forgotPasswordService.sendResetRequest(
         userId: userId.value,
         password: newPassword,

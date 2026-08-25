@@ -161,57 +161,57 @@ class NewTicketScreen extends GetView<NewTicketController> {
               // ====================================================
               // ATTACHMENT
               // ====================================================
-              const FieldLabel(
-                title: 'Attachment',
-              ),
+              // const FieldLabel(
+              //   title: 'Attachment',
+              // ),
+              //
+              // const SizedBox(height: 6),
 
-              const SizedBox(height: 6),
-
-              GestureDetector(
-                onTap: () {
-                  // File picker can be added here
-                },
-                child: Container(
-                  width: double.infinity,
-                  height: 82,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(9),
-                    border: Border.all(
-                      color: const Color(0xFFDCE2EA),
-                    ),
-                  ),
-                  child: const Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.cloud_upload_outlined,
-                        color: Color(0xFF4268A8),
-                        size: 25,
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        'Tap to upload a file',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF4E5E73),
-                        ),
-                      ),
-                      SizedBox(height: 2),
-                      Text(
-                        'PDF, JPG, PNG up to 10 MB',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Color(0xFF9099A5),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
+              // GestureDetector(
+              //   onTap: () {
+              //     // File picker can be added here
+              //   },
+              //   child: Container(
+              //     width: double.infinity,
+              //     height: 82,
+              //     decoration: BoxDecoration(
+              //       color: Colors.white,
+              //       borderRadius: BorderRadius.circular(9),
+              //       border: Border.all(
+              //         color: const Color(0xFFDCE2EA),
+              //       ),
+              //     ),
+              //     child: const Column(
+              //       mainAxisAlignment: MainAxisAlignment.center,
+              //       children: [
+              //         Icon(
+              //           Icons.cloud_upload_outlined,
+              //           color: Color(0xFF4268A8),
+              //           size: 25,
+              //         ),
+              //         SizedBox(height: 5),
+              //         Text(
+              //           'Tap to upload a file',
+              //           style: TextStyle(
+              //             fontSize: 11,
+              //             fontWeight: FontWeight.w600,
+              //             color: Color(0xFF4E5E73),
+              //           ),
+              //         ),
+              //         SizedBox(height: 2),
+              //         Text(
+              //           'PDF, JPG, PNG up to 10 MB',
+              //           style: TextStyle(
+              //             fontSize: 10,
+              //             color: Color(0xFF9099A5),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
+              //
+              // const SizedBox(height: 24),
 
               // ====================================================
               // CREATE TICKET

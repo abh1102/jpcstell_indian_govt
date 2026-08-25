@@ -2,7 +2,7 @@ class ApiEndpoints {
 
   static const String sendOtp = 'send_opt/';
   static const String register = 'register/';
-  static const String login = 'membership-login/';
+  static const String login = 'api/auth/login/';
 
   // Home APIs
   static const String keyIndicators = 'api/key-indicators/';

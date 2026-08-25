@@ -16,7 +16,6 @@ class ReportService {
       final url = '${ApiConfig.baseUrl}${ApiEndpoints.allReports}';
       final userId = StorageService().userId;
 
-
       if (kDebugMode) {
         print('All Reports URL: $url');
         print('All Reports user_id: $userId');
@@ -46,16 +45,24 @@ class ReportService {
 
         if (status && data['data'] is List) {
           final list = data['data'] as List<dynamic>;
+
           return list
-              .map((item) => ReportModel.fromJson(item as Map<String, dynamic>))
+              .map(
+                (item) => ReportModel.fromJson(
+              item as Map<String, dynamic>,
+            ),
+          )
               .toList();
         }
       }
 
-      // If response is a list directly
       if (data is List) {
         return data
-            .map((item) => ReportModel.fromJson(item as Map<String, dynamic>))
+            .map(
+              (item) => ReportModel.fromJson(
+            item as Map<String, dynamic>,
+          ),
+        )
             .toList();
       }
 
@@ -76,6 +83,7 @@ class ReportService {
         print('Response Data: ${e.response?.data}');
         print('============================================');
       }
+
       return [];
     } catch (e, stackTrace) {
       if (kDebugMode) {
@@ -84,7 +92,7 @@ class ReportService {
         print('StackTrace: $stackTrace');
         print('=================================================');
       }
+
       return [];
     }
-  }
-}
+  }}
