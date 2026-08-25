@@ -1,3 +1,4 @@
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 
 import '../../model/login_response.dart';
@@ -18,6 +19,8 @@ class LoginService {
 
       await _ensureCsrfCookie();
 
+      final csrfToken = await _getCsrfToken();
+
       final formData = FormData.fromMap({
         'email': email,
         'password': password,
@@ -28,8 +31,8 @@ class LoginService {
         data: formData,
         options: Options(
           headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'Accept': 'application/json',
+            'Accept': '*/*',
+            'X-CSRFTOKEN': csrfToken,
           },
         ),
       );
@@ -66,6 +69,21 @@ class LoginService {
       print('=========================================');
 
       rethrow;
+    }
+  }
+
+  Future<String> _getCsrfToken() async {
+    try {
+      final uri = Uri.parse(ApiConfig.baseUrl);
+      final cookies = await ApiClient.cookieJar.loadForRequest(uri);
+      final csrfCookie = cookies.firstWhere(
+        (cookie) => cookie.name == 'csrftoken',
+        orElse: () => Cookie('csrftoken', ''),
+      );
+      return csrfCookie.value;
+    } catch (e) {
+      print('⚠️ Could not read CSRF token: $e');
+      return '';
     }
   }
 

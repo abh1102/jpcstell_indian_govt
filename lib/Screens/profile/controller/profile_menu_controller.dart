@@ -104,22 +104,11 @@ class ProfileMenuController extends GetxController {
       case 0: // Personal Information
         navigateToPi();
         break;
-      case 1: // My Organisation
+      case 1: // Saved Reports
         navigateToSavedReports();
         break;
-      case 2: // My Subscriptions
-        break;
-      case 3: // Saved Reports
-        navigateToSavedReports();
-        break;
-      case 4: // Support Tickets
-        // TODO: Navigate to support tickets
-        break;
-      case 5: // Notification Settings
-        // TODO: Navigate to notification settings
-        break;
-      case 6: // Change Password
-        // TODO: Navigate to change password
+      case 2: // Change Password
+        navigateToChangePassword();
         break;
     }
   }
@@ -177,5 +166,9 @@ class ProfileMenuController extends GetxController {
 
   void navigateToSavedReports() {
     Get.toNamed(AppRoutes.savedReports);
+  }
+
+  void navigateToChangePassword() {
+    Get.toNamed(AppRoutes.changePassword);
   }
 }

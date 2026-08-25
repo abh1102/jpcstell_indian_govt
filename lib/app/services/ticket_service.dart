@@ -9,6 +9,65 @@ import 'storage_service.dart';
 class TicketService {
   final Dio _dio = ApiClient().dio;
 
+  /// Fetches all tickets for the current user from the API.
+  ///
+  /// Returns the list of ticket data maps on success, empty list on failure.
+  Future<List<Map<String, dynamic>>> getTickets() async {
+    try {
+      final userId = StorageService().userId;
+      final url = '${ApiConfig.baseUrl}${ApiEndpoints.getTicket}$userId/';
+
+      if (kDebugMode) {
+        print('Get Tickets URL: $url');
+      }
+
+      final response = await _dio.get(
+        url,
+        options: Options(
+          headers: {
+            'Accept': 'application/json',
+          },
+        ),
+      );
+
+      if (kDebugMode) {
+        print('Get Tickets Response Status: ${response.statusCode}');
+        print('Get Tickets Response Data: ${response.data}');
+      }
+
+      final data = response.data;
+
+      if (data is Map<String, dynamic>) {
+        final success = data['success'] as bool? ?? false;
+        if (success && data['data'] is List) {
+          return (data['data'] as List).cast<Map<String, dynamic>>();
+        }
+      }
+
+      return [];
+    } on DioException catch (e) {
+      if (kDebugMode) {
+        print('========== GET TICKETS DIO ERROR ==========');
+        print('Error Type: ${e.type}');
+        print('Error Message: ${e.message}');
+        print('URL: ${e.requestOptions.uri}');
+        print('Method: ${e.requestOptions.method}');
+        print('Status Code: ${e.response?.statusCode}');
+        print('Response Data: ${e.response?.data}');
+        print('=============================================');
+      }
+      return [];
+    } catch (e, stackTrace) {
+      if (kDebugMode) {
+        print('========== GET TICKETS UNKNOWN ERROR ==========');
+        print('Error: $e');
+        print('StackTrace: $stackTrace');
+        print('================================================');
+      }
+      return [];
+    }
+  }
+
   /// Creates a new support ticket.
   ///
   /// Returns `true` on success, `false` on failure.

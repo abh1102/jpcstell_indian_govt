@@ -8,6 +8,8 @@ import '../Screens/login/bindings.dart';
 import '../Screens/login/logiscreen.dart';
 import '../Screens/forgot_password/bindings.dart';
 import '../Screens/forgot_password/forgot_password_screen.dart';
+import '../Screens/change_password/bindings/change_password_binding.dart';
+import '../Screens/change_password/view/change_password_screen.dart';
 import '../Screens/main/bindings.dart';
 import '../Screens/main/main_screen.dart';
 import '../Screens/notification/bindings/notification_binding.dart';
@@ -120,6 +122,12 @@ class AppPages {
       name: AppRoutes.savedReports,
       page: () => const SavedReportsScreen(),
       binding: SavedReportsBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.changePassword,
+      page: () => const ChangePasswordScreen(),
+      binding: ChangePasswordBinding(),
     ),
   ];
 }
