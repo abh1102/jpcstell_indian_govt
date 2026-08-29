@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
 
-import '../../../app/services/storage_service.dart';
+import '../../../app/services/ticket_service.dart';
 import '../../../routes/app_routes.dart';
 import '../model/ticket_model.dart';
 
 class SupportController extends GetxController {
   // ----------------------------------------------------------
-  // SERVICE
+  // SERVICES
   // ----------------------------------------------------------
 
-  final StorageService _storageService = StorageService();
+  final TicketService _ticketService = TicketService();
 
   // ----------------------------------------------------------
   // LOADING STATE
@@ -42,20 +42,15 @@ class SupportController extends GetxController {
   }
 
   // ----------------------------------------------------------
-  // LOAD TICKETS FROM LOCAL STORAGE
+  // LOAD TICKETS FROM API
   // ----------------------------------------------------------
 
   Future<void> loadTickets() async {
     try {
       isLoading.value = true;
 
-      final raw = _storageService.loadTickets();
-      tickets.value = raw
-          .map((json) => TicketModel.fromJson(json))
-          .toList();
-
-      // Sort newest first (by ticketId which contains date)
-      tickets.sort((a, b) => b.ticketId.compareTo(a.ticketId));
+      final fetchedTickets = await _ticketService.getTickets();
+      tickets.value = fetchedTickets;
 
       _updateCounts();
     } catch (e) {

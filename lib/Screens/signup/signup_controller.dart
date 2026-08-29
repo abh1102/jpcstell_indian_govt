@@ -237,18 +237,9 @@ class SignupController extends GetxController {
 
   @override
   void onClose() {
-    fullNameController.dispose();
-    emailController.dispose();
-    contactController.dispose();
-    purposeController.dispose();
-    passwordController.dispose();
-    companyNameController.dispose();
-    gstNumberController.dispose();
-    panNumberController.dispose();
-    stateController.dispose();
-    addressController.dispose();
-    gstDocumentNameController.dispose();
-
+    // Note: Do NOT dispose TextEditingControllers here.
+    // Get.offAllNamed triggers onClose before the widget tree is fully
+    // torn down, causing 'TextEditingController used after dispose' errors.
     super.onClose();
   }
 }

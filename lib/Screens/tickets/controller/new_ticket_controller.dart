@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../app/services/storage_service.dart';
 import '../../../app/services/ticket_service.dart';
 import '../../support/controller/support_controller.dart';
-import '../../support/model/ticket_model.dart';
 
 class NewTicketController extends GetxController {
   // ----------------------------------------------------------
@@ -12,7 +10,6 @@ class NewTicketController extends GetxController {
   // ----------------------------------------------------------
 
   final TicketService _ticketService = TicketService();
-  final StorageService _storageService = StorageService();
 
   // ----------------------------------------------------------
   // FORM CONTROLLERS
@@ -93,34 +90,39 @@ class NewTicketController extends GetxController {
     try {
       isSubmitting.value = true;
 
-      // Call API (best-effort – we save locally either way)
-      await _ticketService.createTicket(
+      // Call API to create the ticket
+      final success = await _ticketService.createTicket(
         category: selectedCategory.value,
         subject: subjectController.text.trim(),
         priority: selectedPriority.value,
         description: descriptionController.text.trim(),
       );
 
-      // Save locally regardless of API result so the user sees it
-      final ticket = _saveTicketLocally(
-        subject: subjectController.text.trim(),
-        category: selectedCategory.value,
-        priority: selectedPriority.value,
-        description: descriptionController.text.trim(),
-      );
+      if (success) {
+        // Reload tickets from API so the list reflects the new ticket
+        try {
+          final supportController = Get.find<SupportController>();
+          await supportController.loadTickets();
+        } catch (_) {
+          // SupportController not registered yet – will load on init
+        }
 
-      // Directly update SupportController so the list refreshes
-      _updateSupportController(ticket);
+        Get.back();
 
-      Get.back();
-
-      Get.snackbar(
-        'Ticket Created',
-        'Your support ticket has been created successfully.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: const Color(0xFF18A957),
-        colorText: Colors.white,
-      );
+        Get.snackbar(
+          'Ticket Created',
+          'Your support ticket has been created successfully.',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: const Color(0xFF18A957),
+          colorText: Colors.white,
+        );
+      } else {
+        Get.snackbar(
+          'Failed',
+          'Could not create ticket. Please try again.',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+      }
     } catch (e) {
       Get.snackbar(
         'Error',
@@ -133,69 +135,14 @@ class NewTicketController extends GetxController {
   }
 
   // ----------------------------------------------------------
-  // SAVE TICKET LOCALLY
-  // ----------------------------------------------------------
-
-  void _updateSupportController(TicketModel ticket) {
-    try {
-      final supportController = Get.find<SupportController>();
-      supportController.tickets.insert(0, ticket);
-      supportController.openCount.value =
-          (int.parse(supportController.openCount.value) + 1).toString();
-    } catch (_) {
-      // SupportController not registered yet – will load from storage on init
-    }
-  }
-
-  TicketModel _saveTicketLocally({
-    required String subject,
-    required String category,
-    required String priority,
-    required String description,
-  }) {
-    final now = DateTime.now();
-    final dateStr =
-        '${now.day.toString().padLeft(2, '0')} '
-        '${_monthName(now.month)} '
-        '${now.year}';
-    final ticketId = '#JPC${now.year}'
-        '${now.month.toString().padLeft(2, '0')}'
-        '${now.day.toString().padLeft(2, '0')}'
-        '${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}';
-
-    final ticket = TicketModel(
-      ticketId: ticketId,
-      title: subject,
-      date: dateStr,
-      status: 'Open',
-      category: category,
-      priority: priority,
-      description: description,
-    );
-
-    final existing = _storageService.loadTickets();
-    existing.add(ticket.toJson());
-    _storageService.saveTickets(existing);
-
-    return ticket;
-  }
-
-  String _monthName(int month) {
-    const months = [
-      '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    return months[month];
-  }
-
-  // ----------------------------------------------------------
   // CLEANUP
   // ----------------------------------------------------------
 
   @override
   void onClose() {
-    subjectController.dispose();
-    descriptionController.dispose();
+    // Note: Do NOT dispose TextEditingControllers here.
+    // Getx lifecycle can call onClose before the widget tree is fully
+    // torn down, causing 'TextEditingController used after dispose' errors.
     super.onClose();
   }
 }

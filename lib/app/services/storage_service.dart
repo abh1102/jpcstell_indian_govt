@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Centralised wrapper around [SharedPreferences] for persisting
 /// user / session data locally on the device.
 class StorageService {
   // ── Keys ───────────────────────────────────────────────────────
-  static const _kTickets = 'saved_tickets';
   static const _kIsLoggedIn = 'is_logged_in';
   static const _kUserId = 'user_id';
   static const _kFullName = 'full_name';
@@ -101,19 +98,6 @@ class StorageService {
     if (fullName.isNotEmpty) return fullName;
     if (email.isNotEmpty) return email.split('@').first;
     return 'User';
-  }
-
-  // ── Tickets (local storage) ────────────────────────────────────
-  Future<void> saveTickets(List<Map<String, dynamic>> tickets) async {
-    final encoded = jsonEncode(tickets);
-    await _prefs.setString(_kTickets, encoded);
-  }
-
-  List<Map<String, dynamic>> loadTickets() {
-    final encoded = _prefs.getString(_kTickets);
-    if (encoded == null || encoded.isEmpty) return [];
-    final List<dynamic> decoded = jsonDecode(encoded);
-    return decoded.cast<Map<String, dynamic>>();
   }
 
   // ── Clear (logout) ─────────────────────────────────────────────
