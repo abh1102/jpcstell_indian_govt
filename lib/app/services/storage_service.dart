@@ -15,6 +15,7 @@ class StorageService {
   static const _kState = 'state';
   static const _kAddress = 'address';
   static const _kProfileImage = 'profile_image';
+  static const _kRole = 'role';
   static const _kToken = 'auth_token';
 
   late SharedPreferences _prefs;
@@ -44,6 +45,7 @@ class StorageService {
     await _prefs.setString(_kState, _extractString(userData, 'state'));
     await _prefs.setString(_kAddress, _extractString(userData, 'address'));
     await _prefs.setString(_kProfileImage, _extractString(userData, 'profile_image'));
+    await _prefs.setString(_kRole, _extractString(userData, 'role'));
   }
 
   /// Save the auth token separately (the login response may return it
@@ -91,6 +93,7 @@ class StorageService {
   String get state => _prefs.getString(_kState) ?? '';
   String get address => _prefs.getString(_kAddress) ?? '';
   String get profileImage => _prefs.getString(_kProfileImage) ?? '';
+  String get role => _prefs.getString(_kRole) ?? '';
   String get token => _prefs.getString(_kToken) ?? '';
 
   /// Returns a display name: full name if available, else email prefix.

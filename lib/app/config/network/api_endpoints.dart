@@ -20,4 +20,8 @@ class ApiEndpoints {
 
   // Change Password API
   static const String changePassword = 'api/auth/change-password/';
+
+  // Profile API
+  static String getProfile(int userId) => 'api/profile/$userId/';
+  static const String updateProfile = 'api/profile/';
 }
