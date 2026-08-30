@@ -28,6 +28,7 @@ class ForgotPasswordController extends GetxController {
   final isPasswordHidden = true.obs;
   final isConfirmPasswordHidden = true.obs;
   final email = ''.obs;
+  final userId = 0.obs;
 
   // Services
   final OtpService _otpService = OtpService();
@@ -53,13 +54,18 @@ class ForgotPasswordController extends GetxController {
       print('✅ OTP sent successfully');
       print('OTP: ${response.otp}');
       print('Message: ${response.message}');
+      print('User ID: ${response.userId}');
 
       await OtpStorage.saveOtp(
         email: enteredEmail,
         otp: response.otp,
+        userId: response.userId,
       );
 
       email.value = enteredEmail;
+      if (response.userId != null) {
+        userId.value = response.userId!;
+      }
 
       Get.snackbar(
         'OTP Sent',
@@ -194,8 +200,20 @@ class ForgotPasswordController extends GetxController {
         return;
       }
 
-      // Call the actual forgot-password API
-      final response = await _forgotPasswordService.sendResetRequest();
+      // Get user_id (stored in reactive state from OTP step)
+      if (userId.value == 0) {
+        Get.snackbar(
+          'Error',
+          'User ID not found. Please try the forgot password flow again.',
+          snackPosition: SnackPosition.TOP,
+        );
+        return;
+      }
+
+      final response = await _forgotPasswordService.sendResetRequest(
+        userId: userId.value,
+        password: newPassword,
+      );
 
       print('API Response: $response');
 

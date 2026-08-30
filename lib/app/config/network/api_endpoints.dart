@@ -1,7 +1,7 @@
 class ApiEndpoints {
 
   static const String sendOtp = 'send_opt/';
-  static const String register = 'api/auth/register/';
+  static const String register = 'register/';
   static const String login = 'api/auth/login/';
 
   // Home APIs
@@ -13,7 +13,6 @@ class ApiEndpoints {
 
   // Support Tickets API
   static const String createTicket = 'api/support/tickets/';
-  static const String getTicket = 'api/support/tickets/';
 
   // Auth APIs
   static const String forgotPassword = 'api/auth/forgot-password/';

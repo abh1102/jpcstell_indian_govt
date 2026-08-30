@@ -32,7 +32,9 @@ class StorageService {
   // ── Save full user details from the login/register response ────
   Future<void> saveUserDetails(Map<String, dynamic> userData) async {
     await _prefs.setBool(_kIsLoggedIn, true);
-    await _prefs.setInt(_kUserId, _extractInt(userData, 'id') ?? 0);
+    // Look for 'id' first, then 'user_id'
+    final userId = _extractInt(userData, 'id') ?? _extractInt(userData, 'user_id') ?? 0;
+    await _prefs.setInt(_kUserId, userId);
     await _prefs.setString(_kFullName, _extractString(userData, 'full_name'));
     await _prefs.setString(_kEmail, _extractString(userData, 'email'));
     await _prefs.setString(_kContactNo, _extractString(userData, 'contact_no'));
@@ -48,6 +50,11 @@ class StorageService {
   /// at the top level rather than inside the `user` object).
   Future<void> saveToken(String token) async {
     await _prefs.setString(_kToken, token);
+  }
+
+  /// Save user_id directly (for when it comes at the top level of login response).
+  Future<void> setUserId(int id) async {
+    await _prefs.setInt(_kUserId, id);
   }
 
   // ── Convenience: save from a flat map (e.g. register response) ─

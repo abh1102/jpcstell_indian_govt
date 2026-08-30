@@ -47,6 +47,14 @@ class LoginController extends GetxController {
         password: password,
       );
 
+      print('========== LOGIN RESPONSE ==========');
+      print('Success: ${response.success}');
+      print('Message: ${response.message}');
+      print('Token: ${response.token}');
+      print('UserId: ${response.userId}');
+      print('User: ${response.user}');
+      print('====================================');
+
       if (response.success) {
         // Save user details to SharedPreferences
         if (response.user != null) {
@@ -60,6 +68,12 @@ class LoginController extends GetxController {
             contactNo: '',
           );
         }
+        // Save user_id if returned at top level (outside user object)
+        if (response.userId != null) {
+          await _storageService.setUserId(response.userId!);
+          print('✅ User ID saved: ${response.userId}');
+        }
+        print('✅ Stored userId: ${StorageService().userId}');
         if (response.token != null) {
           await _storageService.saveToken(response.token!);
         }
