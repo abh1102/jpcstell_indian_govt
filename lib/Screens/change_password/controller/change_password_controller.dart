@@ -129,9 +129,9 @@ class ChangePasswordController extends GetxController {
 
   @override
   void onClose() {
-    currentPasswordController.dispose();
-    newPasswordController.dispose();
-    confirmPasswordController.dispose();
+    // Note: Do NOT dispose TextEditingControllers here.
+    // Getx lifecycle can call onClose before the widget tree is fully
+    // torn down, causing 'TextEditingController used after dispose' errors.
     super.onClose();
   }
 }

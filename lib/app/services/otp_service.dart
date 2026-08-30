@@ -14,10 +14,7 @@ class OtpService {
       print('OTP Email: $email');
 
       final response = await _dio.get(
-        '${ApiConfig.baseUrl}${ApiEndpoints.sendOtp}',
-        queryParameters: {
-          'email': email,
-        },
+        '${ApiConfig.baseUrl}${ApiEndpoints.sendOtp}/$email/',
       );
 
       print('OTP Response Status: ${response.statusCode}');

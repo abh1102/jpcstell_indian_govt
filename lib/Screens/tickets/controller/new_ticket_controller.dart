@@ -90,7 +90,7 @@ class NewTicketController extends GetxController {
     try {
       isSubmitting.value = true;
 
-      // Call API to create ticket
+      // Call API to create the ticket
       final success = await _ticketService.createTicket(
         category: selectedCategory.value,
         subject: subjectController.text.trim(),
@@ -98,17 +98,17 @@ class NewTicketController extends GetxController {
         description: descriptionController.text.trim(),
       );
 
-      // Refresh the tickets list from API
-      try {
-        final supportController = Get.find<SupportController>();
-        await supportController.loadTickets();
-      } catch (_) {
-        // SupportController not registered yet
-      }
-
-      Get.back();
-
       if (success) {
+        // Reload tickets from API so the list reflects the new ticket
+        try {
+          final supportController = Get.find<SupportController>();
+          await supportController.loadTickets();
+        } catch (_) {
+          // SupportController not registered yet – will load on init
+        }
+
+        Get.back();
+
         Get.snackbar(
           'Ticket Created',
           'Your support ticket has been created successfully.',
@@ -118,11 +118,9 @@ class NewTicketController extends GetxController {
         );
       } else {
         Get.snackbar(
-          'Ticket Created',
-          'Your ticket was submitted. It may take a moment to appear.',
+          'Failed',
+          'Could not create ticket. Please try again.',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: const Color(0xFF18A957),
-          colorText: Colors.white,
         );
       }
     } catch (e) {
@@ -142,8 +140,9 @@ class NewTicketController extends GetxController {
 
   @override
   void onClose() {
-    subjectController.dispose();
-    descriptionController.dispose();
+    // Note: Do NOT dispose TextEditingControllers here.
+    // Getx lifecycle can call onClose before the widget tree is fully
+    // torn down, causing 'TextEditingController used after dispose' errors.
     super.onClose();
   }
 }

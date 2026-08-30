@@ -6,7 +6,7 @@ import '../model/ticket_model.dart';
 
 class SupportController extends GetxController {
   // ----------------------------------------------------------
-  // SERVICE
+  // SERVICES
   // ----------------------------------------------------------
 
   final TicketService _ticketService = TicketService();
@@ -49,13 +49,8 @@ class SupportController extends GetxController {
     try {
       isLoading.value = true;
 
-      final raw = await _ticketService.getTickets();
-      tickets.value = raw
-          .map((json) => TicketModel.fromJson(json))
-          .toList();
-
-      // Sort newest first (by ticketId which contains date)
-      tickets.sort((a, b) => b.ticketId.compareTo(a.ticketId));
+      final fetchedTickets = await _ticketService.getTickets();
+      tickets.value = fetchedTickets;
 
       _updateCounts();
     } catch (e) {

@@ -31,28 +31,79 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             fontWeight: FontWeight.w700,
           ),
         ),
+
+        actions: [
+          // Edit / Save button (hidden while profile is loading)
+          Obx(() {
+            if (controller.isProfileLoading.value) {
+              return const SizedBox.shrink();
+            }
+
+            if (controller.isLoading.value) {
+              return const Padding(
+                padding: EdgeInsets.all(16.0),
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                ),
+              );
+            }
+
+            return TextButton(
+              onPressed: () {
+                if (controller.isEditMode.value) {
+                  controller.saveProfile();
+                } else {
+                  controller.toggleEditMode();
+                }
+              },
+              child: Text(
+                controller.isEditMode.value ? 'Save' : 'Edit',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            );
+          }),
+        ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          child: Column(
-            children: [
-              // ── Profile Header ──────────────────────────────────
-              _buildProfileHeader(),
+        child: Obx(() {
+          if (controller.isProfileLoading.value) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFF064E8C),
+              ),
+            );
+          }
 
-              const SizedBox(height: 16),
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            child: Column(
+              children: [
+                // ── Profile Header ──────────────────────────────────
+                _buildProfileHeader(),
 
-              // ── Personal Details Card ───────────────────────────
-              _buildDetailsCard(),
+                const SizedBox(height: 16),
 
-              const SizedBox(height: 16),
+                // ── Personal Details Card ───────────────────────────
+                _buildDetailsCard(),
 
-              // ── Organisation Details Card ───────────────────────
-              _buildOrganisationCard(),
-            ],
-          ),
-        ),
+                const SizedBox(height: 16),
+
+                // ── Organisation Details Card ───────────────────────
+                _buildOrganisationCard(),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }
@@ -126,6 +177,31 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                 color: Color(0xFF667788),
               ),
             ),
+
+            const SizedBox(height: 6),
+
+            // Role badge
+            controller.role.value.isNotEmpty
+                ? Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF064E8C).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      controller.role.value.toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF064E8C),
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ],
         ),
       ),
@@ -162,35 +238,68 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             color: Color(0xFFE7EBF0),
           ),
 
-          Obx(() => _infoRow(
-                label: 'Full Name',
-                value: controller.fullName.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'Full Name',
+                  controller: controller.fullNameController,
+                )
+              : _infoRow(
+                  label: 'Full Name',
+                  value: controller.fullName.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'Email',
-                value: controller.email.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'Email',
+                  controller: controller.emailController,
+                  keyboardType: TextInputType.emailAddress,
+                )
+              : _infoRow(
+                  label: 'Email',
+                  value: controller.email.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'Contact No.',
-                value: controller.contactNo.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'Contact No.',
+                  controller: controller.contactNoController,
+                  keyboardType: TextInputType.phone,
+                )
+              : _infoRow(
+                  label: 'Contact No.',
+                  value: controller.contactNo.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'PAN Number',
-                value: controller.panNumber.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'PAN Number',
+                  controller: controller.panNumberController,
+                )
+              : _infoRow(
+                  label: 'PAN Number',
+                  value: controller.panNumber.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'State',
-                value: controller.state.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'State',
+                  controller: controller.stateController,
+                )
+              : _infoRow(
+                  label: 'State',
+                  value: controller.state.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'Address',
-                value: controller.address.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'Address',
+                  controller: controller.addressController,
+                  maxLines: 2,
+                )
+              : _infoRow(
+                  label: 'Address',
+                  value: controller.address.value,
+                )),
 
           const SizedBox(height: 8),
         ],
@@ -228,17 +337,105 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             color: Color(0xFFE7EBF0),
           ),
 
-          Obx(() => _infoRow(
-                label: 'Company Name',
-                value: controller.companyName.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'Company Name',
+                  controller: controller.companyNameController,
+                )
+              : _infoRow(
+                  label: 'Company Name',
+                  value: controller.companyName.value,
+                )),
           _divider(),
-          Obx(() => _infoRow(
-                label: 'GST Number',
-                value: controller.gstNumber.value,
-              )),
+          Obx(() => controller.isEditMode.value
+              ? _editField(
+                  label: 'GST Number',
+                  controller: controller.gstNumberController,
+                )
+              : _infoRow(
+                  label: 'GST Number',
+                  value: controller.gstNumber.value,
+                )),
 
           const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+
+  // ============================================================
+  // EDIT FIELD (used in edit mode)
+  // ============================================================
+
+  Widget _editField({
+    required String label,
+    required TextEditingController controller,
+    TextInputType keyboardType = TextInputType.text,
+    int maxLines = 1,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Label
+          SizedBox(
+            width: 120,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF7D858F),
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(width: 12),
+
+          // Text Field
+          Expanded(
+            child: TextField(
+              controller: controller,
+              keyboardType: keyboardType,
+              maxLines: maxLines,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF1A2536),
+              ),
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(
+                    color: Color(0xFFE5E9EF),
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(
+                    color: Color(0xFFE5E9EF),
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(
+                    color: Color(0xFF064E8C),
+                    width: 1.5,
+                  ),
+                ),
+                filled: true,
+                fillColor: const Color(0xFFF7F9FC),
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -325,10 +325,9 @@ class ForgotPasswordController extends GetxController {
 
   @override
   void onClose() {
-    emailController.dispose();
-    otpController.dispose();
-    newPasswordController.dispose();
-    confirmPasswordController.dispose();
+    // Note: Do NOT dispose TextEditingControllers here.
+    // Get.offAllNamed triggers onClose before the widget tree is fully
+    // torn down, causing 'TextEditingController used after dispose' errors.
     super.onClose();
   }
 }
