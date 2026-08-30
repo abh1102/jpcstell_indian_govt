@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/home_controller.dart';
 import '../model/latest_news.dart';
 
@@ -10,10 +11,10 @@ class LatestNewsAllScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
         title: const Text(
@@ -27,7 +28,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => controller.fetchLatestNews(),
-          color: const Color(0xFF064E8C),
+          color: AppColors.primaryDark,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
@@ -41,7 +42,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
 
@@ -53,7 +54,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                     child: Padding(
                       padding: EdgeInsets.all(40),
                       child: CircularProgressIndicator(
-                        color: Color(0xFF064E8C),
+                        color: AppColors.primaryDark,
                       ),
                     ),
                   );
@@ -66,7 +67,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                       child: Text(
                         'No latest news available',
                         style: TextStyle(
-                          color: Colors.grey,
+                          color: AppColors.iconDisabled,
                           fontSize: 14,
                         ),
                       ),
@@ -118,10 +119,10 @@ class LatestNewsAllScreen extends GetView<HomeController> {
 
   Widget _newsImageFallback() {
     return Container(
-      color: const Color(0xFFE7EAF0),
+      color: AppColors.dividerLogin,
       child: const Icon(
         Icons.image_not_supported_outlined,
-        color: Color(0xFF9AA3B2),
+        color: AppColors.iconDisabled,
       ),
     );
   }
@@ -130,9 +131,9 @@ class LatestNewsAllScreen extends GetView<HomeController> {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE7EAF0)),
+        border: Border.all(color: AppColors.dividerLogin),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -172,10 +173,10 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                   news.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 1.35,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
 
@@ -183,9 +184,9 @@ class LatestNewsAllScreen extends GetView<HomeController> {
 
                 Text(
                   news.date,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 11,
-                    color: Colors.grey.shade500,
+                    color: AppColors.textTimestamp,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

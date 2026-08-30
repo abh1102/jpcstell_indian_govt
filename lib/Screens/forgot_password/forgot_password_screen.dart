@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../core/constants/app_colors.dart';
 import '../login/widgets/loginFields.dart';
 import 'forgot_password_controller.dart';
 
@@ -10,7 +11,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFF),
+      backgroundColor: AppColors.bgLight,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -66,7 +67,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF071A41),
+              color: AppColors.textDark,
             ),
           ),
 
@@ -78,7 +79,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
             style: TextStyle(
               fontSize: 18,
-              color: Color(0xFF17233D),
+              color: AppColors.textBodyAlt,
             ),
           ),
 
@@ -128,11 +129,11 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                     : controller.sendOtp,
 
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0645C2),
+                  backgroundColor: AppColors.primary,
 
-                  disabledBackgroundColor: const Color(0xFF6D91D8),
+                  disabledBackgroundColor: AppColors.primaryDisabled,
 
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.white,
 
                   elevation: 0,
 
@@ -148,7 +149,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       )
                     : const Text(
@@ -179,7 +180,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
                 style: TextStyle(
                   fontSize: 16,
-                  color: Color(0xFF17233C),
+                  color: AppColors.textBody,
                 ),
               ),
 
@@ -192,7 +193,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF0645C2),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -237,7 +238,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF071A41),
+              color: AppColors.textDark,
             ),
           ),
 
@@ -252,7 +253,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
               style: const TextStyle(
                 fontSize: 18,
-                color: Color(0xFF17233D),
+                color: AppColors.textBodyAlt,
               ),
             ),
           ),
@@ -302,11 +303,11 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                     : controller.verifyOtp,
 
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0645C2),
+                  backgroundColor: AppColors.primary,
 
-                  disabledBackgroundColor: const Color(0xFF6D91D8),
+                  disabledBackgroundColor: AppColors.primaryDisabled,
 
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.white,
 
                   elevation: 0,
 
@@ -322,7 +323,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       )
                     : const Text(
@@ -340,42 +341,56 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
           const SizedBox(height: 20),
 
           // =========================
-          // RESEND OTP
+          // RESEND OTP WITH COUNTDOWN
           // =========================
 
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
 
             children: [
-
               const Text(
-                'Didn\'t receive? ',
-
+                "Didn't receive? ",
                 style: TextStyle(
                   fontSize: 16,
-                  color: Color(0xFF17233C),
+                  color: AppColors.textBody,
                 ),
               ),
 
-              Obx(
-                () => GestureDetector(
-                  onTap: controller.isResending.value
-                      ? null
-                      : controller.resendOtp,
+              Obx(() {
+                if (controller.isResending.value) {
+                  return const Text(
+                    'Sending...',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primaryDisabled,
+                    ),
+                  );
+                }
 
-                  child: Text(
-                    controller.isResending.value
-                        ? 'Sending...'
-                        : 'Resend OTP',
-
+                if (!controller.canResend) {
+                  return Text(
+                    'Resend OTP (${controller.resendSeconds.value}s)',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0645C2),
+                      color: AppColors.primaryDisabled,
+                    ),
+                  );
+                }
+
+                return GestureDetector(
+                  onTap: controller.resendOtp,
+                  child: const Text(
+                    'Resend OTP',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.primary,
                     ),
                   ),
-                ),
-              ),
+                );
+              }),
             ],
           ),
 
@@ -394,7 +409,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0645C2),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -437,7 +452,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF071A41),
+              color: AppColors.textDark,
             ),
           ),
 
@@ -449,7 +464,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
             style: TextStyle(
               fontSize: 18,
-              color: Color(0xFF17233D),
+              color: AppColors.textBodyAlt,
             ),
           ),
 
@@ -476,7 +491,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                       ? Icons.visibility_outlined
                       : Icons.visibility_off_outlined,
 
-                  color: const Color(0xFF5B6475),
+                  color: AppColors.iconMedium,
                 ),
               ),
 
@@ -518,7 +533,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                       ? Icons.visibility_outlined
                       : Icons.visibility_off_outlined,
 
-                  color: const Color(0xFF5B6475),
+                  color: AppColors.iconMedium,
                 ),
               ),
 
@@ -553,11 +568,11 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                     : controller.resetPassword,
 
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0645C2),
+                  backgroundColor: AppColors.primary,
 
-                  disabledBackgroundColor: const Color(0xFF6D91D8),
+                  disabledBackgroundColor: AppColors.primaryDisabled,
 
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.white,
 
                   elevation: 0,
 
@@ -573,7 +588,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
 
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       )
                     : const Text(
@@ -603,7 +618,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0645C2),
+                color: AppColors.primary,
               ),
             ),
           ),

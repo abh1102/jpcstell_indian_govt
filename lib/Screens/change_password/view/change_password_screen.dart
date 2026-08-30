@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../login/widgets/loginFields.dart';
 import '../controller/change_password_controller.dart';
 
@@ -10,15 +11,15 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFF),
+      backgroundColor: AppColors.bgLight,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFF),
+        backgroundColor: AppColors.bgLight,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios,
-            color: Color(0xFF071A41),
+            color: AppColors.textDark,
           ),
           onPressed: () => Get.back(),
         ),
@@ -27,7 +28,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF071A41),
+            color: AppColors.textDark,
           ),
         ),
         centerTitle: true,
@@ -56,13 +57,13 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8EDF5),
+                    color: AppColors.surfaceIcon,
                     borderRadius: BorderRadius.circular(40),
                   ),
                   child: const Icon(
                     Icons.lock_outline_rounded,
                     size: 40,
-                    color: Color(0xFF0645C2),
+                    color: AppColors.primary,
                   ),
                 ),
 
@@ -73,7 +74,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF071A41),
+                    color: AppColors.textDark,
                   ),
                 ),
 
@@ -85,7 +86,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
 
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF17233D),
+                    color: AppColors.textBodyAlt,
                   ),
                 ),
 
@@ -139,7 +140,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
 
-                        color: const Color(0xFF5B6475),
+                        color: AppColors.iconMedium,
                       ),
                     ),
 
@@ -176,7 +177,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
 
-                        color: const Color(0xFF5B6475),
+                        color: AppColors.iconMedium,
                       ),
                     ),
 
@@ -218,7 +219,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
 
-                        color: const Color(0xFF5B6475),
+                        color: AppColors.iconMedium,
                       ),
                     ),
 
@@ -253,11 +254,11 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                           : controller.changePassword,
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0645C2),
+                        backgroundColor: AppColors.primary,
 
-                        disabledBackgroundColor: const Color(0xFF6D91D8),
+                        disabledBackgroundColor: AppColors.primaryDisabled,
 
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.white,
 
                         elevation: 0,
 
@@ -273,7 +274,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
 
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.white,
                               ),
                             )
                           : const Text(

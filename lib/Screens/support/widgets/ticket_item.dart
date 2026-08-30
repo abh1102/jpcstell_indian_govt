@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../model/ticket_model.dart';
 
 class TicketItem extends StatelessWidget {
@@ -19,9 +20,9 @@ class TicketItem extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFE6EAF0)),
+          border: Border.all(color: AppColors.borderSupport),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -93,40 +94,34 @@ class TicketItem extends StatelessWidget {
                   Icon(
                     Icons.label_outline_rounded,
                     size: 13,
-                    color: Colors.grey.shade500,
+                    color: AppColors.iconDisabled,
                   ),
                   const SizedBox(width: 3),
                   Text(
                     ticket.category,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 11,
-                      color: Colors.grey.shade500,
+                      color: AppColors.iconDisabled,
                     ),
                   ),
                   const SizedBox(width: 12),
                 ],
 
-                Icon(
+                const Icon(
                   Icons.calendar_today_outlined,
                   size: 12,
-                  color: Colors.grey.shade400,
+                  color: AppColors.iconDisabled,
                 ),
                 const SizedBox(width: 3),
                 Text(
                   ticket.date,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 11,
-                    color: Colors.grey.shade500,
+                    color: AppColors.iconDisabled,
                   ),
                 ),
 
                 const Spacer(),
-
-                // Icon(
-                //   Icons.chevron_right_rounded,
-                //   size: 18,
-                //   color: Colors.grey.shade400,
-                // ),
               ],
             ),
           ],

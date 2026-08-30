@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/industry_controller.dart';
 import '../widgets/industry_sector_card.dart';
 
@@ -10,14 +11,14 @@ class IndustryScreen extends GetView<IndustryController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       // ============================================================
       // APP BAR
       // ============================================================
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -27,16 +28,6 @@ class IndustryScreen extends GetView<IndustryController> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(
-        //       Icons.calendar_month_outlined,
-        //       color: Colors.white,
-        //       size: 20,
-        //     ),
-        //   ),
-        // ],
       ),
 
       // ============================================================
@@ -59,8 +50,8 @@ class IndustryScreen extends GetView<IndustryController> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF064E8C),
-                      Color(0xFF0D5CFF),
+                      AppColors.primaryDark,
+                      AppColors.accentBlue,
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -93,7 +84,7 @@ class IndustryScreen extends GetView<IndustryController> {
                                 style: const TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w800,
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                 ),
                               ),
 
@@ -144,12 +135,12 @@ class IndustryScreen extends GetView<IndustryController> {
                       height: 52,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.15),
+                        color: AppColors.white.withValues(alpha: 0.15),
                       ),
                       child: const Icon(
                         Icons.factory_outlined,
                         size: 26,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ],
@@ -168,7 +159,7 @@ class IndustryScreen extends GetView<IndustryController> {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF252B33),
+                      color: AppColors.textCard,
                     ),
                   ),
                 ],

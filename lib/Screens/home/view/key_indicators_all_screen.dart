@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
 
@@ -10,10 +11,10 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
         title: const Text(
@@ -27,7 +28,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => controller.fetchKeyIndicators(),
-          color: const Color(0xFF064E8C),
+          color: AppColors.primaryDark,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(16),
@@ -41,7 +42,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
 
@@ -53,7 +54,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                     child: Padding(
                       padding: EdgeInsets.all(40),
                       child: CircularProgressIndicator(
-                        color: Color(0xFF064E8C),
+                        color: AppColors.primaryDark,
                       ),
                     ),
                   );
@@ -66,7 +67,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                       child: Text(
                         'No key indicators available',
                         style: TextStyle(
-                          color: Colors.grey,
+                          color: AppColors.iconDisabled,
                           fontSize: 14,
                         ),
                       ),
@@ -74,7 +75,6 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                   );
                 }
 
-                // Grid of indicator cards
                 return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -102,9 +102,9 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E9EF)),
+        border: Border.all(color: AppColors.divider),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -129,12 +129,12 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE7EAF0),
+                    color: AppColors.dividerLogin,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Icon(
                     Icons.show_chart,
-                    color: Color(0xFF064E8C),
+                    color: AppColors.primaryDark,
                     size: 20,
                   ),
                 ),
@@ -150,7 +150,7 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade600,
+              color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
               height: 1.2,
             ),
@@ -173,9 +173,9 @@ class KeyIndicatorsAllScreen extends GetView<HomeController> {
           // Subtitle
           Text(
             indicator.subTitle,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 11,
-              color: Colors.grey.shade500,
+              color: AppColors.textTimestamp,
             ),
           ),
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../model/industry_sector.dart';
 
 class IndustrySectorCard extends StatelessWidget {
@@ -13,12 +14,12 @@ class IndustrySectorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final changeColor =
-        sector.isUp ? const Color(0xFF18A957) : const Color(0xFFE53935);
+        sector.isUp ? AppColors.green : AppColors.error;
 
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
@@ -59,7 +60,7 @@ class IndustrySectorCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF252B33),
+              color: AppColors.textCard,
             ),
           ),
 

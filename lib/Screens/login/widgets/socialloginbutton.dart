@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class SocialLoginButton extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -25,10 +27,10 @@ class SocialLoginButton extends StatelessWidget {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.white,
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFE8ECF3),
+                color: AppColors.socialBg,
               ),
               boxShadow: const [
                 BoxShadow(
@@ -41,7 +43,7 @@ class SocialLoginButton extends StatelessWidget {
             child: Icon(
               icon,
               size: 27,
-              color: const Color(0xFF0645C2),
+              color: AppColors.primary,
             ),
           ),
 
@@ -51,7 +53,7 @@ class SocialLoginButton extends StatelessWidget {
             label,
             style: const TextStyle(
               fontSize: 15,
-              color: Color(0xFF17233C),
+              color: AppColors.textBody,
               fontWeight: FontWeight.w500,
             ),
           ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class InputField extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
@@ -19,16 +21,16 @@ class InputField extends StatelessWidget {
       maxLines: maxLines,
       style: const TextStyle(
         fontSize: 12,
-        color: Color(0xFF252B33),
+        color: AppColors.textCard,
       ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
           fontSize: 11,
-          color: Color(0xFF9AA3AE),
+          color: AppColors.iconDisabled,
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.white,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
           vertical: 12,
@@ -36,19 +38,19 @@ class InputField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(9),
           borderSide: const BorderSide(
-            color: Color(0xFFDCE2EA),
+            color: AppColors.borderDropdown,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(9),
           borderSide: const BorderSide(
-            color: Color(0xFFDCE2EA),
+            color: AppColors.borderDropdown,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(9),
           borderSide: const BorderSide(
-            color: Color(0xFF0D5CFF),
+            color: AppColors.accentBlue,
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/new_ticket_controller.dart';
 import '../widgets/dropdown_field.dart';
 import '../widgets/field_label.dart';
@@ -13,11 +14,11 @@ class NewTicketScreen extends GetView<NewTicketController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -51,7 +52,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
                 'Tell us about your issue and our support team will help you.',
                 style: TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF7C858F),
+                  color: AppColors.textLight,
                 ),
               ),
 
@@ -109,7 +110,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
                     () => PriorityButton(
                       title: 'Low',
                       selected: controller.selectedPriority.value == 'Low',
-                      color: const Color(0xFF18A957),
+                      color: AppColors.green,
                       onTap: () => controller.selectPriority('Low'),
                     ),
                   ),
@@ -120,7 +121,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
                     () => PriorityButton(
                       title: 'Medium',
                       selected: controller.selectedPriority.value == 'Medium',
-                      color: const Color(0xFFF28B20),
+                      color: AppColors.warning,
                       onTap: () => controller.selectPriority('Medium'),
                     ),
                   ),
@@ -131,7 +132,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
                     () => PriorityButton(
                       title: 'High',
                       selected: controller.selectedPriority.value == 'High',
-                      color: const Color(0xFFE53935),
+                      color: AppColors.error,
                       onTap: () => controller.selectPriority('High'),
                     ),
                   ),
@@ -159,61 +160,6 @@ class NewTicketScreen extends GetView<NewTicketController> {
               const SizedBox(height: 14),
 
               // ====================================================
-              // ATTACHMENT
-              // ====================================================
-              // const FieldLabel(
-              //   title: 'Attachment',
-              // ),
-              //
-              // const SizedBox(height: 6),
-
-              // GestureDetector(
-              //   onTap: () {
-              //     // File picker can be added here
-              //   },
-              //   child: Container(
-              //     width: double.infinity,
-              //     height: 82,
-              //     decoration: BoxDecoration(
-              //       color: Colors.white,
-              //       borderRadius: BorderRadius.circular(9),
-              //       border: Border.all(
-              //         color: const Color(0xFFDCE2EA),
-              //       ),
-              //     ),
-              //     child: const Column(
-              //       mainAxisAlignment: MainAxisAlignment.center,
-              //       children: [
-              //         Icon(
-              //           Icons.cloud_upload_outlined,
-              //           color: Color(0xFF4268A8),
-              //           size: 25,
-              //         ),
-              //         SizedBox(height: 5),
-              //         Text(
-              //           'Tap to upload a file',
-              //           style: TextStyle(
-              //             fontSize: 11,
-              //             fontWeight: FontWeight.w600,
-              //             color: Color(0xFF4E5E73),
-              //           ),
-              //         ),
-              //         SizedBox(height: 2),
-              //         Text(
-              //           'PDF, JPG, PNG up to 10 MB',
-              //           style: TextStyle(
-              //             fontSize: 10,
-              //             color: Color(0xFF9099A5),
-              //           ),
-              //         ),
-              //       ],
-              //     ),
-              //   ),
-              // ),
-              //
-              // const SizedBox(height: 24),
-
-              // ====================================================
               // CREATE TICKET
               // ====================================================
               Obx(
@@ -225,8 +171,8 @@ class NewTicketScreen extends GetView<NewTicketController> {
                         ? null
                         : controller.createTicket,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0D5CFF),
-                      disabledBackgroundColor: const Color(0xFF0D5CFF).withValues(alpha: 0.6),
+                      backgroundColor: AppColors.accentBlue,
+                      disabledBackgroundColor: AppColors.accentBlue.withValues(alpha: 0.6),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(9),
@@ -238,13 +184,13 @@ class NewTicketScreen extends GetView<NewTicketController> {
                             height: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2.5,
-                              color: Colors.white,
+                              color: AppColors.white,
                             ),
                           )
                         : const Text(
                             'Submit Ticket',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.white,
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                             ),

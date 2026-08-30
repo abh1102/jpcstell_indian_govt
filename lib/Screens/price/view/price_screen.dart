@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/price_controller.dart';
 import '../widgets/city_price_row.dart';
 import '../widgets/dropdown_box.dart';
@@ -12,14 +13,14 @@ class PriceScreen extends GetView<PriceController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       // ============================================================
       // APP BAR
       // ============================================================
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -29,27 +30,6 @@ class PriceScreen extends GetView<PriceController> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(
-        //       Icons.notifications_none_rounded,
-        //       color: Colors.white,
-        //       size: 20,
-        //     ),
-        //   ),
-        //
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(
-        //       Icons.filter_list_rounded,
-        //       color: Colors.white,
-        //       size: 20,
-        //     ),
-        //   ),
-        //
-        //   const SizedBox(width: 3),
-        // ],
       ),
 
       // ============================================================
@@ -67,7 +47,7 @@ class PriceScreen extends GetView<PriceController> {
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 14),
                 decoration: const BoxDecoration(
-                  color: Color(0xFF064E8C),
+                  color: AppColors.primaryDark,
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(18),
                     bottomRight: Radius.circular(18),
@@ -112,7 +92,7 @@ class PriceScreen extends GetView<PriceController> {
                   width: double.infinity,
                   padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.white,
                     borderRadius: BorderRadius.circular(7),
                     boxShadow: [
                       BoxShadow(
@@ -132,7 +112,7 @@ class PriceScreen extends GetView<PriceController> {
                             '10 Jun 2025',
                             style: TextStyle(
                               fontSize: 10,
-                              color: Color(0xFF7D858F),
+                              color: AppColors.textLight,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -143,7 +123,7 @@ class PriceScreen extends GetView<PriceController> {
                             'Price (₹/MT)',
                             style: TextStyle(
                               fontSize: 10,
-                              color: Color(0xFF7D858F),
+                              color: AppColors.textLight,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -170,7 +150,7 @@ class PriceScreen extends GetView<PriceController> {
 
                           const Icon(
                             Icons.arrow_upward_rounded,
-                            color: Color(0xFF18A957),
+                            color: AppColors.green,
                             size: 16,
                           ),
 
@@ -181,7 +161,7 @@ class PriceScreen extends GetView<PriceController> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF18A957),
+                              color: AppColors.green,
                             ),
                           ),
                         ],
@@ -193,7 +173,7 @@ class PriceScreen extends GetView<PriceController> {
                         'Updated on 10 Jun 2025',
                         style: TextStyle(
                           fontSize: 10,
-                          color: Color(0xFF8B929B),
+                          color: AppColors.textTimestamp,
                         ),
                       ),
 
@@ -229,7 +209,7 @@ class PriceScreen extends GetView<PriceController> {
                                         height: 32,
                                         decoration: BoxDecoration(
                                           color: selected
-                                              ? const Color(0xFF0D5CFF)
+                                              ? AppColors.accentBlue
                                               : const Color(0xFFF5F7FA),
                                           borderRadius:
                                               BorderRadius.circular(7),
@@ -241,7 +221,7 @@ class PriceScreen extends GetView<PriceController> {
                                               fontSize: 10,
                                               fontWeight: FontWeight.w700,
                                               color: selected
-                                                  ? Colors.white
+                                                  ? AppColors.white
                                                   : const Color(0xFF65707D),
                                             ),
                                           ),
@@ -283,7 +263,7 @@ class PriceScreen extends GetView<PriceController> {
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.white,
                     borderRadius: BorderRadius.circular(7),
                     boxShadow: [
                       BoxShadow(
@@ -305,7 +285,7 @@ class PriceScreen extends GetView<PriceController> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF303840),
+                                color: AppColors.textTicket,
                               ),
                             ),
 
@@ -318,7 +298,7 @@ class PriceScreen extends GetView<PriceController> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0D5CFF),
+                                  color: AppColors.accentBlue,
                                 ),
                               ),
                             ),
@@ -329,7 +309,7 @@ class PriceScreen extends GetView<PriceController> {
                       const Divider(
                         height: 1,
                         thickness: 0.5,
-                        color: Color(0xFFE7EBF0),
+                        color: AppColors.borderCard,
                       ),
 
                       for (final city in controller.otherCities)

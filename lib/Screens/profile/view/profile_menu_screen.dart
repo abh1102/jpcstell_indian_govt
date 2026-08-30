@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/profile_menu_controller.dart';
 import '../widgets/profile_menu_item.dart';
 
@@ -10,11 +11,11 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
         title: const Text(
@@ -72,12 +73,12 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
               height: 50,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFFE7EDF5),
+                color: AppColors.surfaceIcon,
               ),
               child: const Icon(
                 Icons.person_rounded,
                 size: 32,
-                color: Color(0xFF65758B),
+                color: AppColors.profileIcon,
               ),
             ),
 
@@ -103,7 +104,7 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
                     controller.userEmail.value,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF666666),
+                      color: AppColors.textSecondary,
                     ),
                   ),
 
@@ -113,7 +114,7 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
                     controller.userPhone.value,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF666666),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -156,10 +157,10 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
 
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
-      color: Colors.white,
+      color: AppColors.white,
       borderRadius: BorderRadius.circular(12),
       border: Border.all(
-        color: const Color(0xFFE5E9EF),
+        color: AppColors.divider,
       ),
       boxShadow: [
         BoxShadow(
@@ -177,7 +178,7 @@ class ProfileMenuScreen extends GetView<ProfileMenuController> {
       child: Divider(
         height: 1,
         thickness: 0.6,
-        color: Color(0xFFE9EDF2),
+        color: AppColors.separator,
       ),
     );
   }

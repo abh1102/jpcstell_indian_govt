@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/notification_controller.dart';
 import '../widgets/notification_card.dart';
 
@@ -10,14 +11,14 @@ class NotificationScreen extends GetView<NotificationController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       // =========================================================
       // APP BAR
       // =========================================================
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: Row(
@@ -46,13 +47,13 @@ class NotificationScreen extends GetView<NotificationController> {
                     vertical: 1,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.25),
+                    color: AppColors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     '$count',
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.white,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -68,7 +69,7 @@ class NotificationScreen extends GetView<NotificationController> {
             child: const Text(
               'Mark all as read',
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.white,
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
               ),
@@ -84,7 +85,7 @@ class NotificationScreen extends GetView<NotificationController> {
 
             return LinearProgressIndicator(
               value: controller.downloadProgress.value,
-              backgroundColor: Colors.white.withValues(alpha: 0.2),
+              backgroundColor: AppColors.white.withValues(alpha: 0.2),
               valueColor: const AlwaysStoppedAnimation<Color>(
                 Color(0xFF4FC3F7),
               ),
@@ -103,7 +104,7 @@ class NotificationScreen extends GetView<NotificationController> {
           if (controller.isLoading.value) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF064E8C),
+                color: AppColors.primaryDark,
               ),
             );
           }
@@ -117,14 +118,14 @@ class NotificationScreen extends GetView<NotificationController> {
                   const Icon(
                     Icons.error_outline,
                     size: 48,
-                    color: Color(0xFF9AA3AE),
+                    color: AppColors.iconDisabled,
                   ),
                   const SizedBox(height: 12),
                   Text(
                     controller.errorMessage.value,
                     style: const TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF4E555D),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -133,7 +134,7 @@ class NotificationScreen extends GetView<NotificationController> {
                     child: const Text(
                       'Retry',
                       style: TextStyle(
-                        color: Color(0xFF064E8C),
+                        color: AppColors.primaryDark,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -152,14 +153,14 @@ class NotificationScreen extends GetView<NotificationController> {
                   Icon(
                     Icons.notifications_none_rounded,
                     size: 48,
-                    color: Color(0xFF9AA3AE),
+                    color: AppColors.iconDisabled,
                   ),
                   SizedBox(height: 12),
                   Text(
                     'No notifications yet',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF4E555D),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -170,7 +171,7 @@ class NotificationScreen extends GetView<NotificationController> {
           // Notifications list
           return RefreshIndicator(
             onRefresh: controller.fetchNotifications,
-            color: const Color(0xFF064E8C),
+            color: AppColors.primaryDark,
             child: ListView.builder(
               padding: const EdgeInsets.fromLTRB(
                 8,

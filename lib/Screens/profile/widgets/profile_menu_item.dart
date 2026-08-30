@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class ProfileMenuItem extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -17,8 +19,8 @@ class ProfileMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isLogout
-        ? const Color(0xFFFF3B30)
-        : const Color(0xFF4E6B91);
+        ? AppColors.danger
+        : AppColors.profileIcon;
 
     return Material(
       color: Colors.transparent,
@@ -51,7 +53,7 @@ class ProfileMenuItem extends StatelessWidget {
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: isLogout
-                          ? const Color(0xFFFF3B30)
+                          ? AppColors.danger
                           : const Color(0xFF343A40),
                     ),
                   ),
@@ -62,7 +64,7 @@ class ProfileMenuItem extends StatelessWidget {
                   const Icon(
                     Icons.chevron_right_rounded,
                     size: 18,
-                    color: Color(0xFF9AA6B2),
+                    color: AppColors.iconDisabled,
                   ),
               ],
             ),

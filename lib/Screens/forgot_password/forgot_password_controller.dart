@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -5,6 +7,7 @@ import 'package:get/get.dart';
 import '../../app/services/forgot_password_service.dart';
 import '../../app/services/otp_service.dart';
 import '../../app/storage/otp_storage.dart';
+import '../../core/constants/app_colors.dart';
 import '../../routes/app_routes.dart';
 
 class ForgotPasswordController extends GetxController {
@@ -29,6 +32,10 @@ class ForgotPasswordController extends GetxController {
   final isConfirmPasswordHidden = true.obs;
   final email = ''.obs;
   final userId = 0.obs;
+
+  // ── Resend cooldown ──
+  final resendSeconds = 0.obs;
+  Timer? _resendTimer;
 
   // Services
   final OtpService _otpService = OtpService();
@@ -76,6 +83,7 @@ class ForgotPasswordController extends GetxController {
       );
 
       currentStep.value = 2;
+      _startResendCooldown();
 
       print('========== STEP 2: VERIFY OTP ==========');
     } catch (e, stackTrace) {
@@ -237,13 +245,13 @@ class ForgotPasswordController extends GetxController {
                   width: 56,
                   height: 56,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFE8F5E9),
+                    color: AppColors.surfaceSuccess,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.check_rounded,
                     size: 32,
-                    color: Color(0xFF2E7D32),
+                    color: AppColors.success,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -252,7 +260,7 @@ class ForgotPasswordController extends GetxController {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF2E7D32),
+                    color: AppColors.success,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -261,7 +269,7 @@ class ForgotPasswordController extends GetxController {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF4E555D),
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -274,8 +282,8 @@ class ForgotPasswordController extends GetxController {
                       Get.offAllNamed(AppRoutes.login); // navigate to login
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2E7D32),
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.success,
+                      foregroundColor: AppColors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -321,11 +329,29 @@ class ForgotPasswordController extends GetxController {
     }
   }
 
+  // ── RESEND COOLDOWN ──
+
+  bool get canResend => resendSeconds.value == 0;
+
+  void _startResendCooldown() {
+    resendSeconds.value = 10;
+    _resendTimer?.cancel();
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendSeconds.value > 0) {
+        resendSeconds.value--;
+      } else {
+        timer.cancel();
+      }
+    });
+  }
+
   // =========================
   // Resend OTP
   // =========================
 
   Future<void> resendOtp() async {
+    if (!canResend) return;
+
     if (email.value.isEmpty) {
       Get.snackbar(
         'Failed',
@@ -358,6 +384,9 @@ class ForgotPasswordController extends GetxController {
             : response.message,
         snackPosition: SnackPosition.TOP,
       );
+
+      // Start cooldown after successful resend
+      _startResendCooldown();
     } catch (e, stackTrace) {
       print('❌ RESEND OTP ERROR ❌');
       print('Error: $e');
@@ -393,6 +422,7 @@ class ForgotPasswordController extends GetxController {
 
   @override
   void onClose() {
+    _resendTimer?.cancel();
     // Note: Do NOT dispose TextEditingControllers here.
     // Get.offAllNamed triggers onClose before the widget tree is fully
     // torn down, causing 'TextEditingController used after dispose' errors.

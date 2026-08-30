@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../../../model/report_model.dart';
 
 class ReportCard extends StatelessWidget {
@@ -26,10 +27,10 @@ class ReportCard extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFFE6EAF0),
+          color: AppColors.borderSupport,
         ),
         boxShadow: [
           BoxShadow(
@@ -80,8 +81,8 @@ class ReportCard extends StatelessWidget {
                       report.fileSize.isNotEmpty
                           ? '${report.fileType}  •  ${report.fileSize}'
                           : report.fileType,
-                      style: TextStyle(
-                        color: Colors.grey.shade600,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
@@ -107,8 +108,8 @@ class ReportCard extends StatelessWidget {
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
                         value: downloadProgress > 0 ? downloadProgress : null,
-                        color: const Color(0xFF073B82),
-                        backgroundColor: const Color(0xFFE6EAF0),
+                        color: AppColors.reportBlue,
+                        backgroundColor: AppColors.borderSupport,
                       ),
                     ),
                   ),
@@ -119,7 +120,7 @@ class ReportCard extends StatelessWidget {
                   child: Icon(
                     Icons.check_circle,
                     size: 26,
-                    color: Color(0xFF16A866),
+                    color: AppColors.successLight,
                   ),
                 )
               else
@@ -149,8 +150,8 @@ class ReportCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: downloadProgress > 0 ? downloadProgress : null,
                 minHeight: 4,
-                backgroundColor: const Color(0xFFE6EAF0),
-                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF073B82)),
+                backgroundColor: AppColors.borderSupport,
+                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.reportBlue),
               ),
             ),
           ],
@@ -172,12 +173,12 @@ class _FileIcon extends StatelessWidget {
     final bool isExcel = fileType.toLowerCase() == 'excel';
 
     final Color backgroundColor = isExcel
-        ? const Color(0xFFE5F8EF)
-        : const Color(0xFFFFE9E7);
+        ? AppColors.surfaceSuccessBadge
+        : AppColors.surfaceErrorBadge;
 
     final Color iconColor = isExcel
-        ? const Color(0xFF16A866)
-        : const Color(0xFFE53935);
+        ? AppColors.successLight
+        : AppColors.error;
 
     final IconData icon = isExcel
         ? Icons.table_chart_rounded

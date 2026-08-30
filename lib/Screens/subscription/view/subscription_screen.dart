@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/subscription_controller.dart';
 
 class SubscriptionScreen extends GetView<SubscriptionController> {
@@ -17,14 +18,14 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       // ============================================================
       // APP BAR
       // ============================================================
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -63,7 +64,9 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
             Obx(
               () => controller.isLoading.value && isActive
                   ? const Center(
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(
+                        color: AppColors.primaryDark,
+                      ),
                     )
                   : const SizedBox.shrink(),
             ),

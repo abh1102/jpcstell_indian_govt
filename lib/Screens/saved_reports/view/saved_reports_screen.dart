@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/services/download_service.dart';
+import '../../../core/constants/app_colors.dart';
 import '../controller/saved_reports_controller.dart';
 
 class SavedReportsScreen extends GetView<SavedReportsController> {
@@ -10,11 +11,11 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
         leading: IconButton(
@@ -35,7 +36,7 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
           if (controller.isLoading.value) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF064E8C),
+                color: AppColors.primaryDark,
               ),
             );
           }
@@ -43,7 +44,7 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
           if (controller.files.isEmpty) {
             return RefreshIndicator(
               onRefresh: () => controller.refreshFiles(),
-              color: const Color(0xFF064E8C),
+              color: AppColors.primaryDark,
               child: ListView(
                 children: const [
                   SizedBox(height: 120),
@@ -53,13 +54,13 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
                         Icon(
                           Icons.folder_off_outlined,
                           size: 64,
-                          color: Color(0xFFB0B8C4),
+                          color: AppColors.iconDisabled,
                         ),
                         SizedBox(height: 12),
                         Text(
                           'No saved reports yet',
                           style: TextStyle(
-                            color: Colors.grey,
+                            color: AppColors.iconDisabled,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
@@ -68,7 +69,7 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
                         Text(
                           'Downloaded reports will appear here',
                           style: TextStyle(
-                            color: Color(0xFFB0B8C4),
+                            color: AppColors.iconDisabled,
                             fontSize: 13,
                           ),
                         ),
@@ -82,7 +83,7 @@ class SavedReportsScreen extends GetView<SavedReportsController> {
 
           return RefreshIndicator(
             onRefresh: () => controller.refreshFiles(),
-            color: const Color(0xFF064E8C),
+            color: AppColors.primaryDark,
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               physics: const AlwaysScrollableScrollPhysics(),
@@ -126,12 +127,12 @@ class _SavedReportCard extends StatelessWidget {
         file.name.toLowerCase().endsWith('.xls');
 
     final Color iconBgColor = isExcel
-        ? const Color(0xFFE5F8EF)
-        : const Color(0xFFFFE9E7);
+        ? AppColors.surfaceSuccessBadge
+        : AppColors.surfaceErrorBadge;
 
     final Color iconColor = isExcel
-        ? const Color(0xFF16A866)
-        : const Color(0xFFE53935);
+        ? AppColors.successLight
+        : AppColors.error;
 
     final IconData icon = isExcel
         ? Icons.table_chart_rounded
@@ -146,9 +147,9 @@ class _SavedReportCard extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 80),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E9EF)),
+        border: Border.all(color: AppColors.divider),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.035),
@@ -196,9 +197,9 @@ class _SavedReportCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${isPdf ? "PDF" : isExcel ? "Excel" : "File"}  •  ${file.sizeDisplay}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade500,
+                        color: AppColors.textTimestamp,
                       ),
                     ),
                   ],
@@ -213,7 +214,7 @@ class _SavedReportCard extends StatelessWidget {
                 icon: const Icon(
                   Icons.open_in_new_rounded,
                   size: 22,
-                  color: Color(0xFF064E8C),
+                  color: AppColors.primaryDark,
                 ),
                 tooltip: 'Open',
               ),
@@ -223,7 +224,7 @@ class _SavedReportCard extends StatelessWidget {
                 icon: const Icon(
                   Icons.delete_outline_rounded,
                   size: 22,
-                  color: Color(0xFFE53935),
+                  color: AppColors.error,
                 ),
                 tooltip: 'Delete',
               ),

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../app/services/change_password_service.dart';
 import '../../../app/services/storage_service.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 
 class ChangePasswordController extends GetxController {
@@ -96,13 +97,13 @@ class ChangePasswordController extends GetxController {
                   width: 56,
                   height: 56,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFE8F5E9),
+                    color: AppColors.surfaceSuccess,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.check_rounded,
                     size: 32,
-                    color: Color(0xFF2E7D32),
+                    color: AppColors.success,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -111,7 +112,7 @@ class ChangePasswordController extends GetxController {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF2E7D32),
+                    color: AppColors.success,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -120,7 +121,7 @@ class ChangePasswordController extends GetxController {
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF4E555D),
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -133,8 +134,8 @@ class ChangePasswordController extends GetxController {
                       Get.offAllNamed(AppRoutes.home); // navigate to home
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2E7D32),
-                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.success,
+                      foregroundColor: AppColors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),

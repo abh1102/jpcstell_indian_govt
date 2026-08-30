@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class PurposePickerSheet extends StatefulWidget {
   final String? selected;
 
@@ -35,7 +37,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE0E5EE),
+                  color: AppColors.borderInput,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -48,7 +50,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF071A41),
+                color: AppColors.textDark,
               ),
             ),
 
@@ -58,7 +60,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
               'Why do you want to use JPC Steel?',
               style: TextStyle(
                 fontSize: 15,
-                color: Color(0xFF59667C),
+                color: AppColors.iconInput,
               ),
             ),
 
@@ -82,9 +84,9 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                     ? null
                     : () => Navigator.pop(context, _selected),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0645C2),
-                  disabledBackgroundColor: const Color(0xFF6D91D8),
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.primary,
+                  disabledBackgroundColor: AppColors.primaryDisabled,
+                  foregroundColor: AppColors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -109,7 +111,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
     final isSelected = _selected == title;
 
     return Material(
-      color: isSelected ? const Color(0xFFEAF1FF) : Colors.transparent,
+      color: isSelected ? AppColors.surfaceSelected : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -125,8 +127,8 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                 icon,
                 size: 22,
                 color: isSelected
-                    ? const Color(0xFF0645C2)
-                    : const Color(0xFF59667C),
+                    ? AppColors.primary
+                    : AppColors.iconInput,
               ),
 
               const SizedBox(width: 12),
@@ -136,7 +138,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
                   title,
                   style: TextStyle(
                     fontSize: 16,
-                    color: const Color(0xFF17233C),
+                    color: AppColors.textBody,
                     fontWeight: isSelected
                         ? FontWeight.w600
                         : FontWeight.w400,
@@ -147,7 +149,7 @@ class _PurposePickerSheetState extends State<PurposePickerSheet> {
               if (isSelected)
                 const Icon(
                   Icons.check_circle,
-                  color: Color(0xFF0645C2),
+                  color: AppColors.primary,
                   size: 22,
                 ),
             ],

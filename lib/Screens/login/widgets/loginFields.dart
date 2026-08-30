@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
+import '../../../core/constants/app_colors.dart';
 
 class AppTextField extends StatelessWidget {
   final TextEditingController? controller;
@@ -74,7 +74,7 @@ class AppTextField extends StatelessWidget {
 
       style: const TextStyle(
         fontSize: 16,
-        color: Color(0xFF17233C),
+        color: AppColors.textBody,
       ),
 
       decoration: InputDecoration(
@@ -82,18 +82,18 @@ class AppTextField extends StatelessWidget {
         labelText: labelText,
 
         hintStyle: const TextStyle(
-          color: Color(0xFF70798A),
+          color: AppColors.textHint,
           fontSize: 15,
         ),
 
         labelStyle: const TextStyle(
-          color: Color(0xFF70798A),
+          color: AppColors.textHint,
         ),
 
         prefixIcon: prefixIcon != null
             ? Icon(
           prefixIcon,
-          color: const Color(0xFF59667C),
+          color: AppColors.iconInput,
           size: 22,
         )
             : prefix,
@@ -101,7 +101,7 @@ class AppTextField extends StatelessWidget {
         suffixIcon: suffixIcon,
 
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.white,
 
         contentPadding: const EdgeInsets.symmetric(
           vertical: 17,
@@ -111,21 +111,21 @@ class AppTextField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFFE0E5EE),
+            color: AppColors.borderInput,
           ),
         ),
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFFE0E5EE),
+            color: AppColors.borderInput,
           ),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Color(0xFF0645C2),
+            color: AppColors.primary,
             width: 1.5,
           ),
         ),
@@ -133,14 +133,14 @@ class AppTextField extends StatelessWidget {
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Colors.redAccent,
+            color: AppColors.error,
           ),
         ),
 
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(
-            color: Colors.redAccent,
+            color: AppColors.error,
             width: 1.5,
           ),
         ),

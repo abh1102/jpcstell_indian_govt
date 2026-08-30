@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/support_controller.dart';
 import '../widgets/chatbot_floating_button.dart';
 import '../widgets/status_card.dart';
@@ -12,14 +13,14 @@ class SupportScreen extends GetView<SupportController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       // ============================================================
       // APP BAR
       // ============================================================
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: true,
         title: const Text(
@@ -38,7 +39,7 @@ class SupportScreen extends GetView<SupportController> {
                 vertical: 5,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFF0D5CFF),
+                color: AppColors.accentBlue,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Row(
@@ -46,7 +47,7 @@ class SupportScreen extends GetView<SupportController> {
                   Icon(
                     Icons.add,
                     size: 13,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                   SizedBox(width: 3),
                   Text(
@@ -54,7 +55,7 @@ class SupportScreen extends GetView<SupportController> {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ),
                 ],
@@ -73,70 +74,18 @@ class SupportScreen extends GetView<SupportController> {
           if (controller.isLoading.value) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF064E8C),
+                color: AppColors.primaryDark,
               ),
             );
           }
 
           return RefreshIndicator(
             onRefresh: () => controller.loadTickets(),
-            color: const Color(0xFF064E8C),
+            color: AppColors.primaryDark,
             child: ListView(
               padding: const EdgeInsets.fromLTRB(8, 10, 8, 90),
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-
-                // Row(
-                //   children: [
-                //     Expanded(
-                //       child: StatusCard(
-                //         title: 'Open',
-                //         count: controller.openCount.value,
-                //         color: const Color(0xFF1858D9),
-                //         background: Colors.white,
-                //       ),
-                //     ),
-                //
-                //     const SizedBox(width: 6),
-                //
-                //     Expanded(
-                //       child: StatusCard(
-                //         title: 'In Progress',
-                //         count: controller.inProgressCount.value,
-                //         color: const Color(0xFFF28B20),
-                //         background: Colors.white,
-                //       ),
-                //     ),
-                //
-                //     const SizedBox(width: 6),
-                //
-                //     Expanded(
-                //       child: StatusCard(
-                //         title: 'Resolved',
-                //         count: controller.resolvedCount.value,
-                //         color: const Color(0xFF18A957),
-                //         background: Colors.white,
-                //       ),
-                //     ),
-                //   ],
-                // ),
-
-                // const SizedBox(height: 14),
-
-                // Row(
-                //   children: [
-                //     const Text(
-                //       'My Tickets',
-                //       style: TextStyle(
-                //         fontSize: 13,
-                //         fontWeight: FontWeight.w700,
-                //         color: Color(0xFF252B33),
-                //       ),
-                //     ),
-                //
-                //     const Spacer(),
-                //   ],
-                // ),
 
                 const SizedBox(height: 6),
 
@@ -185,7 +134,7 @@ class SupportScreen extends GetView<SupportController> {
           Icon(
             Icons.support_agent_outlined,
             size: 56,
-            color: Color(0xFFB0B8C4),
+            color: AppColors.iconDisabled,
           ),
           SizedBox(height: 12),
           Text(
@@ -193,7 +142,7 @@ class SupportScreen extends GetView<SupportController> {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF5A6474),
+              color: AppColors.textSecondary,
             ),
           ),
           SizedBox(height: 6),
@@ -201,7 +150,7 @@ class SupportScreen extends GetView<SupportController> {
             'Tap "New Ticket" to create your first support ticket',
             style: TextStyle(
               fontSize: 12,
-              color: Color(0xFF9099A5),
+              color: AppColors.textTimestamp,
             ),
           ),
         ],

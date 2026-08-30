@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class MainBottomBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -28,7 +30,7 @@ class MainBottomBar extends StatelessWidget {
             Container(
               height: 64,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.white,
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
@@ -128,9 +130,6 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const activeColor = Colors.blue;
-    const inactiveColor = Color(0xFF9A9A9A);
-
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -149,13 +148,13 @@ class _NavItem extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: selected
-                    ? activeColor.withOpacity(0.12)
+                    ? AppColors.primary.withOpacity(0.12)
                     : Colors.transparent,
               ),
               child: Icon(
                 icon,
                 size: selected ? 26 : 24,
-                color: selected ? activeColor : inactiveColor,
+                color: selected ? AppColors.primary : AppColors.navInactive,
               ),
             ),
 
@@ -167,7 +166,7 @@ class _NavItem extends StatelessWidget {
                 fontSize: selected ? 12 : 11,
                 fontWeight:
                 selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? activeColor : inactiveColor,
+                color: selected ? AppColors.primary : AppColors.navInactive,
               ),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -236,8 +235,6 @@ class _CenterHomeButtonState extends State<_CenterHomeButton>
 
   @override
   Widget build(BuildContext context) {
-    const green = Color(0xFF19E68C);
-
     return GestureDetector(
       onTap: () {
         _controller.forward(from: 0);
@@ -252,7 +249,7 @@ class _CenterHomeButtonState extends State<_CenterHomeButton>
           height: 68,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
+            color: AppColors.white,
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.14),
@@ -263,7 +260,7 @@ class _CenterHomeButtonState extends State<_CenterHomeButton>
             ],
             border: Border.all(
               color: widget.selected
-                  ? green.withOpacity(0.20)
+                  ? AppColors.navActive.withOpacity(0.20)
                   : Colors.transparent,
               width: 2,
             ),
@@ -281,8 +278,8 @@ class _CenterHomeButtonState extends State<_CenterHomeButton>
               key: ValueKey(widget.selected),
               size: 32,
               color: widget.selected
-                  ? green
-                  : const Color(0xFF888888),
+                  ? AppColors.navActive
+                  : AppColors.navInactive,
             ),
           ),
         ),

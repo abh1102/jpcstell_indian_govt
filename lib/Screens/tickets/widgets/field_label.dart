@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class FieldLabel extends StatelessWidget {
   final String title;
   final bool required;
@@ -19,7 +21,7 @@ class FieldLabel extends StatelessWidget {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF303840),
+            color: AppColors.textTicket,
           ),
         ),
 
@@ -27,7 +29,7 @@ class FieldLabel extends StatelessWidget {
           const Text(
             ' *',
             style: TextStyle(
-              color: Colors.red,
+              color: AppColors.error,
               fontSize: 12,
             ),
           ),

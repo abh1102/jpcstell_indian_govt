@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/app_colors.dart';
+
 class PriorityButton extends StatelessWidget {
   final String title;
   final bool selected;
@@ -24,12 +26,12 @@ class PriorityButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? color.withValues(alpha: 0.10)
-                : Colors.white,
+                : AppColors.white,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: selected
                   ? color
-                  : const Color(0xFFDCE2EA),
+                  : AppColors.borderDropdown,
             ),
           ),
           child: Center(
@@ -40,7 +42,7 @@ class PriorityButton extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: selected
                     ? color
-                    : const Color(0xFF707984),
+                    : AppColors.textHint,
               ),
             ),
           ),

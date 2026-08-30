@@ -4,8 +4,8 @@ import 'package:jpcstell/Screens/login/widgets/loginFields.dart';
 
 import 'package:jpcstell/Screens/login/widgets/socialloginbutton.dart';
 
+import '../../core/constants/app_colors.dart';
 import 'logi_controller.dart';
-
 
 
 class LoginScreen extends GetView<LoginController> {
@@ -14,7 +14,7 @@ class LoginScreen extends GetView<LoginController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFF),
+      backgroundColor: AppColors.bgLight,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -50,7 +50,7 @@ class LoginScreen extends GetView<LoginController> {
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF071A41),
+                    color: AppColors.textDark,
                   ),
                 ),
 
@@ -60,7 +60,7 @@ class LoginScreen extends GetView<LoginController> {
                   'Login to continue',
                   style: TextStyle(
                     fontSize: 18,
-                    color: Color(0xFF17233D),
+                    color: AppColors.textBodyAlt,
                   ),
                 ),
 
@@ -132,7 +132,7 @@ class LoginScreen extends GetView<LoginController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
 
-                        color: const Color(0xFF5B6475),
+                        color: AppColors.iconMedium,
                       ),
                     ),
 
@@ -172,7 +172,7 @@ class LoginScreen extends GetView<LoginController> {
                           },
 
                           activeColor:
-                          const Color(0xFF0645C2),
+                          AppColors.primary,
 
                           shape: RoundedRectangleBorder(
                             borderRadius:
@@ -188,7 +188,7 @@ class LoginScreen extends GetView<LoginController> {
                       'Remember Me',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF33415C),
+                        color: AppColors.textMedium,
                       ),
                     ),
 
@@ -202,7 +202,7 @@ class LoginScreen extends GetView<LoginController> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0645C2),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -227,12 +227,12 @@ class LoginScreen extends GetView<LoginController> {
 
                       style: ElevatedButton.styleFrom(
                         backgroundColor:
-                        const Color(0xFF0645C2),
+                        AppColors.primary,
 
                         disabledBackgroundColor:
-                        const Color(0xFF6D91D8),
+                        AppColors.primaryDisabled,
 
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.white,
 
                         elevation: 0,
 
@@ -250,7 +250,7 @@ class LoginScreen extends GetView<LoginController> {
                         child:
                         CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       )
                           : const Text(
@@ -265,77 +265,76 @@ class LoginScreen extends GetView<LoginController> {
                   ),
                 ),
 
-                const SizedBox(height: 36),
-
-                // =========================
-                // OR
-                // =========================
-
-                const Text(
-                  'or continue with',
-
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Color(0xFF27334A),
-                  ),
-                ),
-
-                const SizedBox(height: 22),
-
-                // =========================
-                // SOCIAL LOGIN
-                // =========================
+                const SizedBox(height: 10),
+                //
+                // // =========================
+                // // OR
+                // // =========================
+                //
+                // const Text(
+                //   'or continue with',
+                //
+                //   style: TextStyle(
+                //     fontSize: 16,
+                //     color: AppColors.textMuted,
+                //   ),
+                // ),
+                //
+                // const SizedBox(height: 22),
+                //
+                // // =========================
+                // // SOCIAL LOGIN
+                // // =========================
+                //
+                // Row(
+                //   mainAxisAlignment:
+                //   MainAxisAlignment.spaceEvenly,
+                //
+                //   children: [
+                //
+                //     Row(
+                //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                //       children: [
+                //         SocialLoginButton(
+                //           icon: Icons.g_mobiledata,
+                //           label: 'Google',
+                //           onTap: controller.loginWithGoogle,
+                //         ),
+                //
+                //         SocialLoginButton(
+                //           icon: Icons.phone_android_outlined,
+                //           label: 'OTP',
+                //           onTap: controller.loginWithOtp,
+                //         ),
+                //
+                //         SocialLoginButton(
+                //           icon: Icons.email_outlined,
+                //           label: 'Email',
+                //           onTap: controller.loginWithEmail,
+                //         ),
+                //       ],
+                //     ),
+                //   ],
+                // ),
+                //
+                // const SizedBox(height: 28),
+                //
+                // // =========================
+                // // DIVIDER
+                // // =========================
+                //
+                // const Divider(
+                //   color: AppColors.dividerLogin,
+                // ),
+                //
+                // const SizedBox(height: 22),
+                //
+                // // =========================
+                // // REGISTER
+                // // =========================
 
                 Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.spaceEvenly,
-
-                  children: [
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        SocialLoginButton(
-                          icon: Icons.g_mobiledata,
-                          label: 'Google',
-                          onTap: controller.loginWithGoogle,
-                        ),
-
-                        SocialLoginButton(
-                          icon: Icons.phone_android_outlined,
-                          label: 'OTP',
-                          onTap: controller.loginWithOtp,
-                        ),
-
-                        SocialLoginButton(
-                          icon: Icons.email_outlined,
-                          label: 'Email',
-                          onTap: controller.loginWithEmail,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 28),
-
-                // =========================
-                // DIVIDER
-                // =========================
-
-                const Divider(
-                  color: Color(0xFFE7EAF0),
-                ),
-
-                const SizedBox(height: 22),
-
-                // =========================
-                // REGISTER
-                // =========================
-
-                Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
 
@@ -344,7 +343,7 @@ class LoginScreen extends GetView<LoginController> {
 
                       style: TextStyle(
                         fontSize: 16,
-                        color: Color(0xFF17233C),
+                        color: AppColors.textBody,
                       ),
                     ),
 
@@ -357,7 +356,7 @@ class LoginScreen extends GetView<LoginController> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0645C2),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),

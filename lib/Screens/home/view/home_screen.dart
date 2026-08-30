@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/services/storage_service.dart';
+import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
 import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
@@ -14,7 +15,7 @@ class HomeScreen extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
       body: SafeArea(
         child: RefreshIndicator(
@@ -54,7 +55,7 @@ class HomeScreen extends GetView<HomeController> {
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-      color: const Color(0xFF064E8C),
+      color: AppColors.primaryDark,
       child: Row(
         children: [
           Expanded(
@@ -64,7 +65,7 @@ class HomeScreen extends GetView<HomeController> {
                 Text(
                   'Hello, ${StorageService().displayName}',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
@@ -75,7 +76,7 @@ class HomeScreen extends GetView<HomeController> {
                 const Text(
                   'Welcome to JPC Steel',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 13,
                   ),
                 ),
@@ -89,7 +90,7 @@ class HomeScreen extends GetView<HomeController> {
             },
             icon: const Icon(
               Icons.notifications_none,
-              color: Colors.white,
+              color: AppColors.white,
               size: 23,
             ),
           ),
@@ -100,7 +101,7 @@ class HomeScreen extends GetView<HomeController> {
             },
             icon: const Icon(
               Icons.menu,
-              color: Colors.white,
+              color: AppColors.white,
               size: 23,
             ),
           )
@@ -136,7 +137,7 @@ class HomeScreen extends GetView<HomeController> {
                 child: const Text(
                   'View All',
                   style: TextStyle(
-                    color: Color(0xFF075AA5),
+                    color: AppColors.primaryDark,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -154,7 +155,7 @@ class HomeScreen extends GetView<HomeController> {
             if (controller.isLoadingIndicators.value) {
               return const Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFF064E8C),
+                  color: AppColors.primaryDark,
                 ),
               );
             }
@@ -164,7 +165,7 @@ class HomeScreen extends GetView<HomeController> {
                 child: Text(
                   'No key indicators available',
                   style: TextStyle(
-                    color: Colors.grey,
+                    color: AppColors.iconDisabled,
                     fontSize: 13,
                   ),
                 ),
@@ -194,10 +195,10 @@ class HomeScreen extends GetView<HomeController> {
       width: 140,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: const Color(0xFFE5E9EF),
+          color: AppColors.divider,
         ),
       ),
       child: Column(
@@ -216,12 +217,12 @@ class HomeScreen extends GetView<HomeController> {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE7EAF0),
+                    color: AppColors.dividerLogin,
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: const Icon(
                     Icons.show_chart,
-                    color: Color(0xFF064E8C),
+                    color: AppColors.primaryDark,
                     size: 16,
                   ),
                 ),
@@ -237,7 +238,7 @@ class HomeScreen extends GetView<HomeController> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 11,
-              color: Colors.grey.shade600,
+              color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
               height: 1.2,
             ),
@@ -260,9 +261,9 @@ class HomeScreen extends GetView<HomeController> {
           // Subtitle
           Text(
             indicator.subTitle,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 10,
-              color: Colors.grey.shade500,
+              color: AppColors.textTimestamp,
             ),
           ),
         ],
@@ -297,7 +298,7 @@ class HomeScreen extends GetView<HomeController> {
                 child: const Text(
                   'View All',
                   style: TextStyle(
-                    color: Color(0xFF075AA5),
+                    color: AppColors.primaryDark,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -315,7 +316,7 @@ class HomeScreen extends GetView<HomeController> {
               height: 120,
               child: Center(
                 child: CircularProgressIndicator(
-                  color: Color(0xFF064E8C),
+                  color: AppColors.primaryDark,
                 ),
               ),
             );
@@ -328,7 +329,7 @@ class HomeScreen extends GetView<HomeController> {
                 child: Text(
                   'No latest news available',
                   style: TextStyle(
-                    color: Colors.grey,
+                    color: AppColors.iconDisabled,
                     fontSize: 13,
                   ),
                 ),
@@ -353,10 +354,6 @@ class HomeScreen extends GetView<HomeController> {
     );
   }
 
-  /// Renders the news thumbnail.
-  ///
-  /// Supports both network URLs and bundled assets, with a
-  /// graceful fallback when the image can't be loaded.
   Widget _buildNewsImage(LatestNews news) {
     final image = news.image;
     final isNetwork = image.startsWith('http');
@@ -383,10 +380,10 @@ class HomeScreen extends GetView<HomeController> {
 
   Widget _newsImageFallback() {
     return Container(
-      color: const Color(0xFFE7EAF0),
+      color: AppColors.dividerLogin,
       child: const Icon(
         Icons.image_not_supported_outlined,
-        color: Color(0xFF9AA3B2),
+        color: AppColors.iconDisabled,
       ),
     );
   }
@@ -396,10 +393,10 @@ class HomeScreen extends GetView<HomeController> {
       height: 110,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: const Color(0xFFE7EAF0),
+          color: AppColors.dividerLogin,
         ),
       ),
       child: Row(
@@ -433,10 +430,10 @@ class HomeScreen extends GetView<HomeController> {
                   news.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 11,
                     height: 1.3,
-                    color: Colors.grey.shade600,
+                    color: AppColors.textSecondary,
                   ),
                 ),
 
@@ -444,9 +441,9 @@ class HomeScreen extends GetView<HomeController> {
 
                 Text(
                   news.date,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
-                    color: Colors.grey.shade500,
+                    color: AppColors.textTimestamp,
                   ),
                 ),
               ],

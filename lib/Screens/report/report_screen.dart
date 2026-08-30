@@ -3,6 +3,7 @@ import 'package:jpcstell/Screens/report/widgets/reportcard.dart';
 
 import 'package:get/get.dart';
 
+import '../../core/constants/app_colors.dart';
 import 'report_controller.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -25,8 +26,6 @@ class _ReportScreenState extends State<ReportScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Re-check download status when the screen becomes visible again.
-    // This catches deletions made in Saved Reports.
     if (_firstBuild) {
       _firstBuild = false;
     } else {
@@ -39,7 +38,7 @@ class _ReportScreenState extends State<ReportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FC),
+      backgroundColor: AppColors.bgReport,
       body: SafeArea(
         child: Column(
           children: [
@@ -74,7 +73,7 @@ class _ReportScreenState extends State<ReportScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: const BoxDecoration(
-        color: Color(0xFF073B82),
+        color: AppColors.reportBlue,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(18),
           bottomRight: Radius.circular(18),
@@ -90,7 +89,7 @@ class _ReportScreenState extends State<ReportScreen> {
               height: 50,
               child: Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
+                color: AppColors.white,
                 size: 24,
               ),
             ),
@@ -102,7 +101,7 @@ class _ReportScreenState extends State<ReportScreen> {
               child: Text(
                 'Reports & Publications',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                 ),
@@ -118,7 +117,7 @@ class _ReportScreenState extends State<ReportScreen> {
               height: 50,
               child: Icon(
                 Icons.search_rounded,
-                color: Colors.white,
+                color: AppColors.white,
                 size: 28,
               ),
             ),
@@ -129,7 +128,7 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   // ==========================================================
-  // SEARCH HEADER (replaces the normal header)
+  // SEARCH HEADER
   // ==========================================================
 
   Widget _buildSearchHeader() {
@@ -138,7 +137,7 @@ class _ReportScreenState extends State<ReportScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: const BoxDecoration(
-        color: Color(0xFF073B82),
+        color: AppColors.reportBlue,
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(18),
           bottomRight: Radius.circular(18),
@@ -154,7 +153,7 @@ class _ReportScreenState extends State<ReportScreen> {
               height: 50,
               child: Icon(
                 Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
+                color: AppColors.white,
                 size: 24,
               ),
             ),
@@ -168,13 +167,13 @@ class _ReportScreenState extends State<ReportScreen> {
               onChanged: controller.updateSearch,
               style: const TextStyle(
                 fontSize: 16,
-                color: Colors.white,
+                color: AppColors.white,
               ),
-              cursorColor: Colors.white,
+              cursorColor: AppColors.white,
               decoration: InputDecoration(
                 hintText: 'Search reports…',
                 hintStyle: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.6),
+                  color: AppColors.white.withValues(alpha: 0.6),
                   fontSize: 16,
                 ),
                 border: InputBorder.none,
@@ -199,7 +198,7 @@ class _ReportScreenState extends State<ReportScreen> {
                     height: 50,
                     child: Icon(
                       Icons.close_rounded,
-                      color: Colors.white,
+                      color: AppColors.white,
                       size: 24,
                     ),
                   ),
@@ -246,18 +245,18 @@ class _ReportScreenState extends State<ReportScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF69A8FF)
-                        : Colors.white,
+                        ? AppColors.progressActive
+                        : AppColors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF69A8FF)
-                          : const Color(0xFFE2E7EF),
+                          ? AppColors.progressActive
+                          : AppColors.progressTrack,
                     ),
                     boxShadow: isSelected
                         ? [
                             BoxShadow(
-                              color: const Color(0xFF69A8FF)
+                              color: AppColors.progressActive
                                   .withValues(alpha: 0.25),
                               blurRadius: 7,
                               offset: const Offset(0, 2),
@@ -274,8 +273,8 @@ class _ReportScreenState extends State<ReportScreen> {
                             ? FontWeight.w700
                             : FontWeight.w500,
                         color: isSelected
-                            ? Colors.white
-                            : const Color(0xFF39414D),
+                            ? AppColors.white
+                            : AppColors.tabInactive,
                       ),
                     ),
                   ),
@@ -293,11 +292,10 @@ class _ReportScreenState extends State<ReportScreen> {
   // ==========================================================
 
   Widget _buildReportList() {
-    // Show loading indicator
     if (controller.isLoading.value) {
       return const Center(
         child: CircularProgressIndicator(
-          color: Color(0xFF073B82),
+          color: AppColors.reportBlue,
         ),
       );
     }
@@ -305,10 +303,9 @@ class _ReportScreenState extends State<ReportScreen> {
     final reports = controller.filteredReports;
 
     if (reports.isEmpty) {
-      // Wrap empty state in RefreshIndicator so pull-to-refresh still works
       return RefreshIndicator(
         onRefresh: () => controller.refreshReports(),
-        color: const Color(0xFF073B82),
+        color: AppColors.reportBlue,
         child: ListView(
           children: const [
             SizedBox(height: 120),
@@ -316,7 +313,7 @@ class _ReportScreenState extends State<ReportScreen> {
               child: Text(
                 'No reports available',
                 style: TextStyle(
-                  color: Colors.grey,
+                  color: AppColors.iconDisabled,
                   fontSize: 15,
                 ),
               ),
@@ -328,7 +325,7 @@ class _ReportScreenState extends State<ReportScreen> {
 
     return RefreshIndicator(
       onRefresh: () => controller.refreshReports(),
-      color: const Color(0xFF073B82),
+      color: AppColors.reportBlue,
       child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(
           12,

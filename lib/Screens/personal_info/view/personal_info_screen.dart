@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/constants/app_colors.dart';
 import '../controller/personal_info_controller.dart';
 
 class PersonalInfoScreen extends GetView<PersonalInfoController> {
@@ -9,12 +10,12 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: AppColors.bgLightCool,
 
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF064E8C),
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.white,
         elevation: 0,
         centerTitle: false,
 
@@ -47,7 +48,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
               );
@@ -64,7 +65,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
               child: Text(
                 controller.isEditMode.value ? 'Save' : 'Edit',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -78,7 +79,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
           if (controller.isProfileLoading.value) {
             return const Center(
               child: CircularProgressIndicator(
-                color: Color(0xFF064E8C),
+                color: AppColors.primaryDark,
               ),
             );
           }
@@ -160,7 +161,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 13,
-                color: Color(0xFF667788),
+                color: AppColors.textSecondary,
               ),
             ),
 
@@ -174,7 +175,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 13,
-                color: Color(0xFF667788),
+                color: AppColors.textSecondary,
               ),
             ),
 
@@ -188,7 +189,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF064E8C).withValues(alpha: 0.1),
+                      color: AppColors.primaryDark.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -196,7 +197,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF064E8C),
+                        color: AppColors.primaryDark,
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -235,7 +236,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
           const Divider(
             height: 1,
             thickness: 0.5,
-            color: Color(0xFFE7EBF0),
+            color: AppColors.borderCard,
           ),
 
           Obx(() => controller.isEditMode.value
@@ -334,7 +335,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
           const Divider(
             height: 1,
             thickness: 0.5,
-            color: Color(0xFFE7EBF0),
+            color: AppColors.borderCard,
           ),
 
           Obx(() => controller.isEditMode.value
@@ -388,7 +389,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF7D858F),
+                  color: AppColors.textLight,
                 ),
               ),
             ),
@@ -415,24 +416,24 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(
-                    color: Color(0xFFE5E9EF),
+                    color: AppColors.divider,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(
-                    color: Color(0xFFE5E9EF),
+                    color: AppColors.divider,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: const BorderSide(
-                    color: Color(0xFF064E8C),
+                    color: AppColors.primaryDark,
                     width: 1.5,
                   ),
                 ),
                 filled: true,
-                fillColor: const Color(0xFFF7F9FC),
+                fillColor: AppColors.bgLightCool,
               ),
             ),
           ),
@@ -459,7 +460,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF7D858F),
+                color: AppColors.textLight,
               ),
             ),
           ),
@@ -488,17 +489,17 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
       child: Divider(
         height: 1,
         thickness: 0.5,
-        color: Color(0xFFE9EDF2),
+        color: AppColors.separator,
       ),
     );
   }
 
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
-      color: Colors.white,
+      color: AppColors.white,
       borderRadius: BorderRadius.circular(12),
       border: Border.all(
-        color: const Color(0xFFE5E9EF),
+        color: AppColors.divider,
       ),
       boxShadow: [
         BoxShadow(

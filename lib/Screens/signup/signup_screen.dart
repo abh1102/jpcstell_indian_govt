@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:jpcstell/Screens/login/widgets/loginFields.dart';
 import 'package:jpcstell/Screens/signup/widgets/purpose_picker.dart';
 
+import '../../core/constants/app_colors.dart';
 import 'signup_controller.dart';
 
 
@@ -12,7 +13,7 @@ class SignupScreen extends GetView<SignupController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFF),
+      backgroundColor: AppColors.bgLight,
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -52,7 +53,7 @@ class SignupScreen extends GetView<SignupController> {
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF071A41),
+                    color: AppColors.textDark,
                   ),
                 ),
 
@@ -62,7 +63,7 @@ class SignupScreen extends GetView<SignupController> {
                   'Register to continue',
                   style: TextStyle(
                     fontSize: 18,
-                    color: Color(0xFF17233D),
+                    color: AppColors.textBodyAlt,
                   ),
                 ),
 
@@ -254,7 +255,7 @@ class SignupScreen extends GetView<SignupController> {
 
                   suffixIcon: const Icon(
                     Icons.arrow_drop_down,
-                    color: Color(0xFF5B6475),
+                    color: AppColors.iconMedium,
                   ),
 
                   onTap: () => _showPurposePicker(context),
@@ -286,7 +287,7 @@ class SignupScreen extends GetView<SignupController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
 
-                        color: const Color(0xFF5B6475),
+                        color: AppColors.iconMedium,
                       ),
                     ),
 
@@ -326,13 +327,13 @@ class SignupScreen extends GetView<SignupController> {
                               height: 22,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Color(0xFF0645C2),
+                                color: AppColors.primary,
                               ),
                             ),
                           )
                         : const Icon(
                             Icons.attach_file,
-                            color: Color(0xFF5B6475),
+                            color: AppColors.iconMedium,
                           ),
 
                     onTap: controller.pickGstDocument,
@@ -354,12 +355,12 @@ class SignupScreen extends GetView<SignupController> {
                                 : controller.sendOtp),
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0645C2),
+                        backgroundColor: AppColors.primary,
 
                         disabledBackgroundColor:
-                            const Color(0xFF6D91D8),
+                            AppColors.primaryDisabled,
 
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.white,
 
                         elevation: 0,
 
@@ -375,7 +376,7 @@ class SignupScreen extends GetView<SignupController> {
 
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: AppColors.white,
                               ),
                             )
                           : Text(
@@ -396,7 +397,7 @@ class SignupScreen extends GetView<SignupController> {
 
 
                 const Divider(
-                  color: Color(0xFFE7EAF0),
+                  color: AppColors.dividerLogin,
                 ),
 
                 const SizedBox(height: 22),
@@ -415,7 +416,7 @@ class SignupScreen extends GetView<SignupController> {
 
                       style: TextStyle(
                         fontSize: 16,
-                        color: Color(0xFF17233C),
+                        color: AppColors.textBody,
                       ),
                     ),
 
@@ -428,7 +429,7 @@ class SignupScreen extends GetView<SignupController> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF0645C2),
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
@@ -447,7 +448,7 @@ class SignupScreen extends GetView<SignupController> {
   Future<void> _showPurposePicker(BuildContext context) async {
     final selected = await showModalBottomSheet<String>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       isScrollControlled: true,
 
       shape: const RoundedRectangleBorder(

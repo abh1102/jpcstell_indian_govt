@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,6 +18,10 @@ class VerifyOtpController extends GetxController {
   final isResending = false.obs;
   final email = ''.obs;
 
+  // ── Resend cooldown ──
+  final resendSeconds = 0.obs;
+  Timer? _resendTimer;
+
   final OtpService _otpService = OtpService();
 
   @override
@@ -24,6 +30,7 @@ class VerifyOtpController extends GetxController {
 
     print('========== VERIFY OTP INIT ==========');
     _loadOtpDetails();
+    _startResendCooldown();
   }
 
   Future<void> _loadOtpDetails() async {
@@ -42,6 +49,22 @@ class VerifyOtpController extends GetxController {
       print('Error: $e');
       print('StackTrace: $stackTrace');
     }
+  }
+
+  // ── RESEND COOLDOWN ──
+
+  bool get canResend => resendSeconds.value == 0;
+
+  void _startResendCooldown() {
+    resendSeconds.value = 10;
+    _resendTimer?.cancel();
+    _resendTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (resendSeconds.value > 0) {
+        resendSeconds.value--;
+      } else {
+        timer.cancel();
+      }
+    });
   }
 
   Future<void> verifyOtp() async {
@@ -144,6 +167,8 @@ class VerifyOtpController extends GetxController {
   }
 
   Future<void> resendOtp() async {
+    if (!canResend) return;
+
     print('========== RESEND OTP CLICKED ==========');
 
     if (email.value.isEmpty) {
@@ -183,6 +208,9 @@ class VerifyOtpController extends GetxController {
             : response.message,
         snackPosition: SnackPosition.TOP,
       );
+
+      // Start cooldown after successful resend
+      _startResendCooldown();
     } catch (e, stackTrace) {
       print('❌❌ RESEND OTP ERROR ❌❌');
       print('Error: $e');
@@ -196,6 +224,7 @@ class VerifyOtpController extends GetxController {
 
   @override
   void onClose() {
+    _resendTimer?.cancel();
     // Note: Do NOT dispose TextEditingControllers here.
     // Get.offNamed triggers onClose before the widget tree is fully
     // torn down, causing 'TextEditingController used after dispose' errors.
