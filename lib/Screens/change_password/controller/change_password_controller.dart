@@ -4,9 +4,11 @@ import 'package:get/get.dart';
 
 import '../../../app/services/change_password_service.dart';
 import '../../../app/services/storage_service.dart';
+import '../../../routes/app_routes.dart';
 
 class ChangePasswordController extends GetxController {
   // Text controllers
+  final emailController = TextEditingController();
   final currentPasswordController = TextEditingController();
   final newPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -24,6 +26,13 @@ class ChangePasswordController extends GetxController {
   final ChangePasswordService _changePasswordService = ChangePasswordService();
   final StorageService _storageService = StorageService();
 
+  @override
+  void onInit() {
+    super.onInit();
+    // Pre-fill email from stored user data
+    emailController.text = _storageService.email;
+  }
+
   // =========================
   // CHANGE PASSWORD
   // =========================
@@ -34,11 +43,13 @@ class ChangePasswordController extends GetxController {
     try {
       isLoading.value = true;
 
+      final email = emailController.text.trim();
       final currentPassword = currentPasswordController.text.trim();
       final newPassword = newPasswordController.text.trim();
       final confirmPassword = confirmPasswordController.text.trim();
 
       print('========== CHANGE PASSWORD ==========');
+      print('Email: $email');
       print('User ID: ${_storageService.userId}');
       print('Current Password: $currentPassword');
       print('New Password: $newPassword');
@@ -55,27 +66,94 @@ class ChangePasswordController extends GetxController {
 
       final response = await _changePasswordService.changePassword(
         userId: _storageService.userId,
+        email: email,
         password: newPassword,
       );
 
       print('✅ CHANGE PASSWORD SUCCESS');
       print('Response: $response');
 
-      final message = response['message'] as String? ?? 'Password changed successfully';
-
-      Get.snackbar(
-        'Success',
-        message,
-        snackPosition: SnackPosition.TOP,
-      );
+      final message = response['message'] as String? ?? 'Password updated successfully';
 
       // Clear the fields
+      emailController.clear();
       currentPasswordController.clear();
       newPasswordController.clear();
       confirmPasswordController.clear();
 
-      // Go back to profile
-      Get.back();
+      // Show success dialog
+      Get.dialog(
+        Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFE8F5E9),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.check_rounded,
+                    size: 32,
+                    color: Color(0xFF2E7D32),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Success',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF2E7D32),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  message,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF4E555D),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Get.back(); // close dialog
+                      Get.offAllNamed(AppRoutes.home); // navigate to home
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text(
+                      'OK',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        barrierDismissible: false,
+      );
     } on DioException catch (e) {
       print('❌ CHANGE PASSWORD DIO ERROR');
       print('Error: ${e.message}');

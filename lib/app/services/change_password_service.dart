@@ -9,19 +9,22 @@ class ChangePasswordService {
 
   /// POST api/change-password/
   ///
-  /// Body: user_id, password
+  /// Body: user_id, email, password
   Future<Map<String, dynamic>> changePassword({
     required int userId,
+    required String email,
     required String password,
   }) async {
     try {
-      print('Change Password URL: ${ApiConfig.baseUrl}${ApiEndpoints.changePassword}');
+      print('Change Password URL: ${ApiConfig.baseUrl}${ApiEndpoints.forgotPassword}');
       print('User ID: $userId');
+      print('Email: $email');
 
       await _ensureCsrfCookie();
 
       final formData = FormData.fromMap({
         'user_id': userId,
+        'email': email,
         'password': password,
       });
 
@@ -59,7 +62,7 @@ class ChangePasswordService {
       print('========== CHANGE PASSWORD UNKNOWN ERROR ==========');
       print('Error: $e');
       print('StackTrace: $stackTrace');
-      print('===================================================');
+      print('=================================================');
 
       rethrow;
     }

@@ -1,4 +1,3 @@
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OtpStorage {
@@ -34,7 +33,17 @@ class OtpStorage {
     return prefs.getInt(_userIdKey);
   }
 
+  /// Clears OTP and email but preserves userId for the reset password step.
   static Future<void> clear() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_otpKey);
+    await prefs.remove(_emailKey);
+    // Note: _userIdKey is intentionally NOT cleared here so it is
+    // available in the reset-password step.
+  }
+
+  /// Fully clears all OTP-related data including userId.
+  static Future<void> clearAll() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_otpKey);
     await prefs.remove(_emailKey);

@@ -4,9 +4,6 @@ class NotificationCard extends StatelessWidget {
   final String title;
   final String message;
   final String date;
-  final IconData icon;
-  final Color iconColor;
-  final Color iconBackground;
   final bool unread;
   final VoidCallback onTap;
 
@@ -15,9 +12,6 @@ class NotificationCard extends StatelessWidget {
     required this.title,
     required this.message,
     required this.date,
-    required this.icon,
-    required this.iconColor,
-    required this.iconBackground,
     required this.unread,
     required this.onTap,
   });
@@ -56,13 +50,17 @@ class NotificationCard extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: iconBackground,
+                    color: unread
+                        ? const Color(0xFFF1EDFF)
+                        : const Color(0xFFF5F6F8),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    icon,
+                    Icons.notifications_active_outlined,
                     size: 16,
-                    color: iconColor,
+                    color: unread
+                        ? const Color(0xFF8064D8)
+                        : const Color(0xFF9AA3AE),
                   ),
                 ),
 

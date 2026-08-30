@@ -7,19 +7,22 @@ import '../config/network/api_endpoints.dart';
 class ForgotPasswordService {
   final Dio _dio = ApiClient().dio;
 
-  /// POST api/auth/forgot-password/ with user_id and password in body.
+  /// POST api/auth/forgot-password/ with user_id, email and password in body.
   Future<Map<String, dynamic>> sendResetRequest({
     required int userId,
+    required String email,
     required String password,
   }) async {
     try {
       print('Forgot Password URL: ${ApiConfig.baseUrl}${ApiEndpoints.forgotPassword}');
       print('User ID: $userId');
+      print('Email: $email');
 
       await _ensureCsrfCookie();
 
       final formData = FormData.fromMap({
         'user_id': userId,
+        'email': email,
         'password': password,
       });
 
@@ -57,7 +60,7 @@ class ForgotPasswordService {
       print('========== FORGOT PASSWORD UNKNOWN ERROR ==========');
       print('Error: $e');
       print('StackTrace: $stackTrace');
-      print('===================================================');
+      print('=================================================');
 
       rethrow;
     }

@@ -35,15 +35,8 @@ class NewTicketController extends GetxController {
     'Other',
   ];
 
-  // ----------------------------------------------------------
-  // LOADING STATE
-  // ----------------------------------------------------------
-
   final isSubmitting = false.obs;
 
-  // ----------------------------------------------------------
-  // SELECTION CHANGES
-  // ----------------------------------------------------------
 
   void selectCategory(String value) {
     selectedCategory.value = value;
@@ -53,9 +46,6 @@ class NewTicketController extends GetxController {
     selectedPriority.value = value;
   }
 
-  // ----------------------------------------------------------
-  // SUBMIT
-  // ----------------------------------------------------------
 
   Future<void> createTicket() async {
     if (selectedCategory.value == 'Select Category') {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+
 class ChatbotFloatingButton extends StatelessWidget {
   final VoidCallback onTap;
 
@@ -16,7 +18,7 @@ class ChatbotFloatingButton extends StatelessWidget {
         width: 58,
         height: 58,
         decoration: BoxDecoration(
-          color: const Color(0xFF0A2A78),
+          color: const Color(0xFF0A3A73),
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
@@ -27,9 +29,9 @@ class ChatbotFloatingButton extends StatelessWidget {
           ],
         ),
         child: const Icon(
-          Icons.smart_toy_outlined,
+          Icons.headset_mic_outlined,
           color: Colors.white,
-          size: 28,
+          size: 30,
         ),
       ),
     );

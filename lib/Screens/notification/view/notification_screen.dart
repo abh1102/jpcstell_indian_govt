@@ -75,37 +75,124 @@ class NotificationScreen extends GetView<NotificationController> {
             ),
           ),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(3),
+          child: Obx(() {
+            if (!controller.isDownloading.value) {
+              return const SizedBox.shrink();
+            }
+
+            return LinearProgressIndicator(
+              value: controller.downloadProgress.value,
+              backgroundColor: Colors.white.withValues(alpha: 0.2),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                Color(0xFF4FC3F7),
+              ),
+              minHeight: 3,
+            );
+          }),
+        ),
       ),
 
       // =========================================================
       // BODY
       // =========================================================
       body: SafeArea(
-        child: Obx(
-          () => ListView.builder(
-            padding: const EdgeInsets.fromLTRB(
-              8,
-              8,
-              8,
-              20,
-            ),
-            itemCount: controller.notifications.length,
-            itemBuilder: (context, index) {
-              final notification = controller.notifications[index];
+        child: Obx(() {
+          // Loading state
+          if (controller.isLoading.value) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFF064E8C),
+              ),
+            );
+          }
 
-              return NotificationCard(
-                title: notification.title,
-                message: notification.message,
-                date: notification.date,
-                icon: notification.icon,
-                iconColor: notification.iconColor,
-                iconBackground: notification.iconBackground,
-                unread: notification.unread,
-                onTap: () => controller.markAsRead(index),
-              );
-            },
-          ),
-        ),
+          // Error state
+          if (controller.errorMessage.value.isNotEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Color(0xFF9AA3AE),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    controller.errorMessage.value,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Color(0xFF4E555D),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: controller.fetchNotifications,
+                    child: const Text(
+                      'Retry',
+                      style: TextStyle(
+                        color: Color(0xFF064E8C),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          // Empty state
+          if (controller.notifications.isEmpty) {
+            return const Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.notifications_none_rounded,
+                    size: 48,
+                    color: Color(0xFF9AA3AE),
+                  ),
+                  SizedBox(height: 12),
+                  Text(
+                    'No notifications yet',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Color(0xFF4E555D),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          // Notifications list
+          return RefreshIndicator(
+            onRefresh: controller.fetchNotifications,
+            color: const Color(0xFF064E8C),
+            child: ListView.builder(
+              padding: const EdgeInsets.fromLTRB(
+                8,
+                8,
+                8,
+                20,
+              ),
+              itemCount: controller.notifications.length,
+              itemBuilder: (context, index) {
+                final notification = controller.notifications[index];
+
+                return NotificationCard(
+                  title: notification.title,
+                  message: notification.message,
+                  date: notification.formattedDate,
+                  unread: !notification.isRead,
+                  onTap: () => controller.markAsRead(index),
+                );
+              },
+            ),
+          );
+        }),
       ),
     );
   }

@@ -80,7 +80,7 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                 const SizedBox(height: 8),
 
                 const Text(
-                  'Enter your current password and set a new one',
+                  'Enter your email and current password to set a new one',
                   textAlign: TextAlign.center,
 
                   style: TextStyle(
@@ -90,6 +90,33 @@ class ChangePasswordScreen extends GetView<ChangePasswordController> {
                 ),
 
                 const SizedBox(height: 35),
+
+                // =========================
+                // EMAIL
+                // =========================
+
+                AppTextField(
+                  controller: controller.emailController,
+                  hintText: 'Email',
+                  prefixIcon: Icons.email_outlined,
+                  keyboardType: TextInputType.emailAddress,
+
+                  textInputAction: TextInputAction.next,
+
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter your email';
+                    }
+
+                    if (!GetUtils.isEmail(value)) {
+                      return 'Please enter a valid email';
+                    }
+
+                    return null;
+                  },
+                ),
+
+                const SizedBox(height: 16),
 
                 // =========================
                 // CURRENT PASSWORD

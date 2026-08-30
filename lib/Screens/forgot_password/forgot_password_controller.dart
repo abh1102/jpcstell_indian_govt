@@ -187,6 +187,7 @@ class ForgotPasswordController extends GetxController {
       final confirmPassword = confirmPasswordController.text.trim();
 
       print('========== FORGOT PASSWORD: RESET PASSWORD ==========');
+      print('User ID: ${userId.value}');
       print('Email: ${email.value}');
       print('New Password: $newPassword');
       print('Confirm Password: $confirmPassword');
@@ -200,18 +201,20 @@ class ForgotPasswordController extends GetxController {
         return;
       }
 
-      // Get user_id (stored in reactive state from OTP step)
-      if (userId.value == 0) {
-        Get.snackbar(
-          'Error',
-          'User ID not found. Please try the forgot password flow again.',
-          snackPosition: SnackPosition.TOP,
-        );
-        return;
+      // Try to get user_id from reactive state, or fallback to OtpStorage
+      int currentUserId = userId.value;
+      if (currentUserId == 0) {
+        final storedUserId = await OtpStorage.getUserId();
+        if (storedUserId != null) {
+          currentUserId = storedUserId;
+        }
       }
 
+      print('Final User ID for reset: $currentUserId');
+
       final response = await _forgotPasswordService.sendResetRequest(
-        userId: userId.value,
+        userId: currentUserId,
+        email: email.value,
         password: newPassword,
       );
 
@@ -219,14 +222,79 @@ class ForgotPasswordController extends GetxController {
 
       print('✅ PASSWORD RESET SUCCESSFUL: $response');
 
-      Get.snackbar(
-        'Success',
-        'Your password has been reset successfully.',
-        snackPosition: SnackPosition.TOP,
+      // Show success dialog
+      Get.dialog(
+        Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFE8F5E9),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.check_rounded,
+                    size: 32,
+                    color: Color(0xFF2E7D32),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Success',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF2E7D32),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Your password has been reset successfully.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Color(0xFF4E555D),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Get.back(); // close dialog
+                      Get.offAllNamed(AppRoutes.login); // navigate to login
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text(
+                      'OK',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        barrierDismissible: false,
       );
-
-      // Navigate back to login
-      Get.offAllNamed(AppRoutes.login);
 
       print('========== PASSWORD RESET COMPLETE ==========');
     } catch (e, stackTrace) {

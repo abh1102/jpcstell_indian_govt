@@ -24,4 +24,7 @@ class ApiEndpoints {
   // Profile API
   static String getProfile(int userId) => 'api/profile/$userId/';
   static const String updateProfile = 'api/profile/';
+
+  // Notifications API
+  static const String notifications = 'api/notifications/';
 }
