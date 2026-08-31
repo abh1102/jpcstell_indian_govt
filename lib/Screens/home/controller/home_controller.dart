@@ -39,15 +39,17 @@ class HomeController extends GetxController {
 
   final carouselItems = <HomeCarouselItem>[
     HomeCarouselItem(
-      title: 'Building India\nStronger with Steel',
+      title: 'Data means Business',
+      subTitle:'Comprehensive steel statistics and market intelligence',
       imageUrl:
-      'https://images.unsplash.com/photo-1727528651125-4e8d5e4e7a4c?auto=format&fit=crop&w=1200&q=80',
+      'https://jpcsteel.co.in/static/images/steel_hero_1.jpg',
     ),
 
     HomeCarouselItem(
-      title: 'Powering India\'s\nInfrastructure',
+      title: 'Future Past and Present Of Steel',
+      subTitle:"India's premier organisation for steel industry data and collection",
       imageUrl:
-      'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
+      'https://jpcsteel.co.in/static/images/steel_hero_2.jpg',
     ),
   ];
 
