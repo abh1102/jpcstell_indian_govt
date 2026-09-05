@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../controller/subscription_controller.dart';
+import '../widgets/tab_row.dart';
+import '../widgets/overview_tab.dart';
+import '../widgets/plans_tab.dart';
 
 class SubscriptionScreen extends GetView<SubscriptionController> {
-  /// Whether this tab is the currently visible one. The loading indicator is
-  /// only animated while visible to avoid running hidden animations.
   final bool isActive;
 
   const SubscriptionScreen({
@@ -18,56 +18,107 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bgLightCool,
-
-      // ============================================================
-      // APP BAR
-      // ============================================================
-      appBar: AppBar(
-        backgroundColor: AppColors.primaryDark,
-        foregroundColor: AppColors.white,
-        elevation: 0,
-        centerTitle: true,
-        title: const Text(
-          'Subscription',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-
-      // ============================================================
-      // BODY
-      // ============================================================
+      backgroundColor: Colors.white,
       body: SafeArea(
+        bottom: false,
         child: Stack(
           children: [
-            // ======================================================
-            // WEBVIEW
-            // ======================================================
-            InAppWebView(
-              initialUrlRequest: URLRequest(
-                url: WebUri(controller.url),
-              ),
-              onLoadStart: (webController, url) =>
-                  controller.onLoadStart(),
-              onLoadStop: (webController, url) =>
-                  controller.onLoadStop(),
-              onReceivedError: (webController, request, error) =>
-                  controller.onLoadError(),
+            Column(
+              children: [
+                // ======================================================
+                // HERO / BANNER
+                // ======================================================
+                SizedBox(
+                  height: 275,
+                  width: double.infinity,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.network(
+                        'https://jpcsteel.co.in/static/images/steel_hero_2.jpg',
+                        fit: BoxFit.cover,
+                      ),
+
+                      // Dark overlay
+                      Container(
+                        color: Colors.black.withValues(alpha: 0.30),
+                      ),
+
+                      // Hero text
+                      const Positioned.fill(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Subscription Services',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 32,
+                                fontWeight: FontWeight.w700,
+                                height: 1.2,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              'Statistical and Analytical Reports for the India Steel Industry',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w400,
+                                height: 1.3,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Space below banner for floating tabs
+                const SizedBox(height: 20),
+        Expanded(
+                  child: Obx(() {
+                    final tab = controller.selectedTab.value;
+
+                    if (tab == 0) {
+                      return const OverviewTab();
+                    }
+
+                    return const PlansTab();
+                  }),
+                ),
+              ],
             ),
 
-            // ======================================================
-            // LOADING OVERLAY (only while this tab is visible)
-            // ======================================================
+            // ============================================================
+            // FLOATING TABS
+            // ============================================================
+            Positioned(
+              top: 238,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Obx(
+                      () => TabRow(
+                    selectedIndex: controller.selectedTab.value,
+                    onTap: controller.selectTab,
+                  ),
+                ),
+              ),
+            ),
+            // ============================================================
+            // LOADING
+            // ============================================================
             Obx(
-              () => controller.isLoading.value && isActive
+                  () => controller.isLoading.value && isActive
                   ? const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primaryDark,
-                      ),
-                    )
+                child: CircularProgressIndicator(
+                  color: AppColors.primaryDark,
+                ),
+              )
                   : const SizedBox.shrink(),
             ),
           ],

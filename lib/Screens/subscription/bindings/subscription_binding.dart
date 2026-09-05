@@ -7,6 +7,7 @@ class SubscriptionBinding extends Bindings {
   void dependencies() {
     Get.lazyPut<SubscriptionController>(
       () => SubscriptionController(),
+      fenix: true, // Keep alive so instance is always available
     );
   }
 }

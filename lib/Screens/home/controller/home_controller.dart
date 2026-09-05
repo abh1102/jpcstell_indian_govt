@@ -10,15 +10,9 @@ import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
 
 class HomeController extends GetxController {
-  // ----------------------------------------------------------
-  // SERVICES
-  // ----------------------------------------------------------
 
   final HomeService _homeService = HomeService();
 
-  // ----------------------------------------------------------
-  // CAROUSEL
-  // ----------------------------------------------------------
 
   late PageController carouselController;
 
@@ -26,16 +20,9 @@ class HomeController extends GetxController {
 
   Timer? _carouselTimer;
 
-  // ----------------------------------------------------------
-  // LOADING STATES
-  // ----------------------------------------------------------
 
   final isLoadingIndicators = true.obs;
   final isLoadingNews = true.obs;
-
-  // ----------------------------------------------------------
-  // CAROUSEL DATA
-  // ----------------------------------------------------------
 
   final carouselItems = <HomeCarouselItem>[
     HomeCarouselItem(
