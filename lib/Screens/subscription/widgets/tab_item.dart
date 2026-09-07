@@ -28,7 +28,7 @@ class TabItem extends StatelessWidget {
           color: isSelected
               ? AppColors.primaryDark
               : Colors.transparent,
-          borderRadius: BorderRadius.circular(13),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
           title,
@@ -37,7 +37,7 @@ class TabItem extends StatelessWidget {
             color: isSelected
                 ? Colors.white
                 : AppColors.textMedium,
-            fontSize: 17,
+            fontSize: 14,
             fontWeight: isSelected
                 ? FontWeight.w700
                 : FontWeight.w600,

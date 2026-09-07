@@ -22,16 +22,16 @@ class TabRow extends StatelessWidget {
 
     return Container(
       width: tabWidth,
-      height: 74,
-      padding: const EdgeInsets.all(8),
+      height: 50,
+      padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.14),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
           ),
         ],
       ),

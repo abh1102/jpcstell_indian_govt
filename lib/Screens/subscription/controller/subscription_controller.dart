@@ -3,21 +3,76 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/config/api_config.dart';
+import '../../../app/services/storage_service.dart';
 import '../../../core/constants/app_colors.dart';
+import '../model/subscription_plan.dart';
+import '../services/subscription_service.dart';
 
 class SubscriptionController extends GetxController {
   final String url = ApiConfig.stagingUrl;
+  final SubscriptionService _service = SubscriptionService();
 
+  // ── UI State ────────────────────────────────────────────────
   final selectedTab = 0.obs;
   final isLoading = false.obs;
+
+  // ── Plan Data (reactive) ────────────────────────────────────
+  final yearlyPlans = <SubscriptionPlan>[].obs;
+  final standalonePlans = <SubscriptionPlan>[].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchPlans();
+  }
 
   void selectTab(int index) {
     selectedTab.value = index;
   }
 
-  void showUpgradeDialogFor(Plan plan) {
-    final isBasic = plan == Plan.basic;
+  /// Fetch both yearly and standalone plans from the API.
+  Future<void> fetchPlans() async {
+    isLoading.value = true;
+    try {
+      // Fetch yearly (non-archived, non-standalone) plans
+      final yearly = await _service.getActivePlans();
+      yearlyPlans.assignAll(yearly);
 
+      // Fetch standalone plans
+      final standalone = await _service.getStandalonePlans();
+      standalonePlans.assignAll(standalone);
+    } catch (e) {
+      debugPrint('❌ Error fetching subscription plans: $e');
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  /// Determine if a subscribe button should be enabled based on user role.
+  ///
+  /// Basic plan is disabled for admin, basic, and premium roles.
+  /// Other plans are enabled for admin/basic, disabled for premium.
+  bool isSubscribeEnabled(SubscriptionPlan plan) {
+    final role = StorageService().role.toLowerCase().trim();
+    final isBasicPlan = plan.title.toLowerCase().contains('basic');
+
+    // For the Basic plan: disabled for admin, basic, premium
+    if (isBasicPlan) {
+      if (role == 'admin' || role == 'basic' || role == 'premium') {
+        return false;
+      }
+      return true;
+    }
+
+    // For non-basic plans: enabled for admin/basic, disabled for premium
+    if (role == 'premium') {
+      return false;
+    }
+
+    return true;
+  }
+
+  void showUpgradeDialogFor(SubscriptionPlan plan) {
     Get.dialog(
       AlertDialog(
         backgroundColor: Colors.white,
@@ -55,10 +110,8 @@ class SubscriptionController extends GetxController {
                   ),
                 ],
               ),
-              child: Icon(
-                isBasic
-                    ? Icons.business_outlined
-                    : Icons.workspace_premium_outlined,
+              child: const Icon(
+                Icons.workspace_premium_outlined,
                 color: Colors.white,
                 size: 24,
               ),
@@ -68,7 +121,7 @@ class SubscriptionController extends GetxController {
 
             Expanded(
               child: Text(
-                '${isBasic ? 'Basic' : 'Premium'} Plan',
+                plan.title,
                 style: const TextStyle(
                   color: Color(0xFF252A30),
                   fontSize: 20,
@@ -80,11 +133,11 @@ class SubscriptionController extends GetxController {
         ),
 
         // ============================================================
-        // CONTENT — ONLY ONE TEXT
+        // CONTENT
         // ============================================================
-        content: const Text(
-          'Open the live upgrade page in your browser?',
-          style: TextStyle(
+        content: Text(
+          'Open the live upgrade page in your browser for ${plan.title}?',
+          style: const TextStyle(
             color: Color(0xFF5F6368),
             fontSize: 15,
             fontWeight: FontWeight.w400,
@@ -158,7 +211,8 @@ class SubscriptionController extends GetxController {
       ),
     );
   }
-  Future<void> _launchUpgradeUrl(Plan plan) async {
+
+  Future<void> _launchUpgradeUrl(SubscriptionPlan plan) async {
     final uri = Uri.parse(ApiConfig.stagingUrl);
 
     try {
@@ -174,12 +228,4 @@ class SubscriptionController extends GetxController {
       debugPrint('❌ URL launch error: $e');
     }
   }
-
-  String _planUpgradeUrl(Plan plan) {
-    final base = ApiConfig.baseUrl.trim().replaceFirst(RegExp(r'/+$'), '');
-    final relative = plan == Plan.basic ? 'subscription/basic/' : 'subscription/premium/';
-    return '$base$relative';
-  }
 }
-
-enum Plan { basic, premium }

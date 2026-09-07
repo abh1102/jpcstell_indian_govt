@@ -27,4 +27,7 @@ class ApiEndpoints {
 
   // Notifications API
   static const String notifications = 'api/notifications/';
+
+  // Subscription Plans API
+  static const String subscriptionPlans = 'api/subscription-plans/';
 }

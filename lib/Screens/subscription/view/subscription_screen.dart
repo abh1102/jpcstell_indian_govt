@@ -78,7 +78,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                 ),
 
                 // Space below banner for floating tabs
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
         Expanded(
                   child: Obx(() {
                     final tab = controller.selectedTab.value;
@@ -97,7 +97,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
             // FLOATING TABS
             // ============================================================
             Positioned(
-              top: 238,
+              top: 250,
               left: 0,
               right: 0,
               child: Center(
