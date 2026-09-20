@@ -29,21 +29,58 @@ class LoginScreen extends GetView<LoginController> {
             child: Column(
               children: [
 
-                const SizedBox(height: 15),
+                const SizedBox(height:80),
 
-                // =========================
-                // JPC LOGO
-                // =========================
 
-                Image.asset(
-                  'assets/images/jpc.png',
-                  width: 145,
-                  height: 120,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      'assets/images/jpc.png',
+                      width: 60,
+                      height: 60,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: const [
+                          Text(
+                            'Joint Plant Committee',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary,
+                            ),
+                          ),
 
-                  fit: BoxFit.contain,
+                          SizedBox(height: 4),
+
+                          Text(
+                            'Ministry of Steel, Government of India',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    // JPC LOGO — RIGHT
+
+                  ],
                 ),
-
-                const SizedBox(height: 10),
+                const SizedBox(height:50),
 
                 const Text(
                   'Welcome Back!',
@@ -265,7 +302,7 @@ class LoginScreen extends GetView<LoginController> {
                   ),
                 ),
 
-                const SizedBox(height: 10),
+                const SizedBox(height: 15),
                 //
                 // // =========================
                 // // OR

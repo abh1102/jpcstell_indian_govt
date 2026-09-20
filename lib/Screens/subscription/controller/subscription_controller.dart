@@ -31,21 +31,31 @@ class SubscriptionController extends GetxController {
   }
 
   /// Fetch both yearly and standalone plans from the API.
+  /// Free plans (price = 0) are filtered out and not displayed.
   Future<void> fetchPlans() async {
     isLoading.value = true;
     try {
       // Fetch yearly (non-archived, non-standalone) plans
       final yearly = await _service.getActivePlans();
-      yearlyPlans.assignAll(yearly);
+      // Filter out free plans (price = 0)
+      yearlyPlans.assignAll(yearly.where((plan) => _isPaidPlan(plan)).toList());
 
       // Fetch standalone plans
       final standalone = await _service.getStandalonePlans();
-      standalonePlans.assignAll(standalone);
+      // Filter out free plans (price = 0)
+      standalonePlans.assignAll(standalone.where((plan) => _isPaidPlan(plan)).toList());
     } catch (e) {
       debugPrint('❌ Error fetching subscription plans: $e');
     } finally {
       isLoading.value = false;
     }
+  }
+
+  /// Check if a plan is a paid plan (not free).
+  /// A plan is considered free if its price is 0.
+  bool _isPaidPlan(SubscriptionPlan plan) {
+    final numPrice = double.tryParse(plan.price) ?? 0;
+    return numPrice > 0;
   }
 
   /// Determine if a subscribe button should be enabled based on user role.

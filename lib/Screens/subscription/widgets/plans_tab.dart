@@ -222,7 +222,15 @@ class _StandalonePlansSection extends StatelessWidget {
                       padding: EdgeInsets.only(
                         bottom: index < plans.length - 1 ? 24 : 0,
                       ),
-                      child: _StandaloneCard(plan: plan),
+                      child: _StandaloneCard(
+                        plan: plan,
+                        isSubscribeEnabled: controller.isSubscribeEnabled(plan),
+                        onSubscribe: () {
+                          if (controller.isSubscribeEnabled(plan)) {
+                            controller.showUpgradeDialogFor(plan);
+                          }
+                        },
+                      ),
                     );
                   }),
                 );
@@ -238,7 +246,15 @@ class _StandalonePlansSection extends StatelessWidget {
                           plans.length;
                   return SizedBox(
                     width: cardWidth,
-                    child: _StandaloneCard(plan: plan),
+                    child: _StandaloneCard(
+                      plan: plan,
+                      isSubscribeEnabled: controller.isSubscribeEnabled(plan),
+                      onSubscribe: () {
+                        if (controller.isSubscribeEnabled(plan)) {
+                          controller.showUpgradeDialogFor(plan);
+                        }
+                      },
+                    ),
                   );
                 }),
               );
@@ -252,8 +268,14 @@ class _StandalonePlansSection extends StatelessWidget {
 
 class _StandaloneCard extends StatelessWidget {
   final SubscriptionPlan plan;
+  final bool isSubscribeEnabled;
+  final VoidCallback onSubscribe;
 
-  const _StandaloneCard({required this.plan});
+  const _StandaloneCard({
+    required this.plan,
+    required this.isSubscribeEnabled,
+    required this.onSubscribe,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -364,14 +386,20 @@ class _StandaloneCard extends StatelessWidget {
               width: double.infinity,
               height: 44,
               child: ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: isSubscribeEnabled ? onSubscribe : null,
                 icon: const Icon(Icons.credit_card_outlined, size: 22),
-                label: const Text(
+                label: Text(
                   'Subscribe Now',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                    color: isSubscribeEnabled ? Colors.white : const Color(0xFF999999),
+                  ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1677FF),
+                  backgroundColor: isSubscribeEnabled
+                      ? const Color(0xFF1677FF)
+                      : const Color(0xFFE8E8E8),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(

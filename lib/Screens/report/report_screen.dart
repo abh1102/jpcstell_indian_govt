@@ -4,6 +4,7 @@ import 'package:jpcstell/Screens/report/widgets/reportcard.dart';
 import 'package:get/get.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../Screens/main/main_controller.dart';
 import 'report_controller.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -83,7 +84,10 @@ class _ReportScreenState extends State<ReportScreen> {
         children: [
           // BACK BUTTON
           GestureDetector(
-            onTap: () => Get.back(),
+            onTap: () {
+              // Report screen is part of IndexedStack, so navigate to home tab
+              Get.find<MainController>().changeTab(2);
+            },
             child: const SizedBox(
               width: 45,
               height: 50,
@@ -147,7 +151,13 @@ class _ReportScreenState extends State<ReportScreen> {
         children: [
           // BACK / CLOSE SEARCH
           GestureDetector(
-            onTap: () => controller.closeSearch(),
+            // onTap: () {
+              // controller.closeSearch();
+              // Report screen is part of IndexedStack, so navigate to home tab
+              onTap: () {
+                Get.find<MainController>().changeTab(2);
+              },
+
             child: const SizedBox(
               width: 40,
               height: 50,
@@ -167,13 +177,13 @@ class _ReportScreenState extends State<ReportScreen> {
               onChanged: controller.updateSearch,
               style: const TextStyle(
                 fontSize: 16,
-                color: AppColors.white,
+                color: Colors.black
               ),
-              cursorColor: AppColors.white,
+              cursorColor:Colors.black,
               decoration: InputDecoration(
                 hintText: 'Search reports…',
                 hintStyle: TextStyle(
-                  color: AppColors.white.withValues(alpha: 0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                   fontSize: 16,
                 ),
                 border: InputBorder.none,
