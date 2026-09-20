@@ -57,14 +57,8 @@ class PlansTab extends StatelessWidget {
 
           const SizedBox(height: 52),
 
-          // ==========================================================
-          // YEARLY PLANS (from API)
-          // ==========================================================
-          _YearlyPlansSection(),
+         _YearlyPlansSection(),
 
-          // ==========================================================
-          // STANDALONE PLANS (from API)
-          // ==========================================================
           const SizedBox(height: 25),
 
           _StandalonePlansSection(),
@@ -76,9 +70,6 @@ class PlansTab extends StatelessWidget {
   }
 }
 
-// =====================================================================
-// YEARLY PLANS SECTION
-// =====================================================================
 
 class _YearlyPlansSection extends StatelessWidget {
   @override
@@ -173,10 +164,6 @@ class _YearlyPlansSection extends StatelessWidget {
   }
 }
 
-// =====================================================================
-// STANDALONE PLANS SECTION
-// =====================================================================
-
 class _StandalonePlansSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -262,10 +249,6 @@ class _StandalonePlansSection extends StatelessWidget {
     });
   }
 }
-
-// =====================================================================
-// STANDALONE CARD
-// =====================================================================
 
 class _StandaloneCard extends StatelessWidget {
   final SubscriptionPlan plan;
@@ -404,9 +387,6 @@ class _StandaloneCard extends StatelessWidget {
   }
 }
 
-// =====================================================================
-// PRODUCT PLAN CARD (yearly plans)
-// =====================================================================
 
 class ProductPlanCard extends StatelessWidget {
   final String title;
@@ -572,9 +552,6 @@ class ProductPlanCard extends StatelessWidget {
   }
 }
 
-// =====================================================================
-// REUSABLE FEATURE ROW
-// =====================================================================
 
 class _FeatureRow extends StatelessWidget {
   final String text;

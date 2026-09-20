@@ -13,11 +13,7 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgLightCool,
-
-      // ============================================================
-      // APP BAR
-      // ============================================================
-      appBar: AppBar(
+     appBar: AppBar(
         backgroundColor: AppColors.primaryDark,
         foregroundColor: AppColors.white,
         elevation: 0,
@@ -31,16 +27,10 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
         ),
       ),
 
-      // ============================================================
-      // BODY
-      // ============================================================
       body: Column(
         children: [
 
-          // ========================================================
-          // CHAT
-          // ========================================================
-          Expanded(
+            Expanded(
             child: Obx(
               () => ListView(
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
@@ -48,10 +38,7 @@ class JpcAiAssistantScreen extends GetView<AiAssistantController> {
                   for (final message in controller.messages)
                     MessageBubble(message: message),
 
-                  // ================================================
-                  // QUICK ACTIONS (show after bot messages)
-                  // ================================================
-                  if (controller.currentOptions.isNotEmpty)
+                 if (controller.currentOptions.isNotEmpty)
                     QuickActions(
                       actions: controller.currentOptions,
                       onTap: controller.selectOption,
