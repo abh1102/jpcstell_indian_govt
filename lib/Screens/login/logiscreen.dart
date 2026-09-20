@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jpcstell/Screens/login/widgets/loginFields.dart';
-
 import 'package:jpcstell/Screens/login/widgets/socialloginbutton.dart';
 
 import '../../core/constants/app_colors.dart';
 import 'logi_controller.dart';
-
 
 class LoginScreen extends GetView<LoginController> {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    // Responsive sizes for different devices
+    final bool isSmallDevice = screenWidth < 360;
+
+    final double titleFontSize = isSmallDevice ? 19 : 22;
+    final double subtitleFontSize = isSmallDevice ? 12 : 14;
+
     return Scaffold(
       backgroundColor: AppColors.bgLight,
 
@@ -28,59 +34,86 @@ class LoginScreen extends GetView<LoginController> {
 
             child: Column(
               children: [
+                const SizedBox(height: 80),
 
-                const SizedBox(height:80),
+                // =====================================================
+                // JPC HEADER
+                // =====================================================
 
+// =====================================================
+// JPC HEADER - CENTERED ON ALL DEVICES
+// =====================================================
 
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/images/jpc.png',
-                      width: 60,
-                      height: 60,
-                      fit: BoxFit.contain,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            'Joint Plant Committee',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+                SizedBox(
+                  width: double.infinity,
+                  child: Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // =================================================
+                        // JPC LOGO
+                        // =================================================
+
+                        SizedBox(
+                          width: 60,
+                          height: 60,
+                          child: Center(
+                            child: Image.asset(
+                              'assets/images/jpc.png',
+                              width: 60,
+                              height: 60,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.center,
                             ),
                           ),
+                        ),
 
-                          SizedBox(height: 4),
+                        const SizedBox(width: 10),
 
-                          Text(
-                            'Ministry of Steel, Government of India',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.blue,
+                        // =================================================
+                        // JPC TEXT
+                        // =================================================
+
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Joint Plant Committee',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: screenWidth < 360 ? 19 : 22,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
+
+                            const SizedBox(height: 4),
+
+                            Text(
+                              'Ministry of Steel, Government of India',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: screenWidth < 360 ? 12 : 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-
-                    const SizedBox(width: 12),
-
-                    // JPC LOGO — RIGHT
-
-                  ],
+                  ),
                 ),
-                const SizedBox(height:50),
+
+                const SizedBox(height: 50),
+
+                // =====================================================
+                // WELCOME
+                // =====================================================
 
                 const Text(
                   'Welcome Back!',
@@ -103,9 +136,9 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 30),
 
-                // =========================
+                // =====================================================
                 // MOBILE / EMAIL
-                // =========================
+                // =====================================================
 
                 AppTextField(
                   controller: controller.emailController,
@@ -121,10 +154,10 @@ class LoginScreen extends GetView<LoginController> {
 
                     final input = value.trim();
 
-                    // If it contains '@', validate as an email address.
+                    // Email validation
                     if (input.contains('@')) {
                       final emailPattern =
-                          RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
+                      RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
 
                       if (!emailPattern.hasMatch(input)) {
                         return 'Please enter a valid email address';
@@ -133,7 +166,7 @@ class LoginScreen extends GetView<LoginController> {
                       return null;
                     }
 
-                    // Otherwise, validate as a 10-digit mobile number.
+                    // Mobile validation
                     final contactPattern = RegExp(r'^\d{10}$');
 
                     if (!contactPattern.hasMatch(input)) {
@@ -146,15 +179,16 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 12),
 
-                // =========================
+                // =====================================================
                 // PASSWORD
-                // =========================
+                // =====================================================
 
                 Obx(
                       () => AppTextField(
                     controller: controller.passwordController,
                     hintText: 'Password',
                     prefixIcon: Icons.lock_outline,
+
                     obscureText:
                     controller.isPasswordHidden.value,
 
@@ -189,13 +223,12 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 12),
 
-                // =========================
-                // REMEMBER + FORGOT
-                // =========================
+                // =====================================================
+                // REMEMBER + FORGOT PASSWORD
+                // =====================================================
 
                 Row(
                   children: [
-
                     Obx(
                           () => SizedBox(
                         width: 25,
@@ -208,8 +241,7 @@ class LoginScreen extends GetView<LoginController> {
                             controller.toggleRememberMe();
                           },
 
-                          activeColor:
-                          AppColors.primary,
+                          activeColor: AppColors.primary,
 
                           shape: RoundedRectangleBorder(
                             borderRadius:
@@ -248,9 +280,9 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 28),
 
-                // =========================
+                // =====================================================
                 // LOGIN BUTTON
-                // =========================
+                // =====================================================
 
                 Obx(
                       () => SizedBox(
@@ -269,7 +301,8 @@ class LoginScreen extends GetView<LoginController> {
                         disabledBackgroundColor:
                         AppColors.primaryDisabled,
 
-                        foregroundColor: AppColors.white,
+                        foregroundColor:
+                        AppColors.white,
 
                         elevation: 0,
 
@@ -303,78 +336,70 @@ class LoginScreen extends GetView<LoginController> {
                 ),
 
                 const SizedBox(height: 15),
-                //
-                // // =========================
-                // // OR
-                // // =========================
-                //
-                // const Text(
-                //   'or continue with',
-                //
-                //   style: TextStyle(
-                //     fontSize: 16,
-                //     color: AppColors.textMuted,
-                //   ),
-                // ),
-                //
-                // const SizedBox(height: 22),
-                //
-                // // =========================
-                // // SOCIAL LOGIN
-                // // =========================
-                //
-                // Row(
-                //   mainAxisAlignment:
-                //   MainAxisAlignment.spaceEvenly,
-                //
-                //   children: [
-                //
-                //     Row(
-                //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                //       children: [
-                //         SocialLoginButton(
-                //           icon: Icons.g_mobiledata,
-                //           label: 'Google',
-                //           onTap: controller.loginWithGoogle,
-                //         ),
-                //
-                //         SocialLoginButton(
-                //           icon: Icons.phone_android_outlined,
-                //           label: 'OTP',
-                //           onTap: controller.loginWithOtp,
-                //         ),
-                //
-                //         SocialLoginButton(
-                //           icon: Icons.email_outlined,
-                //           label: 'Email',
-                //           onTap: controller.loginWithEmail,
-                //         ),
-                //       ],
-                //     ),
-                //   ],
-                // ),
-                //
-                // const SizedBox(height: 28),
-                //
-                // // =========================
-                // // DIVIDER
-                // // =========================
-                //
-                // const Divider(
-                //   color: AppColors.dividerLogin,
-                // ),
-                //
-                // const SizedBox(height: 22),
-                //
-                // // =========================
-                // // REGISTER
-                // // =========================
+
+                // =====================================================
+                // SOCIAL LOGIN
+                // =====================================================
+
+                /*
+                const Text(
+                  'or continue with',
+
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: AppColors.textMuted,
+                  ),
+                ),
+
+                const SizedBox(height: 22),
 
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment:
+                      MainAxisAlignment.spaceEvenly,
 
                   children: [
+                    SocialLoginButton(
+                      icon: Icons.g_mobiledata,
+                      label: 'Google',
+                      onTap:
+                          controller.loginWithGoogle,
+                    ),
 
+                    SocialLoginButton(
+                      icon:
+                          Icons.phone_android_outlined,
+                      label: 'OTP',
+                      onTap:
+                          controller.loginWithOtp,
+                    ),
+
+                    SocialLoginButton(
+                      icon: Icons.email_outlined,
+                      label: 'Email',
+                      onTap:
+                          controller.loginWithEmail,
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 28),
+
+                const Divider(
+                  color: AppColors.dividerLogin,
+                ),
+
+                const SizedBox(height: 22),
+                */
+
+                // =====================================================
+                // REGISTER
+                // =====================================================
+
+                Row(
+                  mainAxisAlignment:
+                  MainAxisAlignment.center,
+
+                  children: [
                     const Text(
                       'New user? ',
 

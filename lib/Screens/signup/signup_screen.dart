@@ -27,55 +27,82 @@ class SignupScreen extends GetView<SignupController> {
 
             child: Column(
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/images/jpc.png',
-                      width: 60,
-                      height: 60,
-                      fit: BoxFit.contain,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            'Joint Plant Committee',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary,
+// =====================================================
+// JPC HEADER - CENTERED ON ALL DEVICES
+// =====================================================
+
+                SizedBox(
+                  width: double.infinity,
+                  child: Center(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // =================================================
+                        // JPC LOGO
+                        // =================================================
+
+                        SizedBox(
+                          width: 60,
+                          height: 60,
+                          child: Center(
+                            child: Image.asset(
+                              'assets/images/jpc.png',
+                              width: 60,
+                              height: 60,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.center,
                             ),
                           ),
+                        ),
 
-                          SizedBox(height: 4),
+                        const SizedBox(width: 10),
 
-                          Text(
-                            'Ministry of Steel, Government of India',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.blue,
+                        // =================================================
+                        // JPC TEXT
+                        // =================================================
+
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Joint Plant Committee',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize:
+                                MediaQuery.of(context).size.width < 360
+                                    ? 19
+                                    : 22,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
+
+                            const SizedBox(height: 4),
+
+                            Text(
+                              'Ministry of Steel, Government of India',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize:
+                                MediaQuery.of(context).size.width < 360
+                                    ? 12
+                                    : 14,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-
-                    const SizedBox(width: 12),
-
-                    // JPC LOGO — RIGHT
-
-                  ],
+                  ),
                 ),
 
+                const SizedBox(height: 10),
                 const SizedBox(height: 10),
 
                 // =========================
