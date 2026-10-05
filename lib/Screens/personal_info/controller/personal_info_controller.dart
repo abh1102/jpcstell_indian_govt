@@ -178,6 +178,8 @@ class PersonalInfoController extends GetxController {
         'Success',
         'Profile updated successfully',
         snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
       );
     } on DioException catch (e) {
       print('❌ UPDATE PROFILE DIO ERROR');

@@ -7,7 +7,7 @@ class ApiConfig {
       'https://staging.jpcsteel.com/';
 
   static const String productionUrl =
-      'https://your-production-api.com';
+      'https://jpcsteel.co.in/';
 
 
   static String get baseUrl {

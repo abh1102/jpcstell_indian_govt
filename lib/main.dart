@@ -9,7 +9,7 @@ void main() async {
 
   // false = STAGING
   // true  = PRODUCTION
-  ApiConfig.useProduction = false;
+  ApiConfig.useProduction = true;
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

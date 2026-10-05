@@ -20,6 +20,25 @@ class HomeController extends GetxController {
 
   Timer? _carouselTimer;
 
+  // ----------------------------------------------------------
+  // AUTO SCROLL (KEY INDICATORS + LATEST NEWS)
+  // ----------------------------------------------------------
+
+  final ScrollController indicatorsScrollController = ScrollController();
+  final ScrollController newsScrollController = ScrollController();
+
+  Timer? _autoScrollTimer;
+
+  // True while the user is dragging a list, so automatic scrolling
+  // never fights the gesture.
+  bool _indicatorsUserScrolling = false;
+  bool _newsUserScrolling = false;
+
+  /// Pixels advanced on every tick (~50 px/s at one tick per 16 ms).
+  static const double _autoScrollStep = 0.8;
+
+  static const Duration _autoScrollInterval = Duration(milliseconds: 16);
+
 
   final isLoadingIndicators = true.obs;
   final isLoadingNews = true.obs;
@@ -65,6 +84,7 @@ class HomeController extends GetxController {
     );
 
     _startCarousel();
+    _startAutoScroll();
 
     // Fetch data from APIs
     fetchKeyIndicators();
@@ -167,6 +187,55 @@ class HomeController extends GetxController {
   }
 
   // ----------------------------------------------------------
+  // AUTO SCROLL
+  // ----------------------------------------------------------
+
+  void _startAutoScroll() {
+    _autoScrollTimer = Timer.periodic(_autoScrollInterval, (_) {
+      _advanceAutoScroll(
+        indicatorsScrollController,
+        paused: _indicatorsUserScrolling,
+      );
+      _advanceAutoScroll(
+        newsScrollController,
+        paused: _newsUserScrolling,
+      );
+    });
+  }
+
+  void _advanceAutoScroll(
+    ScrollController scrollController, {
+    required bool paused,
+  }) {
+    if (paused || !scrollController.hasClients) {
+      return;
+    }
+
+    final position = scrollController.position;
+
+    // Already at the end, or nothing to scroll (content fits):
+    // stop there for good until the content grows again.
+    if (position.pixels >= position.maxScrollExtent) {
+      return;
+    }
+
+    final target = (position.pixels + _autoScrollStep)
+        .clamp(position.minScrollExtent, position.maxScrollExtent)
+        .toDouble();
+
+    scrollController.jumpTo(target);
+  }
+
+  // Called by the view while the user is dragging the list.
+  void pauseIndicatorsAutoScroll() => _indicatorsUserScrolling = true;
+
+  void resumeIndicatorsAutoScroll() => _indicatorsUserScrolling = false;
+
+  void pauseNewsAutoScroll() => _newsUserScrolling = true;
+
+  void resumeNewsAutoScroll() => _newsUserScrolling = false;
+
+  // ----------------------------------------------------------
   // REFRESH
   // ----------------------------------------------------------
 
@@ -185,6 +254,10 @@ class HomeController extends GetxController {
   void onClose() {
     _carouselTimer?.cancel();
     carouselController.dispose();
+
+    _autoScrollTimer?.cancel();
+    indicatorsScrollController.dispose();
+    newsScrollController.dispose();
 
     super.onClose();
   }

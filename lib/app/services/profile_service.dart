@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 
 import '../config/api_config.dart';
@@ -25,7 +27,7 @@ class ProfileService {
       );
 
       print('Get Profile Response Status: ${response.statusCode}');
-      print('Get Profile Response Data: ${response.data}');
+      log('Get Profile Response Data: ${response.data}');
 
       final data = response.data;
 

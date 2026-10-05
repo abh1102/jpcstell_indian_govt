@@ -172,17 +172,22 @@ class HomeScreen extends GetView<HomeController> {
               );
             }
 
-            return ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              itemCount: controller.indicators.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, index) {
-                return _indicatorCard(
-                  controller.indicators[index],
-                );
-              },
+            return _autoScrollListener(
+              onPause: controller.pauseIndicatorsAutoScroll,
+              onResume: controller.resumeIndicatorsAutoScroll,
+              child: ListView.separated(
+                controller: controller.indicatorsScrollController,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                itemCount: controller.indicators.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  return _indicatorCard(
+                    controller.indicators[index],
+                  );
+                },
+              ),
             );
           }),
         ),
@@ -337,17 +342,24 @@ class HomeScreen extends GetView<HomeController> {
             );
           }
 
-          return ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: controller.latestNews.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 10),
-            itemBuilder: (context, index) {
-              return _newsCard(
-                controller.latestNews[index],
-              );
-            },
+          return SizedBox(
+            height: _newsViewportHeight(controller.latestNews.length),
+            child: _autoScrollListener(
+              onPause: controller.pauseNewsAutoScroll,
+              onResume: controller.resumeNewsAutoScroll,
+              child: ListView.separated(
+                controller: controller.newsScrollController,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: controller.latestNews.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  return _newsCard(
+                    controller.latestNews[index],
+                  );
+                },
+              ),
+            ),
           );
         }),
       ],
@@ -386,6 +398,47 @@ class HomeScreen extends GetView<HomeController> {
         color: AppColors.iconDisabled,
       ),
     );
+  }
+
+  // ============================================================
+  // AUTO SCROLL HELPERS
+  // ============================================================
+
+  /// Keeps a horizontal auto-scrolling list paused while the user drags it.
+  Widget _autoScrollListener({
+    required VoidCallback onPause,
+    required VoidCallback onResume,
+    required Widget child,
+  }) {
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification is ScrollStartNotification &&
+            notification.dragDetails != null) {
+          onPause();
+        } else if (notification is ScrollEndNotification) {
+          onResume();
+        }
+
+        return false;
+      },
+      child: child,
+    );
+  }
+
+  /// Height of the Latest News viewport: shows up to 3 cards at a time so the
+  /// list can auto scroll downwards (and be dragged) inside the page.
+  double _newsViewportHeight(int itemCount) {
+    const cardHeight = 110.0;
+    const gap = 10.0;
+    const maxVisibleCards = 3;
+
+    final visibleCards = itemCount.clamp(0, maxVisibleCards);
+
+    if (visibleCards == 0) {
+      return 120;
+    }
+
+    return visibleCards * (cardHeight + gap) - gap;
   }
 
   Widget _newsCard(LatestNews news) {
