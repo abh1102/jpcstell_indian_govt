@@ -101,6 +101,9 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
 
                 // ── Organisation Details Card ───────────────────────
                 _buildOrganisationCard(),
+                const SizedBox(height: 16),
+
+                _buildSubscriptionCard(),
               ],
             ),
           );
@@ -112,7 +115,207 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
   // ============================================================
   // PROFILE HEADER (avatar + name + email)
   // ============================================================
+  Widget _buildSubscriptionCard() {
+    return Obx(() {
+      final hasSubscription =
+          controller.subscriptionTitle.value.isNotEmpty;
 
+      return Container(
+        width: double.infinity,
+        decoration: _cardDecoration(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 14, 16, 6),
+              child: Text(
+                'Subscription Details',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1A2536),
+                ),
+              ),
+            ),
+
+            const Divider(
+              height: 1,
+              thickness: 0.5,
+              color: AppColors.borderCard,
+            ),
+
+            if (!hasSubscription)
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'No active subscription',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              )
+            else ...[
+              // Plan
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryDark.withValues(
+                          alpha: 0.1,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.workspace_premium_rounded,
+                        color: AppColors.primaryDark,
+                        size: 25,
+                      ),
+                    ),
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            controller.subscriptionTitle.value,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF1A2536),
+                            ),
+                          ),
+
+                          if (controller
+                              .subscriptionSubtitle
+                              .value
+                              .isNotEmpty)
+                            const SizedBox(height: 3),
+
+                          if (controller
+                              .subscriptionSubtitle
+                              .value
+                              .isNotEmpty)
+                            Text(
+                              controller.subscriptionSubtitle.value,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              _divider(),
+
+              _infoRow(
+                label: 'Plan Type',
+                value: controller.subscriptionPlanType.value
+                    .toUpperCase(),
+              ),
+
+              _divider(),
+
+              _infoRow(
+                label: 'Price',
+                value: '₹${controller.subscriptionPrice.value}',
+              ),
+
+              _divider(),
+
+              _infoRow(
+                label: 'Base Amount',
+                value:
+                '₹${controller.subscriptionBaseAmount.value}',
+              ),
+
+              _divider(),
+
+              _infoRow(
+                label: 'Variable Amount',
+                value:
+                '₹${controller.subscriptionVariableAmount.value}',
+              ),
+
+              _divider(),
+
+              _infoRow(
+                label: 'Payment Mode',
+                value: controller.subscriptionPaymentMode.value
+                    .toUpperCase(),
+              ),
+
+              if (controller.subscriptionFeatures.isNotEmpty) ...[
+                _divider(),
+
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: Text(
+                    'Features',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textLight,
+                    ),
+                  ),
+                ),
+
+                ...controller.subscriptionFeatures.map(
+                      (feature) => Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      16,
+                      4,
+                      16,
+                      4,
+                    ),
+                    child: Row(
+                      crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                      children: [
+                        const Icon(
+                          Icons.check_circle,
+                          size: 17,
+                          color: Colors.green,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            feature,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF1A2536),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 12),
+            ],
+          ],
+        ),
+      );
+    });
+  }
   Widget _buildProfileHeader() {
     return Obx(
       () => Container(

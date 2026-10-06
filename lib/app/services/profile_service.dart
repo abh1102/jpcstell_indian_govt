@@ -45,7 +45,7 @@ class ProfileService {
       print('Error Type: ${e.type}');
       print('Error Message: ${e.message}');
       print('Status Code: ${e.response?.statusCode}');
-      print('Response Data: ${e.response?.data}');
+     log('Response Data: ${e.response?.data}');
       print('============================================');
 
       rethrow;

@@ -204,26 +204,27 @@ class HomeController extends GetxController {
   }
 
   void _advanceAutoScroll(
-    ScrollController scrollController, {
-    required bool paused,
-  }) {
+      ScrollController scrollController, {
+        required bool paused,
+      }) {
     if (paused || !scrollController.hasClients) {
       return;
     }
 
     final position = scrollController.position;
 
-    // Already at the end, or nothing to scroll (content fits):
-    // stop there for good until the content grows again.
-    if (position.pixels >= position.maxScrollExtent) {
+    if (position.maxScrollExtent <= 0) {
       return;
     }
 
-    final target = (position.pixels + _autoScrollStep)
-        .clamp(position.minScrollExtent, position.maxScrollExtent)
-        .toDouble();
+    final target = position.pixels + _autoScrollStep;
 
-    scrollController.jumpTo(target);
+    if (target >= position.maxScrollExtent) {
+      // Jump back to the beginning without animation.
+      scrollController.jumpTo(position.minScrollExtent);
+    } else {
+      scrollController.jumpTo(target);
+    }
   }
 
   // Called by the view while the user is dragging the list.

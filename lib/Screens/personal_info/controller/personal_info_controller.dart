@@ -21,7 +21,15 @@ class PersonalInfoController extends GetxController {
   final address = ''.obs;
   final profileImage = ''.obs;
   final role = ''.obs;
-
+// ── Subscription data ───────────────────────────────────────
+  final subscriptionTitle = ''.obs;
+  final subscriptionSubtitle = ''.obs;
+  final subscriptionPrice = ''.obs;
+  final subscriptionBaseAmount = ''.obs;
+  final subscriptionVariableAmount = ''.obs;
+  final subscriptionPlanType = ''.obs;
+  final subscriptionPaymentMode = ''.obs;
+  final subscriptionFeatures = <String>[].obs;
   // ── Edit mode ────────────────────────────────────────────────
   final isEditMode = false.obs;
   final isLoading = false.obs;
@@ -75,7 +83,58 @@ class PersonalInfoController extends GetxController {
       state.value = data['state']?.toString() ?? '';
       address.value = data['address']?.toString() ?? '';
       role.value = data['role']?.toString() ?? '';
+// ── Subscription ─────────────────────────────────────────────
+      final subscription = data['subscription'];
 
+      if (subscription != null &&
+          subscription is Map<String, dynamic>) {
+        subscriptionTitle.value =
+            subscription['title']?.toString() ?? '';
+
+        subscriptionSubtitle.value =
+            subscription['subtitle']?.toString() ?? '';
+
+        subscriptionPrice.value =
+            subscription['price']?.toString() ?? '';
+
+        subscriptionBaseAmount.value =
+            subscription['base_amount']?.toString() ?? '';
+
+        subscriptionVariableAmount.value =
+            subscription['variable_amount']?.toString() ?? '';
+
+        subscriptionPlanType.value =
+            subscription['plan_type']?.toString() ?? '';
+
+        subscriptionPaymentMode.value =
+            subscription['payment_mode']?.toString() ?? '';
+
+        final features = subscription['features'];
+
+        if (features is List) {
+          subscriptionFeatures.assignAll(
+            features.map((e) => e.toString()).toList(),
+          );
+        } else if (features is String) {
+          subscriptionFeatures.assignAll(
+            features
+                .split(',')
+                .map((e) => e.trim())
+                .where((e) => e.isNotEmpty)
+                .toList(),
+          );
+        }
+      } else {
+        // No subscription
+        subscriptionTitle.value = '';
+        subscriptionSubtitle.value = '';
+        subscriptionPrice.value = '';
+        subscriptionBaseAmount.value = '';
+        subscriptionVariableAmount.value = '';
+        subscriptionPlanType.value = '';
+        subscriptionPaymentMode.value = '';
+        subscriptionFeatures.clear();
+      }
       // Persist to local storage
       await _storageService.saveUserDetails({
         'id': _storageService.userId,

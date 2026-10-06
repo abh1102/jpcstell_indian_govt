@@ -180,11 +180,21 @@ class HomeScreen extends GetView<HomeController> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                itemCount: controller.indicators.length,
+
+                // Makes list practically infinite
+                itemCount: controller.indicators.length > 1
+                    ? 1000000
+                    : controller.indicators.length,
+
                 separatorBuilder: (_, _) => const SizedBox(width: 10),
+
                 itemBuilder: (context, index) {
+                  // 0,1,2,3,4,0,1,2,3,4...
+                  final actualIndex =
+                      index % controller.indicators.length;
+
                   return _indicatorCard(
-                    controller.indicators[index],
+                    controller.indicators[actualIndex],
                   );
                 },
               ),
