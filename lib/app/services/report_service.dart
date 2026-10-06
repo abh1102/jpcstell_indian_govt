@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -35,7 +37,7 @@ class ReportService {
 
       if (kDebugMode) {
         print('All Reports Response Status: ${response.statusCode}');
-        print('All Reports Response Data: ${response.data}');
+       log('All Reports Response Data: ${response.data}');
       }
 
       final data = response.data;

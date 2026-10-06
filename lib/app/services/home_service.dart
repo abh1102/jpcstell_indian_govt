@@ -78,9 +78,13 @@ class HomeService {
   }
 
   /// Fetch latest news from the API
-  Future<List<LatestNews>> getLatestNews({int page = 1, int limit = 10}) async {
+  Future<List<LatestNews>> getLatestNews({
+    int page = 1,
+    int limit = 10,
+  }) async {
     try {
-      final url = '${ApiConfig.baseUrl}${ApiEndpoints.latestNews}';
+      final url =
+          '${ApiConfig.baseUrl}${ApiEndpoints.latestNews}';
 
       if (kDebugMode) {
         print('Latest News URL: $url');
@@ -105,24 +109,45 @@ class HomeService {
         print('Latest News Response Data: ${response.data}');
       }
 
-      final data = response.data;
+      final responseData = response.data;
 
-      if (data is Map<String, dynamic>) {
-        final success = data['success'] as bool? ?? false;
+      // API response is:
+      // {
+      //   success: true,
+      //   message: "...",
+      //   count: 3,
+      //   data: [...]
+      // }
 
-        if (success && data['data'] is Map<String, dynamic>) {
-          final dataObj = data['data'] as Map<String, dynamic>;
-          final newsList = dataObj['news'] as List<dynamic>? ?? [];
+      if (responseData is Map<String, dynamic>) {
+        final success = responseData['success'] == true;
 
-          return newsList
-              .map((item) => LatestNews.fromJson(item as Map<String, dynamic>))
-              .toList();
+        if (success) {
+          final newsData = responseData['data'];
+
+          if (newsData is List) {
+            final newsList = newsData
+                .map(
+                  (item) => LatestNews.fromJson(
+                Map<String, dynamic>.from(item),
+              ),
+            )
+                .toList();
+
+            if (kDebugMode) {
+              print(
+                'Latest News: Successfully parsed ${newsList.length} items',
+              );
+            }
+
+            return newsList;
+          }
         }
       }
 
       if (kDebugMode) {
         print('Latest News: Unexpected response format');
-        print('Latest News Response Type: ${data.runtimeType}');
+        print('Latest News Response Type: ${responseData.runtimeType}');
       }
 
       return [];
@@ -137,6 +162,7 @@ class HomeService {
         print('Response Data: ${e.response?.data}');
         print('============================================');
       }
+
       return [];
     } catch (e, stackTrace) {
       if (kDebugMode) {
@@ -145,6 +171,7 @@ class HomeService {
         print('StackTrace: $stackTrace');
         print('=================================================');
       }
+
       return [];
     }
   }

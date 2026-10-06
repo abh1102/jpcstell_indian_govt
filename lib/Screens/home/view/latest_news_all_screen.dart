@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_colors.dart';
 import '../controller/home_controller.dart';
 import '../model/latest_news.dart';
+import '../widgets/latesnew_webview.dart';
 
 class LatestNewsAllScreen extends GetView<HomeController> {
   const LatestNewsAllScreen({super.key});
@@ -78,12 +79,28 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                 return Column(
                   children: List.generate(
                     controller.latestNews.length,
-                    (index) => Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _newsCard(controller.latestNews[index]),
-                    ),
+                        (index) {
+                      final news = controller.latestNews[index];
+
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: GestureDetector(
+                          onTap: () {
+                            if (news.url.isNotEmpty) {
+                              Get.to(
+                                    () => LatestNewsWebView(
+                                  title: news.title,
+                                  url: news.url,
+                                ),
+                              );
+                            }
+                          },
+                          child: _newsCard(news),
+                        ),
+                      );
+                    },
                   ),
-                );
+                );;
               }),
             ],
           ),

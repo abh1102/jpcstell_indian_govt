@@ -8,6 +8,7 @@ import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
 import '../widgets/carousel.dart';
+import '../widgets/latesnew_webview.dart';
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
@@ -364,8 +365,22 @@ class HomeScreen extends GetView<HomeController> {
                 itemCount: controller.latestNews.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {
-                  return _newsCard(
-                    controller.latestNews[index],
+                  return GestureDetector(
+                    onTap: () {
+                      final news = controller.latestNews[index];
+
+                      if (news.url.isNotEmpty) {
+                        Get.to(
+                              () => LatestNewsWebView(
+                            title: news.title,
+                            url: news.url,
+                          ),
+                        );
+                      }
+                    },
+                    child: _newsCard(
+                      controller.latestNews[index],
+                    ),
                   );
                 },
               ),

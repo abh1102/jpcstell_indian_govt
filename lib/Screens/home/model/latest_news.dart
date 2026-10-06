@@ -21,11 +21,19 @@ class LatestNews {
 
   factory LatestNews.fromJson(Map<String, dynamic> json) {
     return LatestNews(
-      id: json['id'] as int? ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '') ?? 0,
+
       title: json['title']?.toString() ?? '',
+
       description: json['description']?.toString() ?? '',
-      date: json['date']?.toString() ?? '',
+
+      // API field is published_date
+      date: json['published_date']?.toString() ?? '',
+
       image: json['image']?.toString() ?? '',
+
       url: json['url']?.toString() ?? '',
     );
   }
