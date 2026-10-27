@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../core/constants/app_colors.dart';
+import '../controller/subscription_controller.dart';
 
 class OverviewTab extends StatelessWidget {
   const OverviewTab({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<SubscriptionController>();
+
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 55, 24, 40),
       child: Center(
@@ -85,6 +91,12 @@ class OverviewTab extends StatelessWidget {
                               description:
                                   'Comprehensive trade data, pricing trends & performance metrics.',
                             ),
+                            OverviewFeatureCard(
+                              icon: Icons.pie_chart_outline,
+                              title: 'Feature',
+                              description:
+                              'Comprehensive trade data, pricing trends & performance metrics.',
+                            ),
                           ],
                         );
                       }
@@ -140,6 +152,63 @@ class OverviewTab extends StatelessWidget {
                       );
                     },
                   ),
+
+                  // ======================================================
+                  // FEATURE LIST
+                  // ======================================================
+                  Obx(() {
+                    final features = controller.subscriptionFeatures;
+
+                    if (features.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+                          child: Text(
+                            'Subscription Features',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textLight,
+                            ),
+                          ),
+                        ),
+
+                        ...features.map(
+                          (feature) => Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(
+                                  Icons.check_circle,
+                                  size: 17,
+                                  color: Colors.green,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    feature,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: Color(0xFF1A2536),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+
+                  const SizedBox(height: 8),
                 ],
               ),
           ),

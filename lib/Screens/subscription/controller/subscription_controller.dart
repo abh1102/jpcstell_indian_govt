@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/config/api_config.dart';
+import '../../../app/services/profile_service.dart';
 import '../../../app/services/storage_service.dart';
 import '../../../core/constants/app_colors.dart';
 import '../model/subscription_plan.dart';
@@ -11,6 +12,7 @@ import '../services/subscription_service.dart';
 class SubscriptionController extends GetxController {
   final String url = ApiConfig.stagingUrl;
   final SubscriptionService _service = SubscriptionService();
+  final ProfileService _profileService = ProfileService();
 
   // ── UI State ────────────────────────────────────────────────
   final selectedTab = 0.obs;
@@ -20,10 +22,53 @@ class SubscriptionController extends GetxController {
   final yearlyPlans = <SubscriptionPlan>[].obs;
   final standalonePlans = <SubscriptionPlan>[].obs;
 
+  /// Features of the user's current subscription, shown under "Features"
+  /// in the Overview tab. Loaded from the same profile API endpoint the
+  /// Personal Info screen uses (`subscription.features`).
+  final subscriptionFeatures = <String>[].obs;
+
   @override
   void onInit() {
     super.onInit();
     fetchPlans();
+    fetchSubscriptionFeatures();
+  }
+
+  /// Fetch the logged-in user's subscription features from the profile API.
+  Future<void> fetchSubscriptionFeatures() async {
+    try {
+      final data = await _profileService.getProfile(
+        userId: StorageService().userId,
+      );
+
+      final subscription = data['subscription'];
+
+      if (subscription is! Map<String, dynamic>) {
+        subscriptionFeatures.clear();
+        return;
+      }
+
+      final features = subscription['features'];
+
+      if (features is List) {
+        subscriptionFeatures.assignAll(
+          features.map((e) => e.toString()).toList(),
+        );
+      } else if (features is String) {
+        subscriptionFeatures.assignAll(
+          features
+              .split(',')
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList(),
+        );
+      } else {
+        subscriptionFeatures.clear();
+      }
+    } catch (e) {
+      debugPrint('❌ Error fetching subscription features: $e');
+      subscriptionFeatures.clear();
+    }
   }
 
   void selectTab(int index) {

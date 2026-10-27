@@ -7,7 +7,6 @@ import '../../../routes/app_routes.dart';
 import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
-import '../widgets/carousel.dart';
 import '../widgets/latesnew_webview.dart';
 
 class HomeScreen extends GetView<HomeController> {
@@ -17,37 +16,39 @@ class HomeScreen extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgLightCool,
-
       body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () => controller.refreshData(),
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeader(),
+        child: Column(
+          children: [
+            // Fixed app bar
+            _buildHeader(),
 
-                const SizedBox(height: 12),
+            // Scrollable content
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => controller.refreshData(),
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 16),
 
-                const HomeCarousel(),
+                      _buildKeyIndicators(context),
 
-                const SizedBox(height: 20),
+                      const SizedBox(height: 20),
 
-                _buildKeyIndicators(),
+                      _buildLatestNews(),
 
-                const SizedBox(height: 20),
-
-                _buildLatestNews(),
-
-                const SizedBox(height: 20),
-              ],
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
-    );
-  }
+    );  }
 
   // ============================================================
   // HEADER
@@ -115,8 +116,9 @@ class HomeScreen extends GetView<HomeController> {
   // KEY INDICATORS
   // ============================================================
 
-  Widget _buildKeyIndicators() {
+  Widget _buildKeyIndicators(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -125,14 +127,12 @@ class HomeScreen extends GetView<HomeController> {
               const Text(
                 'Key Indicators',
                 style: TextStyle(
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: FontWeight.w800,
                   color: Color(0xFF20242A),
                 ),
               ),
-
               const Spacer(),
-
               GestureDetector(
                 onTap: () => Get.toNamed(AppRoutes.keyIndicatorsAll),
                 child: const Text(
@@ -147,69 +147,61 @@ class HomeScreen extends GetView<HomeController> {
             ],
           ),
         ),
-
-        const SizedBox(height: 10),
-
-        SizedBox(
-          height: 130,
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Obx(() {
             if (controller.isLoadingIndicators.value) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryDark,
-                ),
-              );
-            }
-
-            if (controller.indicators.isEmpty) {
-              return const Center(
-                child: Text(
-                  'No key indicators available',
-                  style: TextStyle(
-                    color: AppColors.iconDisabled,
-                    fontSize: 13,
+              return const SizedBox(
+                height: 100,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryDark,
                   ),
                 ),
               );
             }
 
-            return _autoScrollListener(
-              onPause: controller.pauseIndicatorsAutoScroll,
-              onResume: controller.resumeIndicatorsAutoScroll,
-              child: ListView.separated(
-                controller: controller.indicatorsScrollController,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
+            if (controller.indicators.isEmpty) {
+              return const SizedBox(
+                height: 100,
+                child: Center(
+                  child: Text('No key indicators available'),
+                ),
+              );
+            }
 
-                // Makes list practically infinite
-                itemCount: controller.indicators.length > 1
-                    ? 1000000
-                    : controller.indicators.length,
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 600 ? 3 : 2;
+                const spacing = 10.0;
+                final cardWidth =
+                    (constraints.maxWidth -
+                        (spacing * (columns - 1))) /
+                        columns;
 
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
-
-                itemBuilder: (context, index) {
-                  // 0,1,2,3,4,0,1,2,3,4...
-                  final actualIndex =
-                      index % controller.indicators.length;
-
-                  return _indicatorCard(
-                    controller.indicators[actualIndex],
-                  );
-                },
-              ),
+                return Wrap(
+                  spacing: spacing,
+                  runSpacing: spacing,
+                  children: controller.indicators.map((indicator) {
+                    return SizedBox(
+                      width: cardWidth,
+                      height: 142,
+                      child: _indicatorCard(indicator),
+                    );
+                  }).toList(),
+                );
+              },
             );
           }),
         ),
       ],
     );
   }
-
   Widget _indicatorCard(KeyIndicator indicator) {
     return Container(
-      width: 140,
-      padding: const EdgeInsets.all(12),
+      width: double.infinity,
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
@@ -226,12 +218,12 @@ class HomeScreen extends GetView<HomeController> {
               borderRadius: BorderRadius.circular(4),
               child: Image.network(
                 indicator.iconUrl,
-                width: 28,
-                height: 28,
+                width: 40,
+                height: 40,
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => Container(
-                  width: 28,
-                  height: 28,
+                  width: 24,
+                  height: 24,
                   decoration: BoxDecoration(
                     color: AppColors.dividerLogin,
                     borderRadius: BorderRadius.circular(4),
@@ -239,13 +231,13 @@ class HomeScreen extends GetView<HomeController> {
                   child: const Icon(
                     Icons.show_chart,
                     color: AppColors.primaryDark,
-                    size: 16,
+                    size: 14,
                   ),
                 ),
               ),
             ),
 
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
 
           // Title
           Text(
@@ -253,7 +245,7 @@ class HomeScreen extends GetView<HomeController> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
               height: 1.2,
@@ -265,9 +257,11 @@ class HomeScreen extends GetView<HomeController> {
           // Value
           Text(
             indicator.displayValue,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: Color(0xFF20242A),
-              fontSize: 18,
+              fontSize: 15,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -277,8 +271,10 @@ class HomeScreen extends GetView<HomeController> {
           // Subtitle
           Text(
             indicator.subTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 10,
+              fontSize: 9,
               color: AppColors.textTimestamp,
             ),
           ),

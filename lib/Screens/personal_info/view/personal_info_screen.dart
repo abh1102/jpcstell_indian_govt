@@ -231,85 +231,85 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
 
               _divider(),
 
-              _infoRow(
-                label: 'Price',
-                value: '₹${controller.subscriptionPrice.value}',
-              ),
+              // _infoRow(
+              //   label: 'Price',
+              //   value: '₹${controller.subscriptionPrice.value}',
+              // ),
+              //
+              // _divider(),
+              //
+              // _infoRow(
+              //   label: 'Base Amount',
+              //   value:
+              //   '₹${controller.subscriptionBaseAmount.value}',
+              // ),
+              //
+              // _divider(),
+              //
+              // _infoRow(
+              //   label: 'Variable Amount',
+              //   value:
+              //   '₹${controller.subscriptionVariableAmount.value}',
+              // ),
+              //
+              // _divider(),
+              //
+              // _infoRow(
+              //   label: 'Payment Mode',
+              //   value: controller.subscriptionPaymentMode.value
+              //       .toUpperCase(),
+              // ),
 
-              _divider(),
+              // if (controller.subscriptionFeatures.isNotEmpty) ...[
+              //   _divider(),
+              //
+              //   const Padding(
+              //     padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+              //     child: Text(
+              //       'Features',
+              //       style: TextStyle(
+              //         fontSize: 13,
+              //         fontWeight: FontWeight.w600,
+              //         color: AppColors.textLight,
+              //       ),
+              //     ),
+              //   ),
+              //
+              //   // ...controller.subscriptionFeatures.map(
+              //   //       (feature) => Padding(
+              //   //     padding: const EdgeInsets.fromLTRB(
+              //   //       16,
+              //   //       4,
+              //   //       16,
+              //   //       4,
+              //   //     ),
+              //   //     child: Row(
+              //   //       crossAxisAlignment:
+              //   //       CrossAxisAlignment.start,
+              //   //       children: [
+              //   //         const Icon(
+              //   //           Icons.check_circle,
+              //   //           size: 17,
+              //   //           color: Colors.green,
+              //   //         ),
+              //   //         const SizedBox(width: 8),
+              //   //         Expanded(
+              //   //           child: Text(
+              //   //             feature,
+              //   //             style: const TextStyle(
+              //   //               fontSize: 13,
+              //   //               fontWeight: FontWeight.w500,
+              //   //               color: Color(0xFF1A2536),
+              //   //             ),
+              //   //           ),
+              //   //         ),
+              //   //       ],
+              //   //     ),
+              //   //   ),
+              //   // ),
+              // ],
 
-              _infoRow(
-                label: 'Base Amount',
-                value:
-                '₹${controller.subscriptionBaseAmount.value}',
-              ),
-
-              _divider(),
-
-              _infoRow(
-                label: 'Variable Amount',
-                value:
-                '₹${controller.subscriptionVariableAmount.value}',
-              ),
-
-              _divider(),
-
-              _infoRow(
-                label: 'Payment Mode',
-                value: controller.subscriptionPaymentMode.value
-                    .toUpperCase(),
-              ),
-
-              if (controller.subscriptionFeatures.isNotEmpty) ...[
-                _divider(),
-
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-                  child: Text(
-                    'Features',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textLight,
-                    ),
-                  ),
-                ),
-
-                ...controller.subscriptionFeatures.map(
-                      (feature) => Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      16,
-                      4,
-                      16,
-                      4,
-                    ),
-                    child: Row(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.check_circle,
-                          size: 17,
-                          color: Colors.green,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            feature,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF1A2536),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-
-              const SizedBox(height: 12),
+              // const SizedBox(height: 12),
             ],
           ],
         ),
@@ -423,7 +423,6 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section header
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Text(
@@ -442,75 +441,72 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             color: AppColors.borderCard,
           ),
 
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'Full Name',
-                  controller: controller.fullNameController,
-                )
-              : _infoRow(
-                  label: 'Full Name',
-                  value: controller.fullName.value,
-                )),
+          // FULL NAME - EDITABLE
+          Obx(
+                () => controller.isEditMode.value
+                ? _editField(
+              label: 'Full Name',
+              controller: controller.fullNameController,
+            )
+                : _infoRow(
+              label: 'Full Name',
+              value: controller.fullName.value,
+            ),
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'Email',
-                  controller: controller.emailController,
-                  keyboardType: TextInputType.emailAddress,
-                )
-              : _infoRow(
-                  label: 'Email',
-                  value: controller.email.value,
-                )),
+
+          // EMAIL - NOT EDITABLE
+          _infoRow(
+            label: 'Email',
+            value: controller.email.value,
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'Contact No.',
-                  controller: controller.contactNoController,
-                  keyboardType: TextInputType.phone,
-                )
-              : _infoRow(
-                  label: 'Contact No.',
-                  value: controller.contactNo.value,
-                )),
+
+          // CONTACT NUMBER - EDITABLE
+          Obx(
+                () => controller.isEditMode.value
+                ? _editField(
+              label: 'Contact No.',
+              controller: controller.contactNoController,
+              keyboardType: TextInputType.phone,
+            )
+                : _infoRow(
+              label: 'Contact No.',
+              value: controller.contactNo.value,
+            ),
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'PAN Number',
-                  controller: controller.panNumberController,
-                )
-              : _infoRow(
-                  label: 'PAN Number',
-                  value: controller.panNumber.value,
-                )),
+
+          // PAN - NOT EDITABLE
+          _infoRow(
+            label: 'PAN Number',
+            value: controller.panNumber.value,
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'State',
-                  controller: controller.stateController,
-                )
-              : _infoRow(
-                  label: 'State',
-                  value: controller.state.value,
-                )),
+
+          // STATE - NOT EDITABLE
+          _infoRow(
+            label: 'State',
+            value: controller.state.value,
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'Address',
-                  controller: controller.addressController,
-                  maxLines: 2,
-                )
-              : _infoRow(
-                  label: 'Address',
-                  value: controller.address.value,
-                )),
+
+          // ADDRESS - NOT EDITABLE
+          _infoRow(
+            label: 'Address',
+            value: controller.address.value,
+          ),
 
           const SizedBox(height: 8),
         ],
       ),
     );
   }
-
   // ============================================================
   // ORGANISATION DETAILS CARD
   // ============================================================
@@ -522,7 +518,6 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section header
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Text(
@@ -541,32 +536,25 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             color: AppColors.borderCard,
           ),
 
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'Company Name',
-                  controller: controller.companyNameController,
-                )
-              : _infoRow(
-                  label: 'Company Name',
-                  value: controller.companyName.value,
-                )),
+          // COMPANY NAME - NOT EDITABLE
+          _infoRow(
+            label: 'Company Name',
+            value: controller.companyName.value,
+          ),
+
           _divider(),
-          Obx(() => controller.isEditMode.value
-              ? _editField(
-                  label: 'GST Number',
-                  controller: controller.gstNumberController,
-                )
-              : _infoRow(
-                  label: 'GST Number',
-                  value: controller.gstNumber.value,
-                )),
+
+          // GST NUMBER - NOT EDITABLE
+          _infoRow(
+            label: 'GST Number',
+            value: controller.gstNumber.value,
+          ),
 
           const SizedBox(height: 8),
         ],
       ),
     );
   }
-
   // ============================================================
   // EDIT FIELD (used in edit mode)
   // ============================================================

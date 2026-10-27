@@ -37,7 +37,9 @@ class KeyIndicator {
   String get iconUrl {
     if (icon.isEmpty) return '';
     if (icon.startsWith('http')) return icon;
-    // Relative URL - prepend base URL
-    return 'https://staging.jpcsteel.com$icon';
+    if (icon.startsWith('/')) {
+      return 'https://jpcsteel.co.in$icon';
+    }
+    return 'https://jpcsteel.co.in/$icon';
   }
 }
