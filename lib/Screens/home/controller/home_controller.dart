@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../app/services/download_service.dart';
 import '../../../app/services/home_service.dart';
+import '../../../app/services/report_service.dart';
+import '../../../model/report_model.dart';
 import '../model/home_carousel_item.dart';
 import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
@@ -40,8 +43,12 @@ class HomeController extends GetxController {
   static const Duration _autoScrollInterval = Duration(milliseconds: 16);
 
 
+  final ReportService _reportService = ReportService();
+  final DownloadService _downloadService = DownloadService();
+
   final isLoadingIndicators = true.obs;
   final isLoadingNews = true.obs;
+  final isLoadingReports = true.obs;
 
   final carouselItems = <HomeCarouselItem>[
     HomeCarouselItem(
@@ -72,6 +79,15 @@ class HomeController extends GetxController {
   final latestNews = <LatestNews>[].obs;
 
   // ----------------------------------------------------------
+  // REPORTS
+  // ----------------------------------------------------------
+
+  final reports = <ReportModel>[].obs;
+  final downloadingReportUrl = RxnString();
+  final downloadProgress = 0.0.obs;
+  final downloadedUrls = <String>{}.obs;
+
+  // ----------------------------------------------------------
   // INIT
   // ----------------------------------------------------------
 
@@ -89,6 +105,7 @@ class HomeController extends GetxController {
     // Fetch data from APIs
     fetchKeyIndicators();
     fetchLatestNews();
+    fetchReports();
   }
 
   // ----------------------------------------------------------
@@ -236,6 +253,114 @@ class HomeController extends GetxController {
 
   void resumeNewsAutoScroll() => _newsUserScrolling = false;
 
+  Future<void> fetchReports() async {
+    try {
+      isLoadingReports.value = true;
+
+      if (kDebugMode) {
+        print('Fetching reports for home screen...');
+      }
+
+      final result = await _reportService.getAllReports();
+
+      reports.value = result;
+      await _checkDownloadedStatus(result);
+
+      if (kDebugMode) {
+        print('Home reports loaded: ${result.length} items');
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Error fetching reports for home: $e');
+      }
+      reports.value = [];
+    } finally {
+      isLoadingReports.value = false;
+    }
+  }
+
+  Future<void> _checkDownloadedStatus(List<ReportModel> reportsList) async {
+    final checked = <String>{};
+    for (final report in reportsList) {
+      final url = report.fileUrl;
+      if (url != null && url.isNotEmpty) {
+        if (await _downloadService.isDownloaded(url)) {
+          checked.add(url);
+        }
+      }
+    }
+    downloadedUrls.assignAll(checked);
+  }
+
+  Future<void> downloadReport(ReportModel report) async {
+    final url = report.fileUrl;
+    if (url == null || url.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'No download URL available for this report',
+        snackPosition: SnackPosition.TOP,
+        duration: const Duration(seconds: 2),
+      );
+      return;
+    }
+
+    if (downloadingReportUrl.value != null) return;
+
+    final alreadyDownloaded = await _downloadService.isDownloaded(url);
+    if (alreadyDownloaded) {
+      Get.snackbar(
+        'Already Downloaded',
+        '${report.title} is already saved',
+        snackPosition: SnackPosition.TOP,
+        duration: const Duration(seconds: 2),
+      );
+      return;
+    }
+
+    downloadingReportUrl.value = url;
+    downloadProgress.value = 0.0;
+
+    Get.snackbar(
+      'Downloading',
+      '${report.title}…',
+      snackPosition: SnackPosition.TOP,
+      duration: const Duration(seconds: 3),
+      showProgressIndicator: true,
+    );
+
+    final file = await _downloadService.downloadFile(
+      url: url,
+      onProgress: (received, total) {
+        if (total > 0) {
+          downloadProgress.value = received / total;
+        }
+      },
+    );
+
+    downloadingReportUrl.value = null;
+    downloadProgress.value = 0.0;
+
+    if (file != null) {
+      downloadedUrls.add(url);
+
+      Get.snackbar(
+        'Download Complete',
+        '${report.title} available to Saved Reports',
+        snackPosition: SnackPosition.TOP,
+        duration: const Duration(seconds: 4),
+        backgroundColor: Colors.blue,
+        colorText: Colors.white,
+      );
+    } else {
+      Get.snackbar(
+        'Download Failed',
+        'Could not download ${report.title}',
+        snackPosition: SnackPosition.TOP,
+        duration: const Duration(seconds: 2),
+      );
+    }
+  }
+
   // ----------------------------------------------------------
   // REFRESH
   // ----------------------------------------------------------
@@ -244,6 +369,7 @@ class HomeController extends GetxController {
     await Future.wait([
       fetchKeyIndicators(),
       fetchLatestNews(),
+      fetchReports(),
     ]);
   }
 

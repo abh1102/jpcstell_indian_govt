@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import '../../../app/services/storage_service.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../routes/app_routes.dart';
+import '../../main/main_controller.dart';
+import '../../report/widgets/reportcard.dart';
 import '../controller/home_controller.dart';
 import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
@@ -34,6 +36,10 @@ class HomeScreen extends GetView<HomeController> {
                       const SizedBox(height: 16),
 
                       _buildKeyIndicators(context),
+
+                      const SizedBox(height: 20),
+
+                      _buildLatestReport(),
 
                       const SizedBox(height: 20),
 
@@ -280,6 +286,102 @@ class HomeScreen extends GetView<HomeController> {
           ),
         ],
       ),
+    );
+  }
+
+  // ============================================================
+  // LATEST REPORT
+  // ============================================================
+
+  Widget _buildLatestReport() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              const Text(
+                'Latest Report',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF20242A),
+                ),
+              ),
+
+              const Spacer(),
+
+              GestureDetector(
+                onTap: () => Get.find<MainController>().changeTab(3),
+                child: const Text(
+                  'View All',
+                  style: TextStyle(
+                    color: AppColors.primaryDark,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 10),
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Obx(() {
+            if (controller.isLoadingReports.value) {
+              return const SizedBox(
+                height: 118,
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryDark,
+                  ),
+                ),
+              );
+            }
+
+            if (controller.reports.isEmpty) {
+              return const SizedBox(
+                height: 118,
+                child: Center(
+                  child: Text(
+                    'No latest report available',
+                    style: TextStyle(
+                      color: AppColors.iconDisabled,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              );
+            }
+
+            // Show 1st report coming from report API
+            final report = controller.reports.first;
+            final reportUrl = report.fileUrl;
+
+            final isDownloading =
+                controller.downloadingReportUrl.value == reportUrl;
+            final progress = isDownloading
+                ? controller.downloadProgress.value
+                : 0.0;
+            final isDownloaded = reportUrl != null &&
+                reportUrl.isNotEmpty &&
+                controller.downloadedUrls.contains(reportUrl);
+
+            return ReportCard(
+              report: report,
+              isDownloading: isDownloading,
+              downloadProgress: progress,
+              isDownloaded: isDownloaded,
+              onDownload: () {
+                controller.downloadReport(report);
+              },
+            );
+          }),
+        ),
+      ],
     );
   }
 

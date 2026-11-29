@@ -73,13 +73,11 @@ class ForgotPasswordService {
       final hasCsrf = existing.any((cookie) => cookie.name == 'csrftoken');
 
       if (hasCsrf) {
-        print('✅ CSRF cookie already present');
         return;
       }
 
       print('Fetching CSRF cookie from ${ApiConfig.baseUrl}');
       await _dio.get(ApiConfig.baseUrl);
-      print('✅ CSRF cookie fetch complete');
     } catch (e, stackTrace) {
       print('⚠️ COULD NOT OBTAIN CSRF COOKIE');
       print('Error: $e');
