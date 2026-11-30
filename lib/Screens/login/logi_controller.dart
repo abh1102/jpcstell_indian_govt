@@ -26,12 +26,25 @@ class LoginController extends GetxController {
   void togglePasswordVisibility() {
     isPasswordHidden.value = !isPasswordHidden.value;
   }
+  final RxBool isPolicyAccepted = false.obs;
+
+  void togglePolicyAcceptance(bool value) {
+    isPolicyAccepted.value = value;
+  }
 
   void toggleRememberMe() {
     rememberMe.value = !rememberMe.value;
   }
 
   Future<void> login() async {
+    if (!isPolicyAccepted.value) {
+      Get.snackbar(
+        'Required',
+        'Please agree to the Privacy Policy and Terms & Conditions.',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
     if (!formKey.currentState!.validate()) {
       return;
     }

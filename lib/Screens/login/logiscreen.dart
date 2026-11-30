@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jpcstell/Screens/login/widgets/loginFields.dart';
+import 'package:jpcstell/Screens/login/widgets/privacy_policy_screen.dart';
 import 'package:jpcstell/Screens/login/widgets/socialloginbutton.dart';
 
 import '../../core/constants/app_colors.dart';
@@ -278,11 +279,81 @@ class LoginScreen extends GetView<LoginController> {
                   ],
                 ),
 
-                const SizedBox(height: 28),
+                const SizedBox(height: 16),
 
+                Obx(
+                      () => Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: Checkbox(
+                          value: controller.isPolicyAccepted.value,
+                          onChanged: (value) {
+                            controller.togglePolicyAcceptance(value ?? false);
+                          },
+                          activeColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 8),
+
+                      Expanded(
+                        child: Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            const Text(
+                              'I agree to the ',
+                              style: TextStyle(fontSize: 13),
+                            ),
+
+                            GestureDetector(
+                              onTap: () {
+                                showTermsDialog(context);
+                              },
+                              child: Text(
+                                'Terms & Conditions',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primary,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+
+                            const Text(' and '),
+
+                            GestureDetector(
+                              onTap: () {
+                                Get.to(() => const PrivacyPolicyScreen());
+                              },
+                              child: Text(
+                                'Privacy Policy',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.primary,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 28),
                 // =====================================================
                 // LOGIN BUTTON
                 // =====================================================
+
 
                 Obx(
                       () => SizedBox(
@@ -290,7 +361,8 @@ class LoginScreen extends GetView<LoginController> {
                     height: 55,
 
                     child: ElevatedButton(
-                      onPressed: controller.isLoading.value
+                      onPressed: (controller.isLoading.value ||
+                          !controller.isPolicyAccepted.value)
                           ? null
                           : controller.login,
 
@@ -430,6 +502,45 @@ class LoginScreen extends GetView<LoginController> {
             ),
           ),
         ),
+      ),
+    );
+  }
+  void showTermsDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Terms & Conditions'),
+        content: const SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '1. Use of JPC data, reports, or publications by individuals '
+                    'or organisations who receive such material from sources other '
+                    'than directly from JPC shall be entirely at the responsibility '
+                    'of the respective users.',
+              ),
+              SizedBox(height: 12),
+              Text(
+                '2. Reproduction or use of JPC data appearing in any of its '
+                    'reports or publications requires prior written permission from JPC. '
+                    'Please refer to the Copyright / Privacy Policy for further details.',
+              ),
+              SizedBox(height: 12),
+              Text(
+                '3. Information regarding JPC reports and publications available '
+                    'on a subscription basis can be found in the Subscription Manual '
+                    'available under the Download section of the website.',
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
       ),
     );
   }
