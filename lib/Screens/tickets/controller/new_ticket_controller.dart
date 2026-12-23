@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 
 import '../../../app/services/ticket_service.dart';
@@ -27,16 +28,29 @@ class NewTicketController extends GetxController {
 
   final categories = [
     'Select Category',
-    'Report Issue',
-    'Payment Issue',
-    'Subscription',
+    'Account & Access',
+    'Subscription & Billing',
     'Technical Issue',
-    'Account Issue',
+    'Data & Content',
+    'Feedback',
     'Other',
   ];
+  final attachment = Rxn<PlatformFile>();
+  Future<void> pickAttachment() async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'jpg', 'jpeg'],
+      withData: true,
+    );
+    if (result == null) return;
+    if (result.files.single.size > 15 * 1024 * 1024) {
+      Get.snackbar('Attachment', 'Maximum file size is 15 MB.');
+      return;
+    }
+    attachment.value = result.files.single;
+  }
 
   final isSubmitting = false.obs;
-
 
   void selectCategory(String value) {
     selectedCategory.value = value;
@@ -46,21 +60,11 @@ class NewTicketController extends GetxController {
     selectedPriority.value = value;
   }
 
-
   Future<void> createTicket() async {
     if (selectedCategory.value == 'Select Category') {
       Get.snackbar(
         'Category Required',
         'Please select a category.',
-        snackPosition: SnackPosition.BOTTOM,
-      );
-      return;
-    }
-
-    if (subjectController.text.trim().isEmpty) {
-      Get.snackbar(
-        'Subject Required',
-        'Please enter a subject.',
         snackPosition: SnackPosition.BOTTOM,
       );
       return;
@@ -83,7 +87,8 @@ class NewTicketController extends GetxController {
       // Call API to create the ticket
       final success = await _ticketService.createTicket(
         category: selectedCategory.value,
-        subject: subjectController.text.trim(),
+        subject: selectedCategory.value,
+        attachment: attachment.value,
         priority: selectedPriority.value,
         description: descriptionController.text.trim(),
       );

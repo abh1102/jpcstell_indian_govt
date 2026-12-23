@@ -19,11 +19,8 @@ class LatestNewsAllScreen extends GetView<HomeController> {
         elevation: 0,
         centerTitle: false,
         title: const Text(
-          'Latest News',
-          style: TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-          ),
+          'Updates',
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
       ),
       body: SafeArea(
@@ -39,7 +36,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                 const SizedBox(height: 4),
 
                 Text(
-                  'All Latest News',
+                  'All Updates',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -49,37 +46,37 @@ class LatestNewsAllScreen extends GetView<HomeController> {
 
                 const SizedBox(height: 16),
 
-              Obx(() {
-                if (controller.isLoadingNews.value) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(40),
-                      child: CircularProgressIndicator(
-                        color: AppColors.primaryDark,
-                      ),
-                    ),
-                  );
-                }
-
-                if (controller.latestNews.isEmpty) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(40),
-                      child: Text(
-                        'No latest news available',
-                        style: TextStyle(
-                          color: AppColors.iconDisabled,
-                          fontSize: 14,
+                Obx(() {
+                  if (controller.isLoadingNews.value) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(40),
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryDark,
                         ),
                       ),
-                    ),
-                  );
-                }
+                    );
+                  }
 
-                return Column(
-                  children: List.generate(
-                    controller.latestNews.length,
-                        (index) {
+                  if (controller.latestNews.isEmpty) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(40),
+                        child: Text(
+                          'No latest news available',
+                          style: TextStyle(
+                            color: AppColors.iconDisabled,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    children: List.generate(controller.latestNews.length, (
+                      index,
+                    ) {
                       final news = controller.latestNews[index];
 
                       return Padding(
@@ -88,7 +85,7 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                           onTap: () {
                             if (news.url.isNotEmpty) {
                               Get.to(
-                                    () => LatestNewsWebView(
+                                () => LatestNewsWebView(
                                   title: news.title,
                                   url: news.url,
                                 ),
@@ -98,12 +95,12 @@ class LatestNewsAllScreen extends GetView<HomeController> {
                           child: _newsCard(news),
                         ),
                       );
-                    },
-                  ),
-                );;
-              }),
-            ],
-          ),
+                    }),
+                  );
+                  ;
+                }),
+              ],
+            ),
           ),
         ),
       ),
@@ -161,11 +158,6 @@ class LatestNewsAllScreen extends GetView<HomeController> {
       ),
       child: Row(
         children: [
-          // IMAGE
-          _buildNewsImage(news),
-
-          const SizedBox(width: 12),
-
           // TEXT
           Expanded(
             child: Column(

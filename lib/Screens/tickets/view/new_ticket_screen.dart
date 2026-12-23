@@ -23,10 +23,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
         centerTitle: true,
         title: const Text(
           'New Support Ticket',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
 
@@ -36,7 +33,6 @@ class NewTicketScreen extends GetView<NewTicketController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               const Text(
                 'Create a new ticket',
                 style: TextStyle(
@@ -50,10 +46,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
 
               const Text(
                 'Tell us about your issue and our support team will help you.',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: AppColors.textLight,
-                ),
+                style: TextStyle(fontSize: 11, color: AppColors.textLight),
               ),
 
               const SizedBox(height: 18),
@@ -61,10 +54,7 @@ class NewTicketScreen extends GetView<NewTicketController> {
               // ====================================================
               // CATEGORY
               // ====================================================
-              const FieldLabel(
-                title: 'Category',
-                required: true,
-              ),
+              const FieldLabel(title: 'Category', required: true),
 
               const SizedBox(height: 6),
 
@@ -79,75 +69,9 @@ class NewTicketScreen extends GetView<NewTicketController> {
               const SizedBox(height: 14),
 
               // ====================================================
-              // SUBJECT
-              // ====================================================
-              const FieldLabel(
-                title: 'Subject',
-                required: true,
-              ),
-
-              const SizedBox(height: 6),
-
-              InputField(
-                controller: controller.subjectController,
-                hint: 'Enter ticket subject',
-              ),
-
-              const SizedBox(height: 14),
-
-              // ====================================================
-              // PRIORITY
-              // ====================================================
-              const FieldLabel(
-                title: 'Priority',
-              ),
-
-              const SizedBox(height: 6),
-
-              Row(
-                children: [
-                  Obx(
-                    () => PriorityButton(
-                      title: 'Low',
-                      selected: controller.selectedPriority.value == 'Low',
-                      color: AppColors.green,
-                      onTap: () => controller.selectPriority('Low'),
-                    ),
-                  ),
-
-                  const SizedBox(width: 8),
-
-                  Obx(
-                    () => PriorityButton(
-                      title: 'Medium',
-                      selected: controller.selectedPriority.value == 'Medium',
-                      color: AppColors.warning,
-                      onTap: () => controller.selectPriority('Medium'),
-                    ),
-                  ),
-
-                  const SizedBox(width: 8),
-
-                  Obx(
-                    () => PriorityButton(
-                      title: 'High',
-                      selected: controller.selectedPriority.value == 'High',
-                      color: AppColors.error,
-                      onTap: () => controller.selectPriority('High'),
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 14),
-
-              // ====================================================
               // DESCRIPTION
               // ====================================================
-              const FieldLabel(
-                title: 'Description',
-                required: true,
-              ),
+              const FieldLabel(title: 'Describe your issue', required: true),
 
               const SizedBox(height: 6),
 
@@ -155,6 +79,19 @@ class NewTicketScreen extends GetView<NewTicketController> {
                 controller: controller.descriptionController,
                 hint: 'Describe your issue...',
                 maxLines: 6,
+              ),
+
+              const SizedBox(height: 14),
+              const FieldLabel(title: 'Attachment (Optional)'),
+              Obx(
+                () => OutlinedButton.icon(
+                  onPressed: controller.pickAttachment,
+                  icon: const Icon(Icons.upload_file),
+                  label: Text(
+                    controller.attachment.value?.name ??
+                        'Upload PDF, JPG or JPEG (max 15 MB)',
+                  ),
+                ),
               ),
 
               const SizedBox(height: 14),
@@ -172,7 +109,9 @@ class NewTicketScreen extends GetView<NewTicketController> {
                         : controller.createTicket,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.accentBlue,
-                      disabledBackgroundColor: AppColors.accentBlue.withValues(alpha: 0.6),
+                      disabledBackgroundColor: AppColors.accentBlue.withValues(
+                        alpha: 0.6,
+                      ),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(9),

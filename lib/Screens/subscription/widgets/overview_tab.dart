@@ -169,7 +169,7 @@ class OverviewTab extends StatelessWidget {
                         const Padding(
                           padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
                           child: Text(
-                            'Subscription Features',
+                            'Features',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,

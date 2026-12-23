@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../app/services/ticket_service.dart';
 import '../../../routes/app_routes.dart';
 import '../model/ticket_model.dart';
+import '../view/ticket_chat_screen.dart';
 
 class SupportController extends GetxController {
   // ----------------------------------------------------------
@@ -90,7 +91,7 @@ class SupportController extends GetxController {
   // ----------------------------------------------------------
 
   void onTicketTap(TicketModel ticket) {
-    // TODO: Open ticket details screen here.
+    Get.to(() => TicketChatScreen(ticket: ticket));
   }
 
   // ----------------------------------------------------------

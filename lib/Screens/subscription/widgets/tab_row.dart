@@ -6,19 +6,13 @@ class TabRow extends StatelessWidget {
   final int selectedIndex;
   final void Function(int) onTap;
 
-  const TabRow({
-    super.key,
-    required this.selectedIndex,
-    required this.onTap,
-  });
+  const TabRow({super.key, required this.selectedIndex, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
 
-    final tabWidth = screenWidth > 850
-        ? 750.0
-        : screenWidth - 32;
+    final tabWidth = screenWidth > 850 ? 750.0 : screenWidth - 32;
 
     return Container(
       width: tabWidth,
@@ -49,6 +43,13 @@ class TabRow extends StatelessWidget {
               title: 'Plan',
               isSelected: selectedIndex == 1,
               onTap: () => onTap(1),
+            ),
+          ),
+          Expanded(
+            child: TabItem(
+              title: 'Archive',
+              isSelected: selectedIndex == 2,
+              onTap: () => onTap(2),
             ),
           ),
         ],

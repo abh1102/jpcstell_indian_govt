@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
 import '../config/api_config.dart';
@@ -26,18 +27,16 @@ class TicketService {
 
       if (userId == 0) {
         if (kDebugMode) {
-          print('⚠️ User ID is 0 – cannot fetch tickets. Check login response.');
+          print(
+            '⚠️ User ID is 0 – cannot fetch tickets. Check login response.',
+          );
         }
         return [];
       }
 
       final response = await _dio.get(
         url,
-        options: Options(
-          headers: {
-            'Accept': 'application/json',
-          },
-        ),
+        options: Options(headers: {'Accept': 'application/json'}),
       );
 
       if (kDebugMode) {
@@ -84,6 +83,7 @@ class TicketService {
     required String subject,
     required String priority,
     required String description,
+    PlatformFile? attachment,
   }) async {
     try {
       final url = '${ApiConfig.baseUrl}${ApiEndpoints.createTicket}';
@@ -100,16 +100,17 @@ class TicketService {
         'subject': subject,
         'priority': priority,
         'description': description,
+        if (attachment != null)
+          'attachment': MultipartFile.fromBytes(
+            await attachment.xFile.readAsBytes(),
+            filename: attachment.name,
+          ),
       });
 
       final response = await _dio.post(
         url,
         data: formData,
-        options: Options(
-          headers: {
-            'Accept': 'application/json',
-          },
-        ),
+        options: Options(headers: {'Accept': 'application/json'}),
       );
 
       if (kDebugMode) {

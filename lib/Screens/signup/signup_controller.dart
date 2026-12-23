@@ -23,6 +23,7 @@ class SignupController extends GetxController {
   final stateController = TextEditingController();
   final addressController = TextEditingController();
 
+  final isBusiness = false.obs;
   final isOtpVerified = false.obs;
 
   // Selected GST document for upload
@@ -41,10 +42,9 @@ class SignupController extends GetxController {
   bool _submittedOnce = false;
 
   // Selected purpose (used by the purpose picker & future API)
-  String? get selectedPurpose =>
-      purposeController.text.trim().isEmpty
-          ? null
-          : purposeController.text.trim();
+  String? get selectedPurpose => purposeController.text.trim().isEmpty
+      ? null
+      : purposeController.text.trim();
 
   void togglePasswordVisibility() {
     isPasswordHidden.value = !isPasswordHidden.value;
@@ -81,10 +81,7 @@ class SignupController extends GetxController {
       print('✅ OTP API SUCCESS');
       print('OTP: ${response.otp}');
 
-      await OtpStorage.saveOtp(
-        email: email,
-        otp: response.otp,
-      );
+      await OtpStorage.saveOtp(email: email, otp: response.otp);
 
       Get.snackbar(
         'OTP Sent',
@@ -145,7 +142,6 @@ class SignupController extends GetxController {
   }
 
   Future<void> register() async {
-
     _submittedOnce = true;
 
     if (!isOtpVerified.value) {
@@ -164,11 +160,16 @@ class SignupController extends GetxController {
         email: emailController.text.trim(),
         contactNo: contactController.text.trim(),
         password: passwordController.text,
-        gstNumber: gstNumberController.text.trim(),
+        purpose: purposeController.text.trim(),
+        gstNumber: isBusiness.value
+            ? gstNumberController.text.trim().toUpperCase()
+            : '',
         address: addressController.text.trim(),
-        panNumber: panNumberController.text.trim(),
+        panNumber: isBusiness.value
+            ? panNumberController.text.trim().toUpperCase()
+            : '',
         state: stateController.text.trim(),
-        companyName: companyNameController.text.trim(),
+        companyName: isBusiness.value ? companyNameController.text.trim() : '',
         gstDocument: gstDocument.value,
       );
 
@@ -207,11 +208,7 @@ class SignupController extends GetxController {
             'Please try again.';
       }
 
-      Get.snackbar(
-        'Failed',
-        message,
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      Get.snackbar('Failed', message, snackPosition: SnackPosition.BOTTOM);
     } catch (e, stackTrace) {
       print('❌ REGISTER ERROR');
       print('Error: $e');

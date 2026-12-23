@@ -25,10 +25,7 @@ class LoginScreen extends GetView<LoginController> {
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 36,
-            vertical: 20,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
 
           child: Form(
             key: controller.formKey,
@@ -41,10 +38,9 @@ class LoginScreen extends GetView<LoginController> {
                 // JPC HEADER
                 // =====================================================
 
-// =====================================================
-// JPC HEADER - CENTERED ON ALL DEVICES
-// =====================================================
-
+                // =====================================================
+                // JPC HEADER - CENTERED ON ALL DEVICES
+                // =====================================================
                 SizedBox(
                   width: double.infinity,
                   child: Center(
@@ -55,7 +51,6 @@ class LoginScreen extends GetView<LoginController> {
                         // =================================================
                         // JPC LOGO
                         // =================================================
-
                         SizedBox(
                           width: 60,
                           height: 60,
@@ -75,35 +70,36 @@ class LoginScreen extends GetView<LoginController> {
                         // =================================================
                         // JPC TEXT
                         // =================================================
+                        Flexible(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Joint Plant Committee',
+                                softWrap: true,
 
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Joint Plant Committee',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: screenWidth < 360 ? 19 : 22,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                style: TextStyle(
+                                  fontSize: screenWidth < 360 ? 19 : 22,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
                               ),
-                            ),
 
-                            const SizedBox(height: 4),
+                              const SizedBox(height: 4),
 
-                            Text(
-                              'Ministry of Steel, Government of India',
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: screenWidth < 360 ? 12 : 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.blue,
+                              Text(
+                                'Ministry of Steel, Government of India',
+                                maxLines: 2,
+
+                                style: TextStyle(
+                                  fontSize: screenWidth < 360 ? 12 : 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.blue,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -115,7 +111,6 @@ class LoginScreen extends GetView<LoginController> {
                 // =====================================================
                 // WELCOME
                 // =====================================================
-
                 const Text(
                   'Welcome Back!',
                   style: TextStyle(
@@ -129,51 +124,26 @@ class LoginScreen extends GetView<LoginController> {
 
                 const Text(
                   'Login to continue',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: AppColors.textBodyAlt,
-                  ),
+                  style: TextStyle(fontSize: 18, color: AppColors.textBodyAlt),
                 ),
 
                 const SizedBox(height: 30),
 
                 // =====================================================
-                // MOBILE / EMAIL
-                // =====================================================
-
+                // EMAIL
                 AppTextField(
                   controller: controller.emailController,
-                  hintText: 'Mobile Number / Email',
-                  prefixIcon: Icons.person_outline,
+                  hintText: 'Email',
+                  prefixIcon: Icons.email_outlined,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
-
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please enter mobile number or email';
+                    final email = (value ?? '').trim();
+                    if (!RegExp(
+                      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
+                    ).hasMatch(email)) {
+                      return 'Please enter a valid email address';
                     }
-
-                    final input = value.trim();
-
-                    // Email validation
-                    if (input.contains('@')) {
-                      final emailPattern =
-                      RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
-
-                      if (!emailPattern.hasMatch(input)) {
-                        return 'Please enter a valid email address';
-                      }
-
-                      return null;
-                    }
-
-                    // Mobile validation
-                    final contactPattern = RegExp(r'^\d{10}$');
-
-                    if (!contactPattern.hasMatch(input)) {
-                      return 'Please enter a valid 10-digit mobile number';
-                    }
-
                     return null;
                   },
                 ),
@@ -183,21 +153,18 @@ class LoginScreen extends GetView<LoginController> {
                 // =====================================================
                 // PASSWORD
                 // =====================================================
-
                 Obx(
-                      () => AppTextField(
+                  () => AppTextField(
                     controller: controller.passwordController,
                     hintText: 'Password',
                     prefixIcon: Icons.lock_outline,
 
-                    obscureText:
-                    controller.isPasswordHidden.value,
+                    obscureText: controller.isPasswordHidden.value,
 
                     textInputAction: TextInputAction.done,
 
                     suffixIcon: IconButton(
-                      onPressed:
-                      controller.togglePasswordVisibility,
+                      onPressed: controller.togglePasswordVisibility,
 
                       icon: Icon(
                         controller.isPasswordHidden.value
@@ -227,11 +194,10 @@ class LoginScreen extends GetView<LoginController> {
                 // =====================================================
                 // REMEMBER + FORGOT PASSWORD
                 // =====================================================
-
                 Row(
                   children: [
                     Obx(
-                          () => SizedBox(
+                      () => SizedBox(
                         width: 25,
                         height: 25,
 
@@ -245,8 +211,7 @@ class LoginScreen extends GetView<LoginController> {
                           activeColor: AppColors.primary,
 
                           shape: RoundedRectangleBorder(
-                            borderRadius:
-                            BorderRadius.circular(4),
+                            borderRadius: BorderRadius.circular(4),
                           ),
                         ),
                       ),
@@ -282,7 +247,7 @@ class LoginScreen extends GetView<LoginController> {
                 const SizedBox(height: 16),
 
                 Obx(
-                      () => Row(
+                  () => Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
@@ -350,59 +315,54 @@ class LoginScreen extends GetView<LoginController> {
                 ),
 
                 const SizedBox(height: 28),
+
                 // =====================================================
                 // LOGIN BUTTON
                 // =====================================================
-
-
                 Obx(
-                      () => SizedBox(
+                  () => SizedBox(
                     width: double.infinity,
                     height: 55,
 
                     child: ElevatedButton(
-                      onPressed: (controller.isLoading.value ||
-                          !controller.isPolicyAccepted.value)
+                      onPressed:
+                          (controller.isLoading.value ||
+                              !controller.isPolicyAccepted.value)
                           ? null
                           : controller.login,
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                        AppColors.primary,
+                        backgroundColor: AppColors.primary,
 
-                        disabledBackgroundColor:
-                        AppColors.primaryDisabled,
+                        disabledBackgroundColor: AppColors.primaryDisabled,
 
-                        foregroundColor:
-                        AppColors.white,
+                        foregroundColor: AppColors.white,
 
                         elevation: 0,
 
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                          BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
 
                       child: controller.isLoading.value
                           ? const SizedBox(
-                        width: 22,
-                        height: 22,
+                              width: 22,
+                              height: 22,
 
-                        child:
-                        CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.white,
-                        ),
-                      )
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.white,
+                              ),
+                            )
                           : const Text(
-                        'Login',
+                              'Login',
 
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                     ),
                   ),
                 ),
@@ -466,19 +426,14 @@ class LoginScreen extends GetView<LoginController> {
                 // =====================================================
                 // REGISTER
                 // =====================================================
-
                 Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
                     const Text(
                       'New user? ',
 
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textBody,
-                      ),
+                      style: TextStyle(fontSize: 16, color: AppColors.textBody),
                     ),
 
                     GestureDetector(
@@ -505,6 +460,7 @@ class LoginScreen extends GetView<LoginController> {
       ),
     );
   }
+
   void showTermsDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -516,21 +472,21 @@ class LoginScreen extends GetView<LoginController> {
             children: [
               Text(
                 '1. Use of JPC data, reports, or publications by individuals '
-                    'or organisations who receive such material from sources other '
-                    'than directly from JPC shall be entirely at the responsibility '
-                    'of the respective users.',
+                'or organisations who receive such material from sources other '
+                'than directly from JPC shall be entirely at the responsibility '
+                'of the respective users.',
               ),
               SizedBox(height: 12),
               Text(
                 '2. Reproduction or use of JPC data appearing in any of its '
-                    'reports or publications requires prior written permission from JPC. '
-                    'Please refer to the Copyright / Privacy Policy for further details.',
+                'reports or publications requires prior written permission from JPC. '
+                'Please refer to the Copyright / Privacy Policy for further details.',
               ),
               SizedBox(height: 12),
               Text(
                 '3. Information regarding JPC reports and publications available '
-                    'on a subscription basis can be found in the Subscription Manual '
-                    'available under the Download section of the website.',
+                'on a subscription basis can be found in the Subscription Manual '
+                'available under the Download section of the website.',
               ),
             ],
           ),

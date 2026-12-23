@@ -4,8 +4,8 @@ import 'package:jpcstell/Screens/login/widgets/loginFields.dart';
 import 'package:jpcstell/Screens/signup/widgets/purpose_picker.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../widgets/state_dropdown.dart';
 import 'signup_controller.dart';
-
 
 class SignupScreen extends GetView<SignupController> {
   const SignupScreen({super.key});
@@ -17,20 +17,16 @@ class SignupScreen extends GetView<SignupController> {
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 36,
-            vertical: 20,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
 
           child: Form(
             key: controller.formKey,
 
             child: Column(
               children: [
-// =====================================================
-// JPC HEADER - CENTERED ON ALL DEVICES
-// =====================================================
-
+                // =====================================================
+                // JPC HEADER - CENTERED ON ALL DEVICES
+                // =====================================================
                 SizedBox(
                   width: double.infinity,
                   child: Center(
@@ -41,7 +37,6 @@ class SignupScreen extends GetView<SignupController> {
                         // =================================================
                         // JPC LOGO
                         // =================================================
-
                         SizedBox(
                           width: 60,
                           height: 60,
@@ -61,41 +56,42 @@ class SignupScreen extends GetView<SignupController> {
                         // =================================================
                         // JPC TEXT
                         // =================================================
+                        Flexible(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Joint Plant Committee',
+                                softWrap: true,
 
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Joint Plant Committee',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize:
-                                MediaQuery.of(context).size.width < 360
-                                    ? 19
-                                    : 22,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                style: TextStyle(
+                                  fontSize:
+                                      MediaQuery.of(context).size.width < 360
+                                      ? 19
+                                      : 22,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.primary,
+                                ),
                               ),
-                            ),
 
-                            const SizedBox(height: 4),
+                              const SizedBox(height: 4),
 
-                            Text(
-                              'Ministry of Steel, Government of India',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize:
-                                MediaQuery.of(context).size.width < 360
-                                    ? 12
-                                    : 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.blue,
+                              Text(
+                                'Ministry of Steel, Government of India',
+                                softWrap: true,
+
+                                style: TextStyle(
+                                  fontSize:
+                                      MediaQuery.of(context).size.width < 360
+                                      ? 12
+                                      : 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.blue,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -108,7 +104,6 @@ class SignupScreen extends GetView<SignupController> {
                 // =========================
                 // TITLE
                 // =========================
-
                 const Text(
                   'Create Account',
                   style: TextStyle(
@@ -122,10 +117,7 @@ class SignupScreen extends GetView<SignupController> {
 
                 const Text(
                   'Register to continue',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: AppColors.textBodyAlt,
-                  ),
+                  style: TextStyle(fontSize: 18, color: AppColors.textBodyAlt),
                 ),
 
                 const SizedBox(height: 30),
@@ -133,7 +125,6 @@ class SignupScreen extends GetView<SignupController> {
                 // =========================
                 // FULL NAME
                 // =========================
-
                 AppTextField(
                   controller: controller.fullNameController,
                   hintText: 'Full Name',
@@ -158,7 +149,6 @@ class SignupScreen extends GetView<SignupController> {
                 // =========================
                 // EMAIL
                 // =========================
-
                 AppTextField(
                   controller: controller.emailController,
                   hintText: 'Email',
@@ -171,8 +161,7 @@ class SignupScreen extends GetView<SignupController> {
                       return 'Please enter email';
                     }
 
-                    final emailPattern =
-                        RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
+                    final emailPattern = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w+$');
 
                     if (!emailPattern.hasMatch(value.trim())) {
                       return 'Please enter a valid email';
@@ -187,7 +176,6 @@ class SignupScreen extends GetView<SignupController> {
                 // =========================
                 // CONTACT NUMBER
                 // =========================
-
                 AppTextField(
                   controller: controller.contactController,
                   hintText: 'Contact Number',
@@ -213,98 +201,96 @@ class SignupScreen extends GetView<SignupController> {
                 const SizedBox(height: 12),
 
                 // =========================
-                // COMPANY NAME
-                // =========================
+                Obx(
+                  () => CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Register as a Business / Company'),
+                    value: controller.isBusiness.value,
+                    onChanged: (v) => controller.isBusiness.value = v ?? false,
+                  ),
+                ),
+                Obx(
+                  () => controller.isBusiness.value
+                      ? Column(
+                          children: [
+                            // COMPANY NAME
+                            // =========================
+                            AppTextField(
+                              controller: controller.companyNameController,
+                              hintText: 'Company Name',
+                              prefixIcon: Icons.business_outlined,
+                              textInputAction: TextInputAction.next,
+                            ),
 
-                AppTextField(
-                  controller: controller.companyNameController,
-                  hintText: 'Company Name',
-                  prefixIcon: Icons.business_outlined,
-                  textInputAction: TextInputAction.next,
+                            const SizedBox(height: 12),
+
+                            // =========================
+                            // GST NUMBER
+                            // =========================
+                            AppTextField(
+                              controller: controller.gstNumberController,
+                              hintText: 'GST Number',
+                              prefixIcon: Icons.receipt_long_outlined,
+                              textInputAction: TextInputAction.next,
+
+                              validator: (value) {
+                                final text = (value ?? '').trim();
+
+                                if (text.isEmpty) {
+                                  return null;
+                                }
+
+                                final gstPattern = RegExp(r'^[0-9A-Z]{15}$');
+
+                                if (!gstPattern.hasMatch(text.toUpperCase())) {
+                                  return 'Enter a valid 15-character GST number';
+                                }
+
+                                return null;
+                              },
+                            ),
+
+                            const SizedBox(height: 12),
+
+                            // =========================
+                            // PAN NUMBER
+                            // =========================
+                            AppTextField(
+                              controller: controller.panNumberController,
+                              hintText: 'PAN Number',
+                              prefixIcon: Icons.badge_outlined,
+                              textInputAction: TextInputAction.next,
+
+                              validator: (value) {
+                                final text = (value ?? '').trim();
+
+                                if (text.isEmpty) {
+                                  return null;
+                                }
+
+                                final panPattern = RegExp(
+                                  r'^[A-Z]{5}[0-9]{4}[A-Z]$',
+                                );
+
+                                if (!panPattern.hasMatch(text.toUpperCase())) {
+                                  return 'Enter a valid 10-character PAN number';
+                                }
+
+                                return null;
+                              },
+                            ),
+
+                            const SizedBox(height: 12),
+
+                            // =========================
+                          ],
+                        )
+                      : const SizedBox.shrink(),
                 ),
 
-                const SizedBox(height: 12),
-
-                // =========================
-                // GST NUMBER
-                // =========================
-
-                AppTextField(
-                  controller: controller.gstNumberController,
-                  hintText: 'GST Number',
-                  prefixIcon: Icons.receipt_long_outlined,
-                  textInputAction: TextInputAction.next,
-
-                  validator: (value) {
-                    final text = (value ?? '').trim();
-
-                    if (text.isEmpty) {
-                      return null;
-                    }
-
-                    final gstPattern =
-                        RegExp(r'^[0-9A-Z]{15}$');
-
-                    if (!gstPattern.hasMatch(text.toUpperCase())) {
-                      return 'Enter a valid 15-character GST number';
-                    }
-
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 12),
-
-                // =========================
-                // PAN NUMBER
-                // =========================
-
-                AppTextField(
-                  controller: controller.panNumberController,
-                  hintText: 'PAN Number',
-                  prefixIcon: Icons.badge_outlined,
-                  textInputAction: TextInputAction.next,
-
-                  validator: (value) {
-                    final text = (value ?? '').trim();
-
-                    if (text.isEmpty) {
-                      return null;
-                    }
-
-                    final panPattern =
-                        RegExp(r'^[A-Z]{5}[0-9]{4}[A-Z]$');
-
-                    if (!panPattern.hasMatch(text.toUpperCase())) {
-                      return 'Enter a valid 10-character PAN number';
-                    }
-
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 12),
-
-                // =========================
                 // STATE
                 // =========================
-
-                AppTextField(
-                  controller: controller.stateController,
-                  hintText: 'State',
-                  prefixIcon: Icons.location_city_outlined,
-                  textInputAction: TextInputAction.next,
-                ),
-
-                const SizedBox(height: 12),
-                AppTextField(
-                  controller: controller.addressController,
-                  hintText: 'Address',
-                  prefixIcon: Icons.location_on_outlined,
-                  textInputAction: TextInputAction.next,
-                  maxLines: 2,
-                ),
-
+                StateDropdown(controller: controller.stateController),
                 const SizedBox(height: 12),
 
                 AppTextField(
@@ -371,36 +357,6 @@ class SignupScreen extends GetView<SignupController> {
                 // =========================
                 // GST DOCUMENT
                 // =========================
-
-                Obx(
-                  () => AppTextField(
-                    controller: controller.gstDocumentNameController,
-                    hintText: 'GST Document',
-                    prefixIcon: Icons.upload_file_outlined,
-                    readOnly: true,
-                    textInputAction: TextInputAction.next,
-
-                    suffixIcon: controller.isPickingDocument.value
-                        ? const Padding(
-                            padding: EdgeInsets.all(14),
-                            child: SizedBox(
-                              width: 22,
-                              height: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          )
-                        : const Icon(
-                            Icons.attach_file,
-                            color: AppColors.iconMedium,
-                          ),
-
-                    onTap: controller.pickGstDocument,
-                  ),
-                ),
-
                 const SizedBox(height: 28),
 
                 Obx(
@@ -418,8 +374,7 @@ class SignupScreen extends GetView<SignupController> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
 
-                        disabledBackgroundColor:
-                            AppColors.primaryDisabled,
+                        disabledBackgroundColor: AppColors.primaryDisabled,
 
                         foregroundColor: AppColors.white,
 
@@ -456,29 +411,21 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 28),
 
-
-                const Divider(
-                  color: AppColors.dividerLogin,
-                ),
+                const Divider(color: AppColors.dividerLogin),
 
                 const SizedBox(height: 22),
 
                 // =========================
                 // LOGIN
                 // =========================
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-
                     const Text(
                       'Already have an account? ',
 
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textBody,
-                      ),
+                      style: TextStyle(fontSize: 16, color: AppColors.textBody),
                     ),
 
                     GestureDetector(
@@ -513,14 +460,10 @@ class SignupScreen extends GetView<SignupController> {
       isScrollControlled: true,
 
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
 
-      builder: (_) => PurposePickerSheet(
-        selected: controller.selectedPurpose,
-      ),
+      builder: (_) => PurposePickerSheet(selected: controller.selectedPurpose),
     );
 
     if (selected != null) {

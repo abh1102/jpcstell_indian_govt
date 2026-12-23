@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../widgets/state_dropdown.dart';
+import '../../signup/widgets/purpose_picker.dart';
 import '../controller/personal_info_controller.dart';
 
 class PersonalInfoScreen extends GetView<PersonalInfoController> {
@@ -11,7 +13,6 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgLightCool,
-
 
       appBar: AppBar(
         backgroundColor: AppColors.primaryDark,
@@ -27,10 +28,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
 
         title: const Text(
           'Personal Information',
-          style: TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
         ),
 
         actions: [
@@ -78,9 +76,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
         child: Obx(() {
           if (controller.isProfileLoading.value) {
             return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryDark,
-              ),
+              child: CircularProgressIndicator(color: AppColors.primaryDark),
             );
           }
 
@@ -104,6 +100,10 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                 const SizedBox(height: 16),
 
                 _buildSubscriptionCard(),
+                const SizedBox(height: 16),
+                _buildAdditionalDetails(),
+                const SizedBox(height: 16),
+                _buildDocuments(),
               ],
             ),
           );
@@ -115,10 +115,138 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
   // ============================================================
   // PROFILE HEADER (avatar + name + email)
   // ============================================================
+  Widget _buildAdditionalDetails() => Container(
+    decoration: _cardDecoration(),
+    child: Column(
+      children: [
+        Obx(
+          () => controller.isEditMode.value
+              ? ListTile(
+                  title: const Text('Purpose'),
+                  subtitle: Text(
+                    controller.purposeController.text.isEmpty
+                        ? 'Select purpose'
+                        : controller.purposeController.text,
+                  ),
+                  onTap: () async {
+                    final result = await showModalBottomSheet<String>(
+                      context: Get.context!,
+                      builder: (_) => PurposePickerSheet(
+                        selected: controller.purposeController.text,
+                      ),
+                    );
+                    if (result != null) {
+                      controller.purposeController.text = result;
+                      controller.purpose.refresh();
+                    }
+                  },
+                )
+              : _infoRow(label: 'Purpose', value: controller.purpose.value),
+        ),
+        _divider(),
+        _infoRow(label: 'Role', value: controller.role.value),
+        _divider(),
+        Obx(
+          () => controller.isEditMode.value
+              ? Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: StateDropdown(controller: controller.stateController),
+                )
+              : _infoRow(label: 'State', value: controller.state.value),
+        ),
+        _divider(),
+        _infoRow(
+          label: 'Subscription Start Date',
+          value: controller.subscriptionStart.value,
+        ),
+        _divider(),
+        _infoRow(
+          label: 'Subscription End Date',
+          value: controller.subscriptionEnd.value,
+        ),
+        Obx(
+          () => controller.isEditMode.value
+              ? Column(
+                  children: [
+                    _editField(
+                      label: 'PAN Number',
+                      controller: controller.panNumberController,
+                    ),
+                    _editField(
+                      label: 'Address',
+                      controller: controller.addressController,
+                      maxLines: 3,
+                    ),
+                    _editField(
+                      label: 'Company Name',
+                      controller: controller.companyNameController,
+                    ),
+                    _editField(
+                      label: 'GST Number',
+                      controller: controller.gstNumberController,
+                    ),
+                  ],
+                )
+              : const SizedBox.shrink(),
+        ),
+      ],
+    ),
+  );
+
+  Widget _buildDocuments() => Container(
+    decoration: _cardDecoration(),
+    child: Column(
+      children: [
+        const ListTile(title: Text('Subscriber Documents')),
+        Obx(
+          () => Column(
+            children: [
+              ListTile(
+                title: const Text('Data Agreement Form'),
+                trailing: TextButton(
+                  onPressed: controller.agreementUrl.value.isEmpty
+                      ? null
+                      : () => controller.openDocument(
+                          controller.agreementUrl.value,
+                        ),
+                  child: const Text('Download Agreement'),
+                ),
+              ),
+              for (final entry in const {
+                'gst_document': 'GST Document',
+                'pan_document': 'PAN Document',
+                'signed_agreement': 'Signed Data Agreement',
+              }.entries)
+                ListTile(
+                  title: Text(entry.value),
+                  subtitle: Text(
+                    controller.selectedDocuments[entry.key]?.name ?? '',
+                  ),
+                  trailing: controller.isEditMode.value
+                      ? TextButton(
+                          onPressed: () => controller.pickDocument(entry.key),
+                          child: const Text('Upload'),
+                        )
+                      : TextButton(
+                          onPressed:
+                              (controller.documentUrls[entry.key] ?? '').isEmpty
+                              ? null
+                              : () => controller.openDocument(
+                                  controller.documentUrls[entry.key]!,
+                                ),
+                          child: const Text('Download'),
+                        ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
   Widget _buildSubscriptionCard() {
     return Obx(() {
-      final hasSubscription =
-          controller.subscriptionTitle.value.isNotEmpty;
+      final hasSubscription = controller.subscriptionTitle.value.isNotEmpty;
 
       return Container(
         width: double.infinity,
@@ -167,9 +295,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: AppColors.primaryDark.withValues(
-                          alpha: 0.1,
-                        ),
+                        color: AppColors.primaryDark.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(
@@ -183,8 +309,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
 
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             controller.subscriptionTitle.value,
@@ -195,16 +320,10 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                             ),
                           ),
 
-                          if (controller
-                              .subscriptionSubtitle
-                              .value
-                              .isNotEmpty)
+                          if (controller.subscriptionSubtitle.value.isNotEmpty)
                             const SizedBox(height: 3),
 
-                          if (controller
-                              .subscriptionSubtitle
-                              .value
-                              .isNotEmpty)
+                          if (controller.subscriptionSubtitle.value.isNotEmpty)
                             Text(
                               controller.subscriptionSubtitle.value,
                               style: const TextStyle(
@@ -225,8 +344,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
 
               _infoRow(
                 label: 'Plan Type',
-                value: controller.subscriptionPlanType.value
-                    .toUpperCase(),
+                value: controller.subscriptionPlanType.value.toUpperCase(),
               ),
 
               _divider(),
@@ -316,6 +434,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
       );
     });
   }
+
   Widget _buildProfileHeader() {
     return Obx(
       () => Container(
@@ -435,72 +554,51 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             ),
           ),
 
-          const Divider(
-            height: 1,
-            thickness: 0.5,
-            color: AppColors.borderCard,
-          ),
+          const Divider(height: 1, thickness: 0.5, color: AppColors.borderCard),
 
           // FULL NAME - EDITABLE
           Obx(
-                () => controller.isEditMode.value
+            () => controller.isEditMode.value
                 ? _editField(
-              label: 'Full Name',
-              controller: controller.fullNameController,
-            )
+                    label: 'Full Name',
+                    controller: controller.fullNameController,
+                  )
                 : _infoRow(
-              label: 'Full Name',
-              value: controller.fullName.value,
-            ),
+                    label: 'Full Name',
+                    value: controller.fullName.value,
+                  ),
           ),
 
           _divider(),
 
           // EMAIL - NOT EDITABLE
-          _infoRow(
-            label: 'Email',
-            value: controller.email.value,
-          ),
+          _infoRow(label: 'Email', value: controller.email.value),
 
           _divider(),
 
           // CONTACT NUMBER - EDITABLE
           Obx(
-                () => controller.isEditMode.value
+            () => controller.isEditMode.value
                 ? _editField(
-              label: 'Contact No.',
-              controller: controller.contactNoController,
-              keyboardType: TextInputType.phone,
-            )
+                    label: 'Contact No.',
+                    controller: controller.contactNoController,
+                    keyboardType: TextInputType.phone,
+                  )
                 : _infoRow(
-              label: 'Contact No.',
-              value: controller.contactNo.value,
-            ),
+                    label: 'Contact No.',
+                    value: controller.contactNo.value,
+                  ),
           ),
 
           _divider(),
 
           // PAN - NOT EDITABLE
-          _infoRow(
-            label: 'PAN Number',
-            value: controller.panNumber.value,
-          ),
-
-          _divider(),
-
-          // STATE - NOT EDITABLE
-          _infoRow(
-            label: 'State',
-            value: controller.state.value,
-          ),
+          _infoRow(label: 'PAN Number', value: controller.panNumber.value),
 
           _divider(),
 
           // ADDRESS - NOT EDITABLE
-          _infoRow(
-            label: 'Address',
-            value: controller.address.value,
-          ),
+          _infoRow(label: 'Address', value: controller.address.value),
 
           const SizedBox(height: 8),
         ],
@@ -530,25 +628,15 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
             ),
           ),
 
-          const Divider(
-            height: 1,
-            thickness: 0.5,
-            color: AppColors.borderCard,
-          ),
+          const Divider(height: 1, thickness: 0.5, color: AppColors.borderCard),
 
           // COMPANY NAME - NOT EDITABLE
-          _infoRow(
-            label: 'Company Name',
-            value: controller.companyName.value,
-          ),
+          _infoRow(label: 'Company Name', value: controller.companyName.value),
 
           _divider(),
 
           // GST NUMBER - NOT EDITABLE
-          _infoRow(
-            label: 'GST Number',
-            value: controller.gstNumber.value,
-          ),
+          _infoRow(label: 'GST Number', value: controller.gstNumber.value),
 
           const SizedBox(height: 8),
         ],
@@ -606,15 +694,11 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(
-                    color: AppColors.divider,
-                  ),
+                  borderSide: const BorderSide(color: AppColors.divider),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(
-                    color: AppColors.divider,
-                  ),
+                  borderSide: const BorderSide(color: AppColors.divider),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -677,11 +761,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
   Widget _divider() {
     return const Padding(
       padding: EdgeInsets.only(left: 16, right: 16),
-      child: Divider(
-        height: 1,
-        thickness: 0.5,
-        color: AppColors.separator,
-      ),
+      child: Divider(height: 1, thickness: 0.5, color: AppColors.separator),
     );
   }
 
@@ -689,9 +769,7 @@ class PersonalInfoScreen extends GetView<PersonalInfoController> {
     return BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(
-        color: AppColors.divider,
-      ),
+      border: Border.all(color: AppColors.divider),
       boxShadow: [
         BoxShadow(
           color: Colors.black.withValues(alpha: 0.04),

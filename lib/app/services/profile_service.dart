@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
 
 import '../config/api_config.dart';
 import '../config/network/api_client.dart';
@@ -19,11 +20,7 @@ class ProfileService {
 
       final response = await _dio.get(
         '${ApiConfig.baseUrl}$endpoint',
-        options: Options(
-          headers: {
-            'Accept': 'application/json',
-          },
-        ),
+        options: Options(headers: {'Accept': 'application/json'}),
       );
 
       print('Get Profile Response Status: ${response.statusCode}');
@@ -45,7 +42,7 @@ class ProfileService {
       print('Error Type: ${e.type}');
       print('Error Message: ${e.message}');
       print('Status Code: ${e.response?.statusCode}');
-     log('Response Data: ${e.response?.data}');
+      log('Response Data: ${e.response?.data}');
       print('============================================');
 
       rethrow;
@@ -79,17 +76,18 @@ class ProfileService {
     String? gstDocument,
     String? panDocument,
     String? signedAgreement,
+    Map<String, PlatformFile> documents = const {},
   }) async {
     try {
-      print('Update Profile URL: ${ApiConfig.baseUrl}${ApiEndpoints.updateProfile}');
+      print(
+        'Update Profile URL: ${ApiConfig.baseUrl}${ApiEndpoints.updateProfile}',
+      );
       print('User ID: $userId');
 
       await _ensureCsrfCookie();
 
       // Build request body
-      final body = <String, dynamic>{
-        'user_id': userId,
-      };
+      final body = <String, dynamic>{'user_id': userId};
 
       if (fullName != null) body['full_name'] = fullName;
       if (email != null) body['email'] = email;
@@ -107,10 +105,20 @@ class ProfileService {
 
       final response = await _dio.patch(
         '${ApiConfig.baseUrl}${ApiEndpoints.updateProfile}',
-        data: body,
+        data: documents.isEmpty
+            ? body
+            : FormData.fromMap({
+                for (final entry in body.entries)
+                  entry.key: entry.value.toString(),
+                for (final entry in documents.entries)
+                  entry.key: MultipartFile.fromBytes(
+                    await entry.value.xFile.readAsBytes(),
+                    filename: entry.value.name,
+                  ),
+              }),
         options: Options(
           headers: {
-            'Content-Type': 'application/json',
+            if (documents.isEmpty) 'Content-Type': 'application/json',
             'Accept': 'application/json',
           },
         ),

@@ -13,9 +13,7 @@ import '../model/key_indicator.dart';
 import '../model/latest_news.dart';
 
 class HomeController extends GetxController {
-
   final HomeService _homeService = HomeService();
-
 
   late PageController carouselController;
 
@@ -42,27 +40,26 @@ class HomeController extends GetxController {
 
   static const Duration _autoScrollInterval = Duration(milliseconds: 16);
 
-
   final ReportService _reportService = ReportService();
   final DownloadService _downloadService = DownloadService();
 
   final isLoadingIndicators = true.obs;
   final isLoadingNews = true.obs;
   final isLoadingReports = true.obs;
+  final reportLoadError = RxnString();
 
   final carouselItems = <HomeCarouselItem>[
     HomeCarouselItem(
       title: 'Data means Business',
-      subTitle:'Comprehensive steel statistics and market intelligence',
-      imageUrl:
-      'https://jpcsteel.co.in/static/images/steel_hero_1.jpg',
+      subTitle: 'Comprehensive steel statistics and market intelligence',
+      imageUrl: 'https://jpcsteel.co.in/static/images/steel_hero_1.jpg',
     ),
 
     HomeCarouselItem(
       title: 'Future Past and Present Of Steel',
-      subTitle:"India's premier organisation for steel industry data and collection",
-      imageUrl:
-      'https://jpcsteel.co.in/static/images/steel_hero_2.jpg',
+      subTitle:
+          "India's premier organisation for steel industry data and collection",
+      imageUrl: 'https://jpcsteel.co.in/static/images/steel_hero_2.jpg',
     ),
   ];
 
@@ -95,9 +92,7 @@ class HomeController extends GetxController {
   void onInit() {
     super.onInit();
 
-    carouselController = PageController(
-      viewportFraction: 0.94,
-    );
+    carouselController = PageController(viewportFraction: 0.94);
 
     _startCarousel();
     _startAutoScroll();
@@ -173,26 +168,23 @@ class HomeController extends GetxController {
   // ----------------------------------------------------------
 
   void _startCarousel() {
-    _carouselTimer = Timer.periodic(
-      const Duration(seconds: 4),
-          (_) {
-        if (!carouselController.hasClients) {
-          return;
-        }
+    _carouselTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!carouselController.hasClients) {
+        return;
+      }
 
-        int nextIndex = currentCarouselIndex.value + 1;
+      int nextIndex = currentCarouselIndex.value + 1;
 
-        if (nextIndex >= carouselItems.length) {
-          nextIndex = 0;
-        }
+      if (nextIndex >= carouselItems.length) {
+        nextIndex = 0;
+      }
 
-        carouselController.animateToPage(
-          nextIndex,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeInOut,
-        );
-      },
-    );
+      carouselController.animateToPage(
+        nextIndex,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    });
   }
 
   // ----------------------------------------------------------
@@ -213,17 +205,14 @@ class HomeController extends GetxController {
         indicatorsScrollController,
         paused: _indicatorsUserScrolling,
       );
-      _advanceAutoScroll(
-        newsScrollController,
-        paused: _newsUserScrolling,
-      );
+      _advanceAutoScroll(newsScrollController, paused: _newsUserScrolling);
     });
   }
 
   void _advanceAutoScroll(
-      ScrollController scrollController, {
-        required bool paused,
-      }) {
+    ScrollController scrollController, {
+    required bool paused,
+  }) {
     if (paused || !scrollController.hasClients) {
       return;
     }
@@ -237,8 +226,10 @@ class HomeController extends GetxController {
     final target = position.pixels + _autoScrollStep;
 
     if (target >= position.maxScrollExtent) {
-      // Jump back to the beginning without animation.
-      scrollController.jumpTo(position.minScrollExtent);
+      // Stop at the final item.
+      if (position.pixels < position.maxScrollExtent) {
+        scrollController.jumpTo(position.maxScrollExtent);
+      }
     } else {
       scrollController.jumpTo(target);
     }
@@ -256,6 +247,7 @@ class HomeController extends GetxController {
   Future<void> fetchReports() async {
     try {
       isLoadingReports.value = true;
+      reportLoadError.value = null;
 
       if (kDebugMode) {
         print('Fetching reports for home screen...');
@@ -270,6 +262,9 @@ class HomeController extends GetxController {
         print('Home reports loaded: ${result.length} items');
       }
     } catch (e) {
+      reportLoadError.value = e is ReportApiException
+          ? e.message
+          : 'Reports could not be loaded.';
       if (kDebugMode) {
         print('Error fetching reports for home: $e');
       }

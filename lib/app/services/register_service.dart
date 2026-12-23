@@ -15,6 +15,7 @@ class RegisterService {
     required String email,
     required String contactNo,
     required String password,
+    String purpose = '',
     String gstNumber = '',
     String address = '',
     String panNumber = '',
@@ -28,6 +29,7 @@ class RegisterService {
         'email': email,
         'contact_no': contactNo,
         'password': password,
+        'purpose': purpose,
         'gst_number': gstNumber,
         'address': address,
         'pan_number': panNumber,
@@ -121,20 +123,14 @@ class RegisterService {
     // On native platforms the file is available via its local path.
     // On web, [path] is not a real filesystem path, so skip it.
     if (localPath != null && !kIsWeb) {
-      return MultipartFile.fromFile(
-        localPath,
-        filename: filename,
-      );
+      return MultipartFile.fromFile(localPath, filename: filename);
     }
 
     // On web the file contents are loaded into memory (withData: true).
     final bytes = file.bytes;
 
     if (bytes != null) {
-      return MultipartFile.fromBytes(
-        bytes,
-        filename: filename,
-      );
+      return MultipartFile.fromBytes(bytes, filename: filename);
     }
 
     return MultipartFile.fromBytes(

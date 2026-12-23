@@ -34,6 +34,7 @@ class ReportController extends GetxController {
   // ----------------------------------------------------------
 
   final isLoading = true.obs;
+  final loadError = RxnString();
 
   // ----------------------------------------------------------
   // DOWNLOAD STATE
@@ -52,11 +53,7 @@ class ReportController extends GetxController {
   // CATEGORIES
   // ----------------------------------------------------------
 
-  final categories = [
-    'All',
-    'Publication',
-    'Report',
-  ];
+  final categories = ['All', 'Publication', 'Report'];
 
   // ----------------------------------------------------------
   // REPORT DATA
@@ -70,13 +67,6 @@ class ReportController extends GetxController {
 
   List<ReportModel> get filteredReports {
     List<ReportModel> result = reports.toList();
-
-    // Filter by category
-    if (selectedCategory.value != 'All') {
-      result = result
-          .where((report) => report.category == selectedCategory.value)
-          .toList();
-    }
 
     // Filter by search query
     final query = searchQuery.value.trim().toLowerCase();
@@ -96,6 +86,7 @@ class ReportController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
     fetchReports();
   }
 
@@ -106,6 +97,7 @@ class ReportController extends GetxController {
   Future<void> fetchReports() async {
     try {
       isLoading.value = true;
+      loadError.value = null;
 
       if (kDebugMode) {
         print('Fetching reports from API...');
@@ -114,8 +106,6 @@ class ReportController extends GetxController {
       final result = await _reportService.getAllReports();
 
       reports.value = result;
-
-      // Check which reports are already downloaded
       await _checkDownloadedStatus(result);
 
       if (kDebugMode) {
@@ -125,6 +115,9 @@ class ReportController extends GetxController {
         }
       }
     } catch (e) {
+      loadError.value = e is ReportApiException
+          ? e.message
+          : 'Reports could not be loaded. Please try again.';
       if (kDebugMode) {
         print('Error fetching reports: $e');
       }

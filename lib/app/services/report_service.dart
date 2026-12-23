@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -9,92 +7,64 @@ import '../config/network/api_client.dart';
 import '../config/network/api_endpoints.dart';
 import 'storage_service.dart';
 
+class ReportApiException implements Exception {
+  final String message;
+  const ReportApiException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class ReportService {
-  final Dio _dio = ApiClient().dio;
+  final Dio _dio;
 
-  /// Fetch all reports for the logged-in user.
+  ReportService({Dio? dio}) : _dio = dio ?? ApiClient().dio;
+
   Future<List<ReportModel>> getAllReports() async {
+    final userId = StorageService().userId;
+    if (userId <= 0) {
+      throw const ReportApiException('Please sign in to view reports.');
+    }
+    return fetchReportsForUser(userId);
+  }
+
+  /// The server determines the reports available to this user.
+  Future<List<ReportModel>> fetchReportsForUser(int userId) async {
     try {
-      final url = '${ApiConfig.baseUrl}${ApiEndpoints.allReports}';
-      final userId = StorageService().userId;
-
-      if (kDebugMode) {
-        print('All Reports URL: $url');
-        print('All Reports user_id: $userId');
-      }
-
       final response = await _dio.post(
-        url,
-        data: {
-          'user_id': userId,
-        },
-        options: Options(
-          headers: {
-            'Accept': 'application/json',
-          },
-        ),
+        '${ApiConfig.baseUrl}${ApiEndpoints.allReports}',
+        data: {'user_id': userId},
+        options: Options(headers: {'Accept': 'application/json'}),
       );
-
-      if (kDebugMode) {
-        print('All Reports Response Status: ${response.statusCode}');
-       log('All Reports Response Data: ${response.data}');
-      }
-
       final data = response.data;
-
-      if (data is Map<String, dynamic>) {
-        final status = data['status'] as bool? ?? false;
-
-        if (status && data['data'] is List) {
-          final list = data['data'] as List<dynamic>;
-
-          return list
-              .map(
-                (item) => ReportModel.fromJson(
-              item as Map<String, dynamic>,
-            ),
-          )
-              .toList();
+      if (data is Map) {
+        if (data['status'] == false || data['success'] == false) {
+          throw const ReportApiException(
+            'Reports could not be loaded. Please try again.',
+          );
         }
+        final list = data['data'] ?? data['reports'];
+        if (list is List) return _parseReports(list);
+      } else if (data is List) {
+        return _parseReports(data);
       }
-
-      if (data is List) {
-        return data
-            .map(
-              (item) => ReportModel.fromJson(
-            item as Map<String, dynamic>,
-          ),
-        )
-            .toList();
-      }
-
-      if (kDebugMode) {
-        print('All Reports: Unexpected response format');
-        print('All Reports Response Type: ${data.runtimeType}');
-      }
-
-      return [];
+      throw const ReportApiException(
+        'The report server returned an unexpected response.',
+      );
     } on DioException catch (e) {
       if (kDebugMode) {
-        print('========== ALL REPORTS DIO ERROR ==========');
-        print('Error Type: ${e.type}');
-        print('Error Message: ${e.message}');
-        print('URL: ${e.requestOptions.uri}');
-        print('Method: ${e.requestOptions.method}');
-        print('Status Code: ${e.response?.statusCode}');
-        print('Response Data: ${e.response?.data}');
-        print('============================================');
+        debugPrint(
+          'Report request failed: HTTP ${e.response?.statusCode ?? 'unavailable'}',
+        );
       }
-
-      return [];
-    } catch (e, stackTrace) {
-      if (kDebugMode) {
-        print('========== ALL REPORTS UNKNOWN ERROR ==========');
-        print('Error: $e');
-        print('StackTrace: $stackTrace');
-        print('=================================================');
-      }
-
-      return [];
+      throw const ReportApiException(
+        'The report server is unavailable. Please try again.',
+      );
     }
-  }}
+  }
+
+  List<ReportModel> _parseReports(List<dynamic> list) => list
+      .whereType<Map>()
+      .map((item) => ReportModel.fromJson(Map<String, dynamic>.from(item)))
+      .toList();
+}

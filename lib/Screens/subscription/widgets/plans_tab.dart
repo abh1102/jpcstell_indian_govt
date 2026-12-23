@@ -57,7 +57,7 @@ class PlansTab extends StatelessWidget {
 
           const SizedBox(height: 52),
 
-         _YearlyPlansSection(),
+          _YearlyPlansSection(),
 
           const SizedBox(height: 25),
 
@@ -69,7 +69,6 @@ class PlansTab extends StatelessWidget {
     );
   }
 }
-
 
 class _YearlyPlansSection extends StatelessWidget {
   @override
@@ -137,7 +136,7 @@ class _YearlyPlansSection extends StatelessWidget {
               final plan = plans[index];
               final cardWidth =
                   (constraints.maxWidth - 28 * (plans.length - 1)) /
-                      plans.length;
+                  plans.length;
               return SizedBox(
                 width: cardWidth,
                 child: ProductPlanCard(
@@ -243,7 +242,7 @@ class _StandalonePlansSection extends StatelessWidget {
                   final plan = plans[index];
                   final cardWidth =
                       (constraints.maxWidth - 26 * (plans.length - 1)) /
-                          plans.length;
+                      plans.length;
                   return SizedBox(
                     width: cardWidth,
                     child: _StandaloneCard(
@@ -393,7 +392,9 @@ class _StandaloneCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w500,
-                    color: isSubscribeEnabled ? Colors.white : const Color(0xFF999999),
+                    color: isSubscribeEnabled
+                        ? Colors.white
+                        : const Color(0xFF999999),
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -414,7 +415,6 @@ class _StandaloneCard extends StatelessWidget {
     );
   }
 }
-
 
 class ProductPlanCard extends StatelessWidget {
   final String title;
@@ -579,7 +579,6 @@ class ProductPlanCard extends StatelessWidget {
     );
   }
 }
-
 
 class _FeatureRow extends StatelessWidget {
   final String text;

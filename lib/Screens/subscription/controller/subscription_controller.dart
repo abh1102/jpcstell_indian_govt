@@ -21,6 +21,7 @@ class SubscriptionController extends GetxController {
   // ── Plan Data (reactive) ────────────────────────────────────
   final yearlyPlans = <SubscriptionPlan>[].obs;
   final standalonePlans = <SubscriptionPlan>[].obs;
+  final archivedPlans = <SubscriptionPlan>[].obs;
 
   /// Features of the user's current subscription, shown under "Features"
   /// in the Overview tab. Loaded from the same profile API endpoint the
@@ -88,7 +89,10 @@ class SubscriptionController extends GetxController {
       // Fetch standalone plans
       final standalone = await _service.getStandalonePlans();
       // Filter out free plans (price = 0)
-      standalonePlans.assignAll(standalone.where((plan) => _isPaidPlan(plan)).toList());
+      standalonePlans.assignAll(
+        standalone.where((plan) => _isPaidPlan(plan)).toList(),
+      );
+      archivedPlans.assignAll(await _service.getArchivedPlans());
     } catch (e) {
       debugPrint('❌ Error fetching subscription plans: $e');
     } finally {
@@ -132,9 +136,7 @@ class SubscriptionController extends GetxController {
       AlertDialog(
         backgroundColor: Colors.white,
         elevation: 12,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
         contentPadding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
         actionsPadding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -149,10 +151,7 @@ class SubscriptionController extends GetxController {
               height: 48,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [
-                    AppColors.primaryDark,
-                    Color(0xFF397FEA),
-                  ],
+                  colors: [AppColors.primaryDark, Color(0xFF397FEA)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -207,10 +206,7 @@ class SubscriptionController extends GetxController {
           TextButton(
             onPressed: () => Get.back(),
             style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 18,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -236,10 +232,7 @@ class SubscriptionController extends GetxController {
               backgroundColor: AppColors.primaryDark,
               foregroundColor: Colors.white,
               elevation: 0,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -247,17 +240,11 @@ class SubscriptionController extends GetxController {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.open_in_new_rounded,
-                  size: 17,
-                ),
+                Icon(Icons.open_in_new_rounded, size: 17),
                 SizedBox(width: 7),
                 Text(
                   'Open Link',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
               ],
             ),

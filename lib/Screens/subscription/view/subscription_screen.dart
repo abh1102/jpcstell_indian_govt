@@ -6,14 +6,12 @@ import '../controller/subscription_controller.dart';
 import '../widgets/tab_row.dart';
 import '../widgets/overview_tab.dart';
 import '../widgets/plans_tab.dart';
+import '../widgets/archive_tab.dart';
 
 class SubscriptionScreen extends GetView<SubscriptionController> {
   final bool isActive;
 
-  const SubscriptionScreen({
-    super.key,
-    this.isActive = true,
-  });
+  const SubscriptionScreen({super.key, this.isActive = true});
 
   @override
   Widget build(BuildContext context) {
@@ -40,9 +38,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                       ),
 
                       // Dark overlay
-                      Container(
-                        color: Colors.black.withValues(alpha: 0.30),
-                      ),
+                      Container(color: Colors.black.withValues(alpha: 0.30)),
 
                       // Hero text
                       const Positioned.fill(
@@ -79,7 +75,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
 
                 // Space below banner for floating tabs
                 const SizedBox(height: 10),
-        Expanded(
+                Expanded(
                   child: Obx(() {
                     final tab = controller.selectedTab.value;
 
@@ -87,7 +83,8 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
                       return const OverviewTab();
                     }
 
-                    return const PlansTab();
+                    if (tab == 1) return const PlansTab();
+                    return const ArchiveTab();
                   }),
                 ),
               ],
@@ -102,7 +99,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
               right: 0,
               child: Center(
                 child: Obx(
-                      () => TabRow(
+                  () => TabRow(
                     selectedIndex: controller.selectedTab.value,
                     onTap: controller.selectTab,
                   ),
@@ -113,12 +110,12 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
             // LOADING
             // ============================================================
             Obx(
-                  () => controller.isLoading.value && isActive
+              () => controller.isLoading.value && isActive
                   ? const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryDark,
-                ),
-              )
+                      child: CircularProgressIndicator(
+                        color: AppColors.primaryDark,
+                      ),
+                    )
                   : const SizedBox.shrink(),
             ),
           ],

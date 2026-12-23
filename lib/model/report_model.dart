@@ -20,28 +20,23 @@ class ReportModel {
   });
 
   factory ReportModel.fromJson(Map<String, dynamic> json) {
-    // API response has: title, pdf (URL), type (Publication/Report)
-    final pdfUrl = (json['pdf'] ?? json['file_url'] ?? '') as String;
-    final type = (json['type'] ?? json['category'] ?? '') as String;
-
-    // Derive file type from URL extension or use API type
+    final pdfUrl = (json['pdf'] ?? json['file_url'] ?? '').toString();
+    final type = (json['type'] ?? json['category'] ?? '').toString();
+    final path = Uri.tryParse(pdfUrl)?.path.toLowerCase() ?? '';
     String fileType = type;
-    if (pdfUrl.isNotEmpty) {
-      final lowerUrl = pdfUrl.toLowerCase();
-      if (lowerUrl.endsWith('.pdf')) {
-        fileType = 'PDF';
-      } else if (lowerUrl.endsWith('.xlsx') || lowerUrl.endsWith('.xls')) {
-        fileType = 'Excel';
-      } else if (lowerUrl.endsWith('.csv')) {
-        fileType = 'CSV';
-      }
+    if (path.endsWith('.pdf')) {
+      fileType = 'PDF';
+    } else if (path.endsWith('.xlsx') || path.endsWith('.xls')) {
+      fileType = 'Excel';
+    } else if (path.endsWith('.csv')) {
+      fileType = 'CSV';
     }
 
     return ReportModel(
-      id: json['id'] as int?,
-      title: (json['title'] ?? json['name'] ?? '') as String,
+      id: int.tryParse(json['id']?.toString() ?? ''),
+      title: (json['title'] ?? json['name'] ?? '').toString(),
       fileType: fileType,
-      fileSize: (json['file_size'] ?? json['size'] ?? '') as String,
+      fileSize: (json['file_size'] ?? json['size'] ?? '').toString(),
       category: type.isNotEmpty ? type : 'All',
       fileUrl: pdfUrl.isNotEmpty ? pdfUrl : null,
       description: json['description'] as String?,

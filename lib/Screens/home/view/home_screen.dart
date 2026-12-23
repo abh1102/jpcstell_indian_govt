@@ -54,7 +54,8 @@ class HomeScreen extends GetView<HomeController> {
           ],
         ),
       ),
-    );  }
+    );
+  }
 
   // ============================================================
   // HEADER
@@ -83,10 +84,7 @@ class HomeScreen extends GetView<HomeController> {
 
                 const Text(
                   'Welcome to JPC Steel',
-                  style: TextStyle(
-                    color: AppColors.white,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: AppColors.white, fontSize: 13),
                 ),
               ],
             ),
@@ -107,12 +105,8 @@ class HomeScreen extends GetView<HomeController> {
             onPressed: () {
               Get.toNamed(AppRoutes.profile);
             },
-            icon: const Icon(
-              Icons.menu,
-              color: AppColors.white,
-              size: 23,
-            ),
-          )
+            icon: const Icon(Icons.menu, color: AppColors.white, size: 23),
+          ),
         ],
       ),
     );
@@ -130,15 +124,17 @@ class HomeScreen extends GetView<HomeController> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              const Text(
-                'Key Indicators',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF20242A),
+              const Expanded(
+                child: Text(
+                  'Key Indicators',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF20242A),
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               GestureDetector(
                 onTap: () => Get.toNamed(AppRoutes.keyIndicatorsAll),
                 child: const Text(
@@ -171,39 +167,33 @@ class HomeScreen extends GetView<HomeController> {
             if (controller.indicators.isEmpty) {
               return const SizedBox(
                 height: 100,
-                child: Center(
-                  child: Text('No key indicators available'),
-                ),
+                child: Center(child: Text('No key indicators available')),
               );
             }
 
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                final columns = constraints.maxWidth >= 600 ? 3 : 2;
-                const spacing = 10.0;
-                final cardWidth =
-                    (constraints.maxWidth -
-                        (spacing * (columns - 1))) /
-                        columns;
-
-                return Wrap(
-                  spacing: spacing,
-                  runSpacing: spacing,
-                  children: controller.indicators.map((indicator) {
-                    return SizedBox(
-                      width: cardWidth,
-                      height: 142,
-                      child: _indicatorCard(indicator),
-                    );
-                  }).toList(),
-                );
-              },
+            return SizedBox(
+              height: 142,
+              child: _autoScrollListener(
+                onPause: controller.pauseIndicatorsAutoScroll,
+                onResume: controller.resumeIndicatorsAutoScroll,
+                child: ListView.separated(
+                  controller: controller.indicatorsScrollController,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.indicators.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 10),
+                  itemBuilder: (_, index) => SizedBox(
+                    width: 180,
+                    child: _indicatorCard(controller.indicators[index]),
+                  ),
+                ),
+              ),
             );
           }),
         ),
       ],
     );
   }
+
   Widget _indicatorCard(KeyIndicator indicator) {
     return Container(
       width: double.infinity,
@@ -211,9 +201,7 @@ class HomeScreen extends GetView<HomeController> {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: AppColors.divider,
-        ),
+        border: Border.all(color: AppColors.divider),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -279,10 +267,7 @@ class HomeScreen extends GetView<HomeController> {
             indicator.subTitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 9,
-              color: AppColors.textTimestamp,
-            ),
+            style: const TextStyle(fontSize: 9, color: AppColors.textTimestamp),
           ),
         ],
       ),
@@ -342,6 +327,21 @@ class HomeScreen extends GetView<HomeController> {
               );
             }
 
+            if (controller.reportLoadError.value != null) {
+              return Column(
+                children: [
+                  Text(
+                    controller.reportLoadError.value!,
+                    textAlign: TextAlign.center,
+                  ),
+                  TextButton(
+                    onPressed: controller.fetchReports,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              );
+            }
+
             if (controller.reports.isEmpty) {
               return const SizedBox(
                 height: 118,
@@ -366,7 +366,8 @@ class HomeScreen extends GetView<HomeController> {
             final progress = isDownloading
                 ? controller.downloadProgress.value
                 : 0.0;
-            final isDownloaded = reportUrl != null &&
+            final isDownloaded =
+                reportUrl != null &&
                 reportUrl.isNotEmpty &&
                 controller.downloadedUrls.contains(reportUrl);
 
@@ -397,7 +398,7 @@ class HomeScreen extends GetView<HomeController> {
           child: Row(
             children: [
               const Text(
-                'Latest News',
+                'Updates',
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
@@ -429,9 +430,7 @@ class HomeScreen extends GetView<HomeController> {
             return const SizedBox(
               height: 120,
               child: Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryDark,
-                ),
+                child: CircularProgressIndicator(color: AppColors.primaryDark),
               ),
             );
           }
@@ -442,10 +441,7 @@ class HomeScreen extends GetView<HomeController> {
               child: Center(
                 child: Text(
                   'No latest news available',
-                  style: TextStyle(
-                    color: AppColors.iconDisabled,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: AppColors.iconDisabled, fontSize: 13),
                 ),
               ),
             );
@@ -469,16 +465,14 @@ class HomeScreen extends GetView<HomeController> {
 
                       if (news.url.isNotEmpty) {
                         Get.to(
-                              () => LatestNewsWebView(
+                          () => LatestNewsWebView(
                             title: news.title,
                             url: news.url,
                           ),
                         );
                       }
                     },
-                    child: _newsCard(
-                      controller.latestNews[index],
-                    ),
+                    child: _newsCard(controller.latestNews[index]),
                   );
                 },
               ),
@@ -571,17 +565,10 @@ class HomeScreen extends GetView<HomeController> {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: AppColors.dividerLogin,
-        ),
+        border: Border.all(color: AppColors.dividerLogin),
       ),
       child: Row(
         children: [
-          // IMAGE
-          _buildNewsImage(news),
-
-          const SizedBox(width: 10),
-
           // TEXT
           Expanded(
             child: Column(

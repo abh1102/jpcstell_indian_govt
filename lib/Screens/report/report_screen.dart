@@ -43,21 +43,17 @@ class _ReportScreenState extends State<ReportScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Obx(() => controller.isSearchActive.value
-                ? _buildSearchHeader()
-                : _buildNormalHeader()),
-
-            const SizedBox(height: 10),
-
-            _buildCategoryTabs(),
-
-            const SizedBox(height: 10),
-
-            Expanded(
-              child: Obx(
-                () => _buildReportList(),
-              ),
+            Obx(
+              () => controller.isSearchActive.value
+                  ? _buildSearchHeader()
+                  : _buildNormalHeader(),
             ),
+
+            const SizedBox(height: 10),
+
+            const SizedBox(height: 10),
+
+            Expanded(child: Obx(() => _buildReportList())),
           ],
         ),
       ),
@@ -152,11 +148,11 @@ class _ReportScreenState extends State<ReportScreen> {
           // BACK / CLOSE SEARCH
           GestureDetector(
             // onTap: () {
-              // controller.closeSearch();
-              // Report screen is part of IndexedStack, so navigate to home tab
-              onTap: () {
-                Get.find<MainController>().changeTab(2);
-              },
+            // controller.closeSearch();
+            // Report screen is part of IndexedStack, so navigate to home tab
+            onTap: () {
+              Get.find<MainController>().changeTab(2);
+            },
 
             child: const SizedBox(
               width: 40,
@@ -175,11 +171,8 @@ class _ReportScreenState extends State<ReportScreen> {
               controller: controller.searchController,
               autofocus: true,
               onChanged: controller.updateSearch,
-              style: const TextStyle(
-                fontSize: 16,
-                color: Colors.black
-              ),
-              cursorColor:Colors.black,
+              style: const TextStyle(fontSize: 16, color: Colors.black),
+              cursorColor: Colors.black,
               decoration: InputDecoration(
                 hintText: 'Search reports…',
                 hintStyle: TextStyle(
@@ -197,23 +190,25 @@ class _ReportScreenState extends State<ReportScreen> {
           ),
 
           // CLEAR BUTTON
-          Obx(() => controller.searchQuery.value.isNotEmpty
-              ? GestureDetector(
-                  onTap: () {
-                    controller.searchController.clear();
-                    controller.updateSearch('');
-                  },
-                  child: const SizedBox(
-                    width: 40,
-                    height: 50,
-                    child: Icon(
-                      Icons.close_rounded,
-                      color: AppColors.white,
-                      size: 24,
+          Obx(
+            () => controller.searchQuery.value.isNotEmpty
+                ? GestureDetector(
+                    onTap: () {
+                      controller.searchController.clear();
+                      controller.updateSearch('');
+                    },
+                    child: const SizedBox(
+                      width: 40,
+                      height: 50,
+                      child: Icon(
+                        Icons.close_rounded,
+                        color: AppColors.white,
+                        size: 24,
+                      ),
                     ),
-                  ),
-                )
-              : const SizedBox.shrink()),
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );
@@ -227,10 +222,7 @@ class _ReportScreenState extends State<ReportScreen> {
     return SizedBox(
       height: 58,
       child: ListView.separated(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 8,
-          vertical: 7,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         itemCount: controller.categories.length,
@@ -238,60 +230,56 @@ class _ReportScreenState extends State<ReportScreen> {
         itemBuilder: (context, index) {
           final category = controller.categories[index];
 
-          return Obx(
-            () {
-              final isSelected =
-                  controller.selectedCategory.value == category;
+          return Obx(() {
+            final isSelected = controller.selectedCategory.value == category;
 
-              return GestureDetector(
-                onTap: () {
-                  controller.selectCategory(category);
-                },
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOut,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                  ),
-                  decoration: BoxDecoration(
+            return GestureDetector(
+              onTap: () {
+                controller.selectCategory(category);
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOut,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.progressActive
+                      : AppColors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
                     color: isSelected
                         ? AppColors.progressActive
-                        : AppColors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isSelected
-                          ? AppColors.progressActive
-                          : AppColors.progressTrack,
-                    ),
-                    boxShadow: isSelected
-                        ? [
-                            BoxShadow(
-                              color: AppColors.progressActive
-                                  .withValues(alpha: 0.25),
-                              blurRadius: 7,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                        : null,
+                        : AppColors.progressTrack,
                   ),
-                  child: Center(
-                    child: Text(
-                      category,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: isSelected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                        color: isSelected
-                            ? AppColors.white
-                            : AppColors.tabInactive,
-                      ),
+                  boxShadow: isSelected
+                      ? [
+                          BoxShadow(
+                            color: AppColors.progressActive.withValues(
+                              alpha: 0.25,
+                            ),
+                            blurRadius: 7,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Center(
+                  child: Text(
+                    category,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: isSelected
+                          ? AppColors.white
+                          : AppColors.tabInactive,
                     ),
                   ),
                 ),
-              );
-            },
-          );
+              ),
+            );
+          });
         },
       ),
     );
@@ -304,8 +292,21 @@ class _ReportScreenState extends State<ReportScreen> {
   Widget _buildReportList() {
     if (controller.isLoading.value) {
       return const Center(
-        child: CircularProgressIndicator(
-          color: AppColors.reportBlue,
+        child: CircularProgressIndicator(color: AppColors.reportBlue),
+      );
+    }
+
+    if (controller.loadError.value != null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(controller.loadError.value!, textAlign: TextAlign.center),
+            TextButton(
+              onPressed: controller.refreshReports,
+              child: const Text('Retry'),
+            ),
+          ],
         ),
       );
     }
@@ -322,10 +323,7 @@ class _ReportScreenState extends State<ReportScreen> {
             Center(
               child: Text(
                 'No reports available',
-                style: TextStyle(
-                  color: AppColors.iconDisabled,
-                  fontSize: 15,
-                ),
+                style: TextStyle(color: AppColors.iconDisabled, fontSize: 15),
               ),
             ),
           ],
@@ -337,12 +335,7 @@ class _ReportScreenState extends State<ReportScreen> {
       onRefresh: () => controller.refreshReports(),
       color: AppColors.reportBlue,
       child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(
-          12,
-          0,
-          12,
-          20,
-        ),
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
         physics: const AlwaysScrollableScrollPhysics(),
         itemCount: reports.length,
         separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -350,28 +343,26 @@ class _ReportScreenState extends State<ReportScreen> {
           final report = reports[index];
           final reportUrl = report.fileUrl;
 
-          return Obx(
-            () {
-              final isDownloading =
-                  controller.downloadingUrl.value == reportUrl;
-              final progress = isDownloading
-                  ? controller.downloadProgress.value
-                  : 0.0;
-              final isDownloaded = reportUrl != null &&
-                  reportUrl.isNotEmpty &&
-                  controller.downloadedUrls.contains(reportUrl);
+          return Obx(() {
+            final isDownloading = controller.downloadingUrl.value == reportUrl;
+            final progress = isDownloading
+                ? controller.downloadProgress.value
+                : 0.0;
+            final isDownloaded =
+                reportUrl != null &&
+                reportUrl.isNotEmpty &&
+                controller.downloadedUrls.contains(reportUrl);
 
-              return ReportCard(
-                report: report,
-                isDownloading: isDownloading,
-                downloadProgress: progress,
-                isDownloaded: isDownloaded,
-                onDownload: () {
-                  controller.downloadReport(report);
-                },
-              );
-            },
-          );
+            return ReportCard(
+              report: report,
+              isDownloading: isDownloading,
+              downloadProgress: progress,
+              isDownloaded: isDownloaded,
+              onDownload: () {
+                controller.downloadReport(report);
+              },
+            );
+          });
         },
       ),
     );

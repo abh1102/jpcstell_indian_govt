@@ -59,10 +59,13 @@ class TicketModel {
     return TicketModel(
       id: json['id'] as int?,
       ticketId: (json['ticket_id'] ?? '') as String,
-      title: (json['description'] ?? '') as String,
+      title:
+          (json['title'] ?? json['subject'] ?? json['description'] ?? '')
+              as String,
       date: dateStr,
       status: (json['status'] ?? 'open') as String,
       category: (json['category'] ?? '') as String,
+      priority: (json['priority'] ?? 'Medium') as String,
       description: (json['description'] ?? '') as String,
       attachment: json['attachment'] as String?,
       user: json['user'] as int?,
@@ -88,8 +91,19 @@ class TicketModel {
     try {
       final dt = DateTime.parse(isoDate);
       const months = [
-        '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+        '',
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
       ];
       return '${dt.day.toString().padLeft(2, '0')} ${months[dt.month]} ${dt.year}';
     } catch (_) {

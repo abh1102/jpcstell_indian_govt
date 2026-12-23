@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,7 +23,58 @@ class PersonalInfoController extends GetxController {
   final address = ''.obs;
   final profileImage = ''.obs;
   final role = ''.obs;
-// ── Subscription data ───────────────────────────────────────
+  final purpose = ''.obs;
+  final purposeController = TextEditingController();
+  final subscriptionStart = ''.obs;
+  final subscriptionEnd = ''.obs;
+  final agreementUrl = ''.obs;
+  final documentUrls = <String, String>{}.obs;
+  final selectedDocuments = <String, PlatformFile>{}.obs;
+
+  Future<void> pickDocument(String key) async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
+      withData: true,
+    );
+    if (result != null) selectedDocuments[key] = result.files.single;
+  }
+
+  Future<void> openDocument(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null ||
+        !['http', 'https'].contains(uri.scheme) ||
+        !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      Get.snackbar('Document', 'Unable to open this document.');
+    }
+  }
+
+  bool validateFields() {
+    final gst = gstNumberController.text.trim().toUpperCase();
+    final pan = panNumberController.text.trim().toUpperCase();
+    final phone = contactNoController.text.trim();
+    String? error;
+    if (fullNameController.text.trim().isEmpty) {
+      error = 'Enter your full name.';
+    } else if (!RegExp(r'^\d{10}$').hasMatch(phone)) {
+      error = 'Enter a valid 10-digit contact number.';
+    } else if (gst.isNotEmpty &&
+        !RegExp(
+          r'^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$',
+        ).hasMatch(gst)) {
+      error = 'Enter a valid GST number.';
+    } else if (pan.isNotEmpty &&
+        !RegExp(r'^[A-Z]{5}[0-9]{4}[A-Z]$').hasMatch(pan)) {
+      error = 'Enter a valid PAN number.';
+    }
+    if (error != null) {
+      Get.snackbar('Check details', error);
+      return false;
+    }
+    return true;
+  }
+
+  // ── Subscription data ───────────────────────────────────────
   final subscriptionTitle = ''.obs;
   final subscriptionSubtitle = ''.obs;
   final subscriptionPrice = ''.obs;
@@ -83,19 +136,29 @@ class PersonalInfoController extends GetxController {
       state.value = data['state']?.toString() ?? '';
       address.value = data['address']?.toString() ?? '';
       role.value = data['role']?.toString() ?? '';
-// ── Subscription ─────────────────────────────────────────────
+      purpose.value = data['purpose']?.toString() ?? '';
+      agreementUrl.value = data['data_agreement_form']?.toString() ?? '';
+      documentUrls.assignAll({
+        for (final key in ['gst_document', 'pan_document', 'signed_agreement'])
+          if (data[key] != null) key: data[key].toString(),
+      });
+      // ── Subscription ─────────────────────────────────────────────
       final subscription = data['subscription'];
 
-      if (subscription != null &&
-          subscription is Map<String, dynamic>) {
-        subscriptionTitle.value =
-            subscription['title']?.toString() ?? '';
+      if (subscription != null && subscription is Map<String, dynamic>) {
+        subscriptionStart.value =
+            (subscription['start_date'] ?? data['subscription_start_date'])
+                ?.toString() ??
+            '';
+        subscriptionEnd.value =
+            (subscription['end_date'] ?? data['subscription_end_date'])
+                ?.toString() ??
+            '';
+        subscriptionTitle.value = subscription['title']?.toString() ?? '';
 
-        subscriptionSubtitle.value =
-            subscription['subtitle']?.toString() ?? '';
+        subscriptionSubtitle.value = subscription['subtitle']?.toString() ?? '';
 
-        subscriptionPrice.value =
-            subscription['price']?.toString() ?? '';
+        subscriptionPrice.value = subscription['price']?.toString() ?? '';
 
         subscriptionBaseAmount.value =
             subscription['base_amount']?.toString() ?? '';
@@ -186,6 +249,7 @@ class PersonalInfoController extends GetxController {
   }
 
   void _syncControllersWithValues() {
+    purposeController.text = purpose.value;
     fullNameController.text = fullName.value;
     emailController.text = email.value;
     contactNoController.text = contactNo.value;
@@ -207,6 +271,7 @@ class PersonalInfoController extends GetxController {
 
   // ── Save Profile ─────────────────────────────────────────────
   Future<void> saveProfile() async {
+    if (!validateFields()) return;
     try {
       isLoading.value = true;
 
@@ -215,6 +280,8 @@ class PersonalInfoController extends GetxController {
 
       await _profileService.updateProfile(
         userId: _storageService.userId,
+        purpose: purposeController.text.trim(),
+        documents: selectedDocuments,
         fullName: fullNameController.text.trim(),
         email: emailController.text.trim(),
         contactNo: contactNoController.text.trim(),
@@ -225,6 +292,7 @@ class PersonalInfoController extends GetxController {
         address: addressController.text.trim(),
       );
 
+      selectedDocuments.clear();
       print('✅ UPDATE PROFILE SUCCESS');
 
       // Re-fetch profile from API to get the latest data
@@ -250,16 +318,13 @@ class PersonalInfoController extends GetxController {
 
       if (e.response?.data is Map<String, dynamic>) {
         final data = e.response?.data as Map<String, dynamic>;
-        errorMessage = data['message'] as String? ??
+        errorMessage =
+            data['message'] as String? ??
             data['detail'] as String? ??
             errorMessage;
       }
 
-      Get.snackbar(
-        'Failed',
-        errorMessage,
-        snackPosition: SnackPosition.TOP,
-      );
+      Get.snackbar('Failed', errorMessage, snackPosition: SnackPosition.TOP);
     } catch (e, stackTrace) {
       print('❌ UPDATE PROFILE UNKNOWN ERROR');
       print('Error: $e');
@@ -277,6 +342,7 @@ class PersonalInfoController extends GetxController {
 
   @override
   void onClose() {
+    purposeController.dispose();
     fullNameController.dispose();
     emailController.dispose();
     contactNoController.dispose();
